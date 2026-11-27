@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import type { ReactNode } from "react";
+import { DISPLAY } from "@/components/portfolio/site-shell";
 
 export type PortfolioProject = {
   name: string;
@@ -12,82 +13,76 @@ export type PortfolioProject = {
   role?: { team: string; mine: string };
   description: string;
   /**
-   * 상세 페이지 경로(`/cases/<slug>`). **바깥 사이트가 아니다** — 2026-10-06에
-   * 바꿨다. 카드가 곧장 제품으로 나가면 *무엇을 어떻게 만들었는지*를 적을 자리가
-   * 없어서, 실제 사이트 링크는 상세 페이지 안으로 내렸다.
+   * 상세 페이지 경로(`/cases/<slug>`). 바깥 사이트가 아니다 — 실제 사이트 링크는
+   * 상세 페이지 안에 있다.
    */
   href: string;
-  /** 카드 아래에 적는 안내. 눌렀을 때 어디로 가는지를 눌러 보기 전에 말한다. */
-  hrefLabel: string;
   /** 프로젝트 메인 화면 캡처. `public/projects/` 아래. */
   image: string;
   imageAlt: string;
-  /** 카드 아래 한 줄짜리 사실들. **실측값만 적는다.** */
+  /** 한 줄짜리 사실들. **실측값만 적는다.** */
   facts: string[];
 };
 
 /**
- * 프로젝트 배너 버튼 — 카드 전체가 링크다.
+ * 프로젝트 행 — 카드가 아니라 구분선으로 나뉜 한 줄짜리 항목이다.
  *
- * 화면 캡처를 쓰는 이유: 이름과 설명만 있는 카드는 어느 프로젝트나 비슷해 보인다.
- * **무엇을 만들었는지는 화면이 가장 빨리 말한다.**
+ * 카드 격자는 어느 포트폴리오에서나 똑같이 보인다. 행으로 두면 이름·설명·사실이
+ * 세로로 정렬돼 읽는 순서가 생기고, 눈이 한 프로젝트씩 훑고 내려간다.
+ * 행 전체가 링크이고, 호버에는 제목에만 밑줄이 간다.
  */
-export function ProjectBanner({ project }: { project: PortfolioProject }) {
+export function ProjectBanner({
+  project,
+  children,
+}: {
+  project: PortfolioProject;
+  /** 행 아래에 붙는 세부 내용. 페이지마다 다른 것을 넣는다. */
+  children?: ReactNode;
+}) {
   return (
-    <Link
-      href={project.href}
-      className="group block overflow-hidden rounded-xl border border-border bg-card transition-colors hover:bg-card-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-link"
-    >
-      <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        {/* 캡처는 카드 안에서 잘린다 — 화면 비율이 달라도 카드 높이가 흔들리지 않는다.
-            원본은 첫 화면 위쪽만 잘라 뒀다: 카드 안에서 무엇도 반으로 끊기지 않게. */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border md:aspect-auto md:min-h-[19rem] md:border-b-0 md:border-r">
-          <Image
-            src={project.image}
-            alt={project.imageAlt}
-            fill
-            sizes="(max-width: 768px) 100vw, 55vw"
-            className="object-cover object-top"
-            priority
-          />
+    <article className="group grid grid-cols-1 gap-6 border-t border-border py-10 md:grid-cols-12 md:gap-10">
+      <Link
+        href={project.href}
+        className="relative block aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border bg-card-2 md:col-span-6"
+      >
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover object-top"
+        />
+      </Link>
+
+      <div className="flex flex-col gap-4 md:col-span-6">
+        <div>
+          <h3 className={`${DISPLAY} text-3xl text-foreground`}>
+            <Link
+              href={project.href}
+              className="underline-offset-8 decoration-transparent transition-colors group-hover:underline group-hover:decoration-foreground"
+            >
+              {project.name}
+            </Link>
+          </h3>
+          <p className="mt-1 text-base text-foreground">{project.tagline}</p>
         </div>
 
-        <div className="flex flex-col gap-3 p-5 sm:p-6">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h3 className="font-sport text-2xl leading-tight text-foreground">{project.name}</h3>
-              <p className="mt-1 text-sm text-brand-link">{project.tagline}</p>
-            </div>
-            <ArrowRight
-              aria-hidden
-              className="mt-1 size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-brand-link"
-            />
-          </div>
+        {project.role && (
+          <p className="text-sm text-muted-foreground">
+            {project.role.team} · 담당 <span className="text-foreground">{project.role.mine}</span>
+          </p>
+        )}
 
-          {project.role && (
-            <p className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="rounded-md border border-border px-2 py-0.5 text-muted-foreground">
-                {project.role.team}
-              </span>
-              <span className="text-muted-foreground">
-                담당 <span className="text-foreground">{project.role.mine}</span>
-              </span>
-            </p>
-          )}
+        <p className="text-base leading-relaxed text-[#3D4147]">{project.description}</p>
 
-          <p className="text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+        <ul className="mt-1 flex flex-col gap-1 text-sm tabular-nums text-muted-foreground">
+          {project.facts.map((fact) => (
+            <li key={fact}>{fact}</li>
+          ))}
+        </ul>
 
-          <ul className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-2 text-xs text-muted-foreground">
-            {project.facts.map((fact) => (
-              <li key={fact} className="tabular-nums">
-                {fact}
-              </li>
-            ))}
-          </ul>
-
-          <p className="text-xs text-muted-foreground">{project.hrefLabel}</p>
-        </div>
+        {children}
       </div>
-    </Link>
+    </article>
   );
 }

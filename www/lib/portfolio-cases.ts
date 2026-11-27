@@ -89,6 +89,8 @@ export type CaseStudy = {
   links: readonly { href: string; label: string; note?: string; primary?: boolean }[];
   image: string;
   imageAlt: string;
+  /** 메인 사진 아래에 붙는 추가 사진. 없으면 생략한다. */
+  gallery?: readonly { src: string; alt: string }[];
   /**
    * 시연영상. 없으면 섹션 자체가 서지 않는다.
    *
@@ -536,6 +538,20 @@ const KAYFABE: CaseStudy = {
   ],
   image: "/projects/kayfabe-home.jpg",
   imageAlt: "KAYFABE 메인 화면 — WWE DATA & PREDICTION PLATFORM 히어로와 AI 예측 카드",
+  gallery: [
+    {
+      src: "/projects/kayfabe-ple.png",
+      alt: "KAYFABE PLE 예측 화면 — 이벤트 정보와 경기 카드, 승부 예측 입력",
+    },
+    {
+      src: "/projects/kayfabe-data-center.png",
+      alt: "KAYFABE 데이터 센터 — 선수·경기·대회·벨트 집계와 최근 경기",
+    },
+    {
+      src: "/projects/kayfabe-ai-predict.png",
+      alt: "KAYFABE AI 예측 성적 — 적중률과 신뢰 구간, 예측 표본 현황",
+    },
+  ],
   demo: {
     kind: "file",
     src: "/kayfabe-demo-90s.mp4",
@@ -1041,6 +1057,24 @@ const SUPERSUB: CaseStudy = {
     note: "팀 프로젝트 시연영상 · 업로드 박민호(팀장)",
   },
   imageAlt: "SUPER-SUB 서비스 첫 화면 — 초록 배경 위의 SUPERSUB 워드마크",
+  gallery: [
+    {
+      src: "/projects/supersub-team.png",
+      alt: "SUPER-SUB 팀 화면 — 포지션별 선수 배치와 팀장·팀원 구분",
+    },
+    {
+      src: "/projects/supersub-analysis-empty.png",
+      alt: "SUPER-SUB 영상 분석 업로드 화면 — 카메라 고정 등 촬영 안내",
+    },
+    {
+      src: "/projects/supersub-analysis-result.png",
+      alt: "SUPER-SUB 분석 결과 — 자세 골격 비교와 리포트 근거 문장",
+    },
+    {
+      src: "/projects/supersub-profile.png",
+      alt: "SUPER-SUB 프로필 — 소속 팀, 분석 영상 목록",
+    },
+  ],
   lede: [
     "아마추어 축구에서 용병을 구할 때 가장 큰 불신은 **실력을 확인할 방법이 없다**는 것입니다. 자기 신고 등급은 검증이 안 되고, 후기는 표본이 적을 때 한 사람의 인상에 좌우됩니다. 영상은 이미 누구나 찍고 있는데, 그 영상을 재현 가능한 근거로 바꿔 주는 도구가 없었습니다.",
     "네 명이 함께한 플랫폼에서 저는 **영상 한 편을 넣으면 자세를 수치로 재고 등급을 매겨 근거 문장까지 만드는 에이전트**를 맡았습니다. 영상 → 사람 검출 → 키포인트 → 지표 → 등급 → 문장까지 전 구간을 하나의 파이프라인으로 만들고, GPU 인스턴스에 올려 플랫폼의 작업 큐에 붙였습니다.",
@@ -1288,8 +1322,22 @@ const GAON: CaseStudy = {
       note: "키보드로 움직이고 마우스로 둘러봅니다",
     },
   ],
-  image: "/projects/gaon-home.jpg",
-  imageAlt: "GAON 관광동선 화면 — 한국 지도와 관광지 카드, AI 관광 가이드",
+  image: "/projects/gaon-hero.png",
+  imageAlt: "GAON 메인 화면 — 대한민국 구석구석을 AI와 함께 탐험하세요",
+  gallery: [
+    {
+      src: "/projects/gaon-map.png",
+      alt: "GAON 관광동선 지도 — 한반도 바깥을 덮은 지도와 추천 관광지 목록",
+    },
+    {
+      src: "/projects/gaon-jongmyo-3d.png",
+      alt: "GAON 종묘 상세 화면 — 3D 공간 진입과 주변 행사 안내",
+    },
+    {
+      src: "/projects/gaon-tickets.png",
+      alt: "GAON 체험 티켓 화면 — 패러글라이딩과 문화유산 체험 목록",
+    },
+  ],
   lede: [
     "짧은 팀 프로젝트였습니다. 닷새 동안 넷이 붙어 **문화유산 관광 플랫폼의 첫 형태**를 만들었고, 저는 관광지를 지도 위에서 고르는 「관광동선」 화면과 문화재를 걸어 다니며 보는 3D 공간을 맡았습니다.",
     "지도에서 먼저 정한 것은 **보여 주지 않을 범위**였습니다. 전국 관광 서비스인데 지도가 세계 지도면 사용자는 매번 한국을 찾아 끌어와야 합니다. 그래서 줌과 이동 범위를 한반도로 묶고, 그래도 가장자리에 보이는 바깥을 덮었습니다.",
