@@ -77,7 +77,7 @@ export function AskPortfolio() {
         onClick={() => setIsOpen(true)}
         aria-expanded={false}
         aria-controls={PANEL_ID}
-        className="fixed bottom-5 right-5 z-50 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-card-2 sm:bottom-6 sm:right-6"
+        className="fixed bottom-5 right-5 z-50 rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:bottom-6 sm:right-6"
       >
         포트폴리오에게 묻기
       </button>
@@ -91,14 +91,14 @@ export function AskPortfolio() {
       aria-modal="false"
       aria-labelledby="ask-portfolio-title"
       onKeyDown={onPanelKeyDown}
-      className="fixed bottom-5 right-5 z-50 flex h-[min(560px,calc(100dvh-6rem))] w-[min(380px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card sm:bottom-6 sm:right-6"
+      className="fixed bottom-5 right-5 z-50 flex h-[min(560px,calc(100dvh-6rem))] w-[min(440px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card sm:bottom-6 sm:right-6"
     >
       <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
         <div className="min-w-0">
-          <p id="ask-portfolio-title" className="text-sm font-semibold text-foreground">
+          <p id="ask-portfolio-title" className="text-base font-semibold text-foreground">
             포트폴리오에게 묻기
           </p>
-          <p className="text-xs text-muted-foreground">이 사이트에 적힌 내용만 근거로 답합니다</p>
+          <p className="text-sm text-muted-foreground">이 사이트에 적힌 내용만 근거로 답합니다</p>
         </div>
         <button
           type="button"
@@ -123,7 +123,7 @@ export function AskPortfolio() {
                     type="button"
                     onClick={() => void ask(q)}
                     disabled={isLoading}
-                    className="w-full rounded-md border border-border px-3 py-2 text-left text-sm text-foreground transition-colors hover:bg-card-2 disabled:opacity-50"
+                    className="w-full rounded-md border border-border px-3 py-2.5 text-left text-base text-foreground transition-colors hover:bg-card-2 disabled:opacity-50"
                   >
                     {q}
                   </button>
@@ -139,8 +139,8 @@ export function AskPortfolio() {
               key={`${turn.role}-${i}`}
               className={
                 turn.role === "user"
-                  ? "ml-auto max-w-[85%] rounded-xl bg-card-2 px-3 py-2 text-sm font-semibold text-foreground"
-                  : "max-w-[92%] rounded-xl border border-border px-3 py-2 text-sm leading-relaxed text-foreground"
+                  ? "ml-auto max-w-[85%] rounded-xl bg-card-2 px-3 py-2 text-base font-semibold text-foreground"
+                  : "max-w-[92%] rounded-xl border border-border px-3 py-2 text-base leading-relaxed text-foreground"
               }
             >
               {turn.content}
@@ -169,12 +169,12 @@ export function AskPortfolio() {
           maxLength={500}
           autoFocus
           placeholder="궁금한 점을 적어 주세요"
-          className="min-w-0 flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+          className="min-w-0 flex-1 rounded-lg border border-border bg-background px-3 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
         />
         <button
           type="submit"
           disabled={isLoading || input.trim().length === 0}
-          className="rounded-lg border border-border px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:bg-card-2 disabled:opacity-50"
+          className="rounded-lg bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
         >
           묻기
         </button>
