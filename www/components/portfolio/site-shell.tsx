@@ -72,20 +72,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
       <footer id="site-footer" className="mt-24 bg-foreground text-background">
         <div className="mx-auto w-full max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
-          <p className={`${DISPLAY} text-4xl sm:text-6xl`}>함께 일해요.</p>
+          <p className={`${DISPLAY} text-4xl sm:text-6xl`}>
+            AI를 실제 업무에 붙일 개발자,
+            <br />
+            찾고 계신가요?
+          </p>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-base">
-            <a
-              href={`mailto:${EMAIL}`}
-              className="underline underline-offset-4 decoration-background/40 hover:decoration-background"
-            >
-              {EMAIL}
-            </a>
-            <a
-              href={`mailto:${EMAIL_ALT}`}
-              className="underline underline-offset-4 decoration-background/40 hover:decoration-background"
-            >
-              {EMAIL_ALT}
-            </a>
+            <span>{EMAIL}</span>
+            <span>{EMAIL_ALT}</span>
             <a
               href={GITHUB_URL}
               className="underline underline-offset-4 decoration-background/40 hover:decoration-background"

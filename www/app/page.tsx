@@ -81,22 +81,8 @@ export default function PortfolioPage() {
           </p>
 
           <ul className="mt-8 flex flex-col gap-2 text-base">
-            <li>
-              <a
-                href={`mailto:${EMAIL}`}
-                className="text-brand-link underline-offset-4 hover:underline"
-              >
-                {EMAIL}
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${EMAIL_ALT}`}
-                className="text-brand-link underline-offset-4 hover:underline"
-              >
-                {EMAIL_ALT}
-              </a>
-            </li>
+            <li>{EMAIL}</li>
+            <li>{EMAIL_ALT}</li>
             <li>
               <a href={GITHUB_URL} className="text-brand-link underline-offset-4 hover:underline">
                 github.com/jsangho
