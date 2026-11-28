@@ -27,6 +27,7 @@ const NAV = [
   { href: "/projects", label: "프로젝트" },
   { href: "/skills", label: "기술" },
   { href: "/sites", label: "사이트" },
+  { href: "/demos", label: "데모" },
 ] as const;
 
 /**
