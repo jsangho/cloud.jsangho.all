@@ -10,6 +10,7 @@ import {
   GITHUB_URL,
 } from "@/components/portfolio/site-shell";
 import { PROJECTS } from "@/lib/portfolio-projects";
+import { AskPortfolio } from "@/components/portfolio/ask-portfolio";
 
 /**
  * 개인 포트폴리오 — `www.jsangho.cloud` 의 첫 화면.
@@ -21,11 +22,12 @@ import { PROJECTS } from "@/lib/portfolio-projects";
  *   2. 핵심 기술 — 한 줄짜리 요약 (자세한 것은 기술 페이지)
  *   3. 대표 프로젝트 — 사진 카드 세 장 (전체는 프로젝트 페이지)
  *   4. 정보 — 경력·교육·학력
+ *   (화면 오른쪽 아래의 「포트폴리오에게 묻기」 패널은 어느 순서에도 속하지 않는다)
  *
  * 프로필 사진은 `public/profile.png` 에 올리면 자동으로 나온다. 없으면 이름
  * 첫 글자를 둔 빈 칸이 대신 나온다.
  *
- * 서버 컴포넌트다 — 상태도 fetch도 없다.
+ * 페이지 자체는 서버 컴포넌트다. 질문 패널만 클라이언트 컴포넌트로 따로 둔다.
  */
 
 /** 경력·교육·학력은 이력서 그대로 옮긴다. 생년월일·주소·휴대폰은 싣지 않는다. */
@@ -197,6 +199,9 @@ export default function PortfolioPage() {
           ))}
         </dl>
       </section>
+
+      {/* 화면 오른쪽 아래에 떠 있는 질문 패널 — 자리를 차지하지 않는다 */}
+      <AskPortfolio />
     </SiteShell>
   );
 }
