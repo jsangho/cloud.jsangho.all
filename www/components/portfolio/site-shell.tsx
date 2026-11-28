@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AskPortfolio } from "@/components/portfolio/ask-portfolio";
 
 /**
  * 포트폴리오 공통 틀 — 머리글 내비게이션과 바닥글 연락처.
@@ -69,7 +70,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
       <main>{children}</main>
 
-      <footer className="mt-24 bg-foreground text-background">
+      <footer id="site-footer" className="mt-24 bg-foreground text-background">
         <div className="mx-auto w-full max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
           <p className={`${DISPLAY} text-4xl sm:text-6xl`}>함께 일해요.</p>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-base">
@@ -95,6 +96,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <p className="mt-12 text-sm text-background/60">정상호 · 2026</p>
         </div>
       </footer>
+
+      <AskPortfolio />
     </div>
   );
 }

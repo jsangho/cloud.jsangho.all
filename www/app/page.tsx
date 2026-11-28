@@ -10,7 +10,6 @@ import {
   GITHUB_URL,
 } from "@/components/portfolio/site-shell";
 import { PROJECTS } from "@/lib/portfolio-projects";
-import { AskPortfolio } from "@/components/portfolio/ask-portfolio";
 
 /**
  * 개인 포트폴리오 — `www.jsangho.cloud` 의 첫 화면.
@@ -199,9 +198,6 @@ export default function PortfolioPage() {
           ))}
         </dl>
       </section>
-
-      {/* 화면 오른쪽 아래에 떠 있는 질문 패널 — 자리를 차지하지 않는다 */}
-      <AskPortfolio />
     </SiteShell>
   );
 }

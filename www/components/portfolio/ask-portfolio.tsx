@@ -1,45 +1,117 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import { AskPortfolioPanel } from "./ask-portfolio-panel";
+import {
+  ASK_ERROR_TEXT,
+  ASK_SUGGESTIONS,
+  ASK_THEME,
+  CloseIcon,
+  PANEL_ID,
+  SparkleIcon,
+  type AskTurn,
+} from "./ask-portfolio-shared";
 
 /**
- * 포트폴리오에게 묻기 — 화면 오른쪽 아래에 떠 있는 질문 패널.
- * 대화 기록은 이 화면 안에만 둔다 (저장하지 않는다).
- * 답은 `/api/portfolio-chat` 이 포트폴리오 자료만 근거로 만든다.
+ * 포트폴리오 AI 채팅 — 우측 하단 플로팅 버튼, 질문 예시 말풍선, 채팅창.
+ *
+ * - 요청·응답은 기존 방식 그대로다: `POST /api/portfolio-chat` 에 `{ messages }` 를 보내고
+ *   `{ reply }` 또는 `{ error }` 를 JSON으로 받는다. 응답은 스트리밍이 아니라 한 번에 온다.
+ * - 대화 기록은 이 화면 안에만 둔다 (저장하지 않는다). 서버 오류 문구가 오면 그대로 보여 준다.
+ * - 푸터가 보이면 버튼과 창을 푸터 위로 올린다 (`--ask-lift`).
+ * - 말풍선 닫기·칩 클릭·버튼 클릭 중 하나라도 하면 sessionStorage에 기록해 같은 세션에서는 다시 띄우지 않는다.
  */
 
-const PANEL_ID = "ask-portfolio-panel";
-
-const SUGGESTIONS = [
-  "백엔드에서 어떤 일을 했나요?",
-  "팀 프로젝트에서 맡은 몫은 무엇인가요?",
-  "AI 에이전트는 어떻게 설계했나요?",
-] as const;
-
-type Turn = { role: "user" | "assistant"; content: string };
+const TEASER_KEY = "ask-portfolio-teaser-dismissed";
+const TEASER_DELAY_MS = 3000;
+const FOOTER_GAP_PX = 32;
 
 type ApiResponse = { reply?: string; error?: string };
 
+function readDismissed(): boolean {
+  try {
+    return window.sessionStorage.getItem(TEASER_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function writeDismissed(): void {
+  try {
+    window.sessionStorage.setItem(TEASER_KEY, "1");
+  } catch {
+    // 저장소가 막혀 있어도 기능은 그대로 둔다. 말풍선이 다시 뜰 뿐이다.
+  }
+}
+
+const CHIP_CLASS =
+  "min-h-11 w-full rounded-[12px] border border-[var(--ask-accent-line)] bg-[var(--ask-accent-soft)] px-3 py-2.5 text-left text-[13px] text-[var(--ask-accent-ink)] motion-safe:transition-colors hover:bg-[var(--ask-accent-line)] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ask-accent)]";
+
 export function AskPortfolio() {
   const [isOpen, setIsOpen] = useState(false);
-  const [turns, setTurns] = useState<Turn[]>([]);
-  const [input, setInput] = useState("");
+  const [turns, setTurns] = useState<AskTurn[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const endRef = useRef<HTMLDivElement>(null);
+  const [errorText, setErrorText] = useState<string | null>(null);
+  const [teaserVisible, setTeaserVisible] = useState(false);
+  const [lift, setLift] = useState(0);
 
+  // 3초 뒤 질문 예시 말풍선. 이미 닫았던 세션이면 띄우지 않는다.
   useEffect(() => {
-    endRef.current?.scrollIntoView({ block: "end" });
-  }, [turns, isLoading, errorMessage]);
+    if (readDismissed()) return;
+    const timer = window.setTimeout(() => setTeaserVisible(true), TEASER_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // 푸터가 화면에 걸리면 그만큼 위로 올린다. 푸터가 완전히 보이면 푸터 높이 + 여유.
+  useEffect(() => {
+    const footer = document.getElementById("site-footer");
+    if (!footer) return;
+
+    let inView = false;
+    const measure = () => {
+      if (!inView) {
+        setLift(0);
+        return;
+      }
+      const rect = footer.getBoundingClientRect();
+      const visible = Math.min(Math.max(0, window.innerHeight - rect.top), rect.height);
+      setLift(visible > 0 ? visible + FOOTER_GAP_PX : 0);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry?.isIntersecting ?? false;
+        measure();
+      },
+      { threshold: 0 },
+    );
+    observer.observe(footer);
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  function dismissTeaser() {
+    setTeaserVisible(false);
+    writeDismissed();
+  }
+
+  function toggleOpen() {
+    dismissTeaser();
+    setIsOpen((open) => !open);
+  }
 
   async function ask(question: string) {
     const text = question.trim();
     if (!text || isLoading) return;
 
-    const next: Turn[] = [...turns, { role: "user", content: text }];
+    const next: AskTurn[] = [...turns, { role: "user", content: text }];
     setTurns(next);
-    setInput("");
-    setErrorMessage(null);
+    setErrorText(null);
     setIsLoading(true);
 
     try {
@@ -50,135 +122,88 @@ export function AskPortfolio() {
       });
       const data = (await res.json().catch(() => null)) as ApiResponse | null;
       if (!res.ok || !data?.reply) {
-        setErrorMessage(data?.error ?? "답변을 가져오지 못했습니다. 잠시 후 다시 시도해 주세요.");
+        setErrorText(data?.error ?? ASK_ERROR_TEXT);
         return;
       }
       setTurns((prev) => [...prev, { role: "assistant", content: data.reply ?? "" }]);
     } catch {
-      setErrorMessage("네트워크 오류로 답변을 가져오지 못했습니다.");
+      setErrorText(ASK_ERROR_TEXT);
     } finally {
       setIsLoading(false);
     }
   }
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    void ask(input);
+  function startChat(question: string) {
+    dismissTeaser();
+    setIsOpen(true);
+    void ask(question);
   }
 
-  function onPanelKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === "Escape") setIsOpen(false);
-  }
-
-  if (!isOpen) {
-    return (
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        aria-expanded={false}
-        aria-controls={PANEL_ID}
-        className="fixed bottom-5 right-5 z-50 rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:bottom-6 sm:right-6"
-      >
-        포트폴리오에게 묻기
-      </button>
-    );
-  }
+  const rootStyle = { ...ASK_THEME, "--ask-lift": `${lift}px` } as CSSProperties;
 
   return (
-    <div
-      id={PANEL_ID}
-      role="dialog"
-      aria-modal="false"
-      aria-labelledby="ask-portfolio-title"
-      onKeyDown={onPanelKeyDown}
-      className="fixed bottom-5 right-5 z-50 flex h-[min(560px,calc(100dvh-6rem))] w-[min(440px,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card sm:bottom-6 sm:right-6"
-    >
-      <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
-        <div className="min-w-0">
-          <p id="ask-portfolio-title" className="text-base font-semibold text-foreground">
-            포트폴리오에게 묻기
-          </p>
-          <p className="text-sm text-muted-foreground">이 사이트에 적힌 내용만 근거로 답합니다</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setIsOpen(false)}
-          aria-label="닫기"
-          className="shrink-0 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:bg-card-2 hover:text-foreground"
-        >
-          닫기
-        </button>
-      </header>
-
-      <div className="flex-1 overflow-y-auto px-4 py-4" aria-live="polite">
-        {turns.length === 0 && (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm text-muted-foreground">
-              궁금한 점을 골라 보거나 직접 적어 주세요.
-            </p>
-            <ul className="flex flex-col gap-2">
-              {SUGGESTIONS.map((q) => (
-                <li key={q}>
-                  <button
-                    type="button"
-                    onClick={() => void ask(q)}
-                    disabled={isLoading}
-                    className="w-full rounded-md border border-border px-3 py-2.5 text-left text-base text-foreground transition-colors hover:bg-card-2 disabled:opacity-50"
-                  >
-                    {q}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        <ol className="flex flex-col gap-3">
-          {turns.map((turn, i) => (
-            <li
-              key={`${turn.role}-${i}`}
-              className={
-                turn.role === "user"
-                  ? "ml-auto max-w-[85%] rounded-xl bg-card-2 px-3 py-2 text-base font-semibold text-foreground"
-                  : "max-w-[92%] rounded-xl border border-border px-3 py-2 text-base leading-relaxed text-foreground"
-              }
+    <div style={rootStyle}>
+      {teaserVisible && !isOpen && (
+        <div className="ask-pop fixed right-8 bottom-[calc(116px_+_var(--ask-lift))] z-50 w-[340px] rounded-[18px] bg-white p-5 shadow-[0_12px_40px_rgba(17,17,17,0.16)] max-[640px]:right-4 max-[640px]:w-[calc(100vw_-_32px)] max-[640px]:bottom-[calc(84px_+_var(--ask-lift))]">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="text-[15px] font-bold text-[var(--ask-ink)]">
+                바쁘시면 AI에게 물어보세요
+              </p>
+              <p className="mt-1 text-[13px] text-[var(--ask-muted)]">
+                프로젝트 설명을 요약해드려요
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={dismissTeaser}
+              aria-label="닫기"
+              className="-mt-2 -mr-2 grid size-11 shrink-0 place-items-center rounded-full text-[var(--ask-muted)] motion-safe:transition-colors hover:bg-[var(--ask-paper)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ask-accent)]"
             >
-              {turn.content}
-            </li>
-          ))}
-          {isLoading && <li className="text-sm text-muted-foreground">답변을 만드는 중입니다…</li>}
-        </ol>
+              <CloseIcon className="size-4" />
+            </button>
+          </div>
+          <ul className="mt-4 flex flex-col gap-2">
+            {ASK_SUGGESTIONS.map((q) => (
+              <li key={q}>
+                <button type="button" onClick={() => startChat(q)} className={CHIP_CLASS}>
+                  {q}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
-        {errorMessage && (
-          <p role="alert" className="mt-3 text-sm text-live">
-            {errorMessage}
-          </p>
-        )}
-        <div ref={endRef} />
-      </div>
-
-      <form onSubmit={onSubmit} className="flex gap-2 border-t border-border p-3">
-        <label htmlFor="ask-portfolio-input" className="sr-only">
-          포트폴리오에 질문하기
-        </label>
-        <input
-          id="ask-portfolio-input"
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          maxLength={500}
-          autoFocus
-          placeholder="궁금한 점을 적어 주세요"
-          className="min-w-0 flex-1 rounded-lg border border-border bg-background px-3 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+      {isOpen && (
+        <AskPortfolioPanel
+          turns={turns}
+          isLoading={isLoading}
+          errorText={errorText}
+          onSend={(q) => void ask(q)}
+          onClose={() => setIsOpen(false)}
         />
-        <button
-          type="submit"
-          disabled={isLoading || input.trim().length === 0}
-          className="rounded-lg bg-primary px-5 py-2.5 text-base font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
-        >
-          묻기
-        </button>
-      </form>
+      )}
+
+      <button
+        type="button"
+        onClick={toggleOpen}
+        aria-expanded={isOpen}
+        aria-controls={PANEL_ID}
+        className="ask-rise fixed right-8 bottom-[calc(32px_+_var(--ask-lift))] z-50 flex h-[68px] items-center gap-3.5 rounded-full bg-[var(--ask-accent)] pr-7 pl-3 text-left text-white shadow-[0_10px_28px_rgba(76,91,212,0.38),0_2px_6px_rgba(17,17,17,0.12)] motion-safe:transition-[bottom,transform,background-color] motion-safe:duration-300 hover:bg-[var(--ask-accent-hover)] motion-safe:hover:-translate-y-[3px] focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--ask-accent)] max-[640px]:right-4 max-[640px]:bottom-[calc(16px_+_var(--ask-lift))] max-[640px]:h-14"
+      >
+        <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-[var(--ask-accent)]">
+          <SparkleIcon className="size-6" />
+        </span>
+        <span className="flex flex-col">
+          <span className="text-[16px] leading-tight font-bold">
+            {isOpen ? "닫기" : "AI와 자유롭게 물어보기"}
+          </span>
+          <span className="text-[12px] opacity-85 max-[640px]:hidden">
+            궁금한 건 바로 답해드려요
+          </span>
+        </span>
+      </button>
     </div>
   );
 }
