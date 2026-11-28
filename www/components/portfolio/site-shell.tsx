@@ -25,9 +25,9 @@ export const DISPLAY = "font-extrabold tracking-[-0.025em]";
 const NAV = [
   { href: "/", label: "소개" },
   { href: "/projects", label: "프로젝트" },
+  { href: "/demos", label: "데모" },
   { href: "/skills", label: "기술" },
   { href: "/sites", label: "사이트" },
-  { href: "/demos", label: "데모" },
 ] as const;
 
 /**
