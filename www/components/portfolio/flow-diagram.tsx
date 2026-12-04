@@ -4,25 +4,19 @@ import { Emphasis } from "@/components/portfolio/emphasis";
 import { cn } from "@/lib/utils";
 
 /**
- * 기술 흐름도 — 위에서 아래로 흐르는 단계 도면. 서버 컴포넌트다(상태도 fetch도 없다).
+ * 기술 흐름도 — 가운데로 쌓이는 순서도. 서버 컴포넌트다(상태도 fetch도 없다).
  *
- * **SVG 가 아니라 DOM 이다.** 좌표를 손으로 쥐지 않으므로 라이트/다크 토큰이
- * 그대로 먹고, 긴 한글 라벨이 칸을 넘기지 않고, 글자가 선택·검색된다. 대가는
- * 자유로운 분기선을 못 그리는 것이다 — 그래서 모델이 세로 한 줄이고, 병렬은
- * 한 단계에 칸을 나란히 두는 것으로, 빠지는 길은 단계 아래 붉은 막대로 적는다.
+ * **DOM 과 CSS 로 그린다.** 좌표를 손으로 쥐지 않으므로 라이트/다크 토큰이
+ * 그대로 먹고, 긴 한글 라벨이 칸을 넘기지 않고, 글자가 선택·검색된다. 화살표만
+ * 작은 SVG 를 쓴다.
  *
- * **한 단계는 한 띠다** (2026-10-08). 전에는 단계의 연결말이 칸 위에 한 줄을
- * 따로 차지해 단계마다 높이가 두 겹이었다. 지금은 넓은 화면에서 왼쪽 칸(연결말)
- * 과 오른쪽 칸(카드)으로 갈라 **같은 줄에** 둔다. 카드의 열은 모든 단계에서
- * 같은 x 에 서므로 눈이 좌우로 튀지 않는다. 좁은 화면에서는 연결말이 카드 위로
- * 올라가 한 열로 쌓인다.
+ * **가운데 정렬이다** (2026-10-08). 전에는 연결말을 왼쪽 열에 따로 두어서 글과
+ * 칸이 화면 양 끝에 떨어졌다. 지금은 단계마다 **화살표 → 조건 글 → 칸** 이 한
+ * 중심선 위에 선다. 조건은 화살표 위에 붙으니 어느 칸으로 가는 조건인지 한눈에
+ * 보인다. 병렬 칸은 같은 줄에 나란히, 빠지는 길은 칸 아래 붉은 막대로 적는다.
  *
- * **레일은 하나다.** 왼쪽 세로선과 점이 순서를 말하고, 마지막 단계에서 선을 끊는다.
- * 번호는 달지 않는다 — 레일이 이미 순서를 말한다.
- *
- * **종류는 색이 아니라 모양으로 먼저 갈린다.** 색은 둘만 쓴다 (DESIGN.md §2):
- * 모델 칸의 블루, 빠지는 길의 레드. 나머지 종류는 중립 표면 위의 도형과 이름으로
- * 읽힌다 — 색각 이상에서도 같은 말이 남는다.
+ * **색은 둘만 쓴다** (DESIGN.md §2): 모델 칸의 블루, 빠지는 길의 레드.
+ * 나머지 종류는 도형과 이름으로 갈린다 — 색각 이상에서도 같은 말이 남는다.
  */
 
 /** 칸의 종류. 색이 아니라 **도형과 이름**으로 갈린다. */
@@ -70,7 +64,7 @@ export type FlowStep = {
   nodes: readonly FlowNode[];
   /** 칸이 둘 이상일 때 왜 나란한지 — "동시 호출" · "둘 중 하나". */
   parallel?: string;
-  /** 이 단계로 들어오는 화살표에 붙는 말. 첫 단계는 비운다. */
+  /** 이 단계로 들어오는 화살표 위에 붙는 조건. 첫 단계는 비운다. */
   edge?: string;
   /** 여기서 빠져나가는 길 — 반려·보류·폴백. 레드는 이 자리에만 선다. */
   exit?: { label: string; detail: string };
@@ -101,19 +95,11 @@ export function FlowDiagram({ flow }: { flow: Flow }) {
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{flow.summary}</p>
       </figcaption>
 
-      <div className="px-5 py-6 sm:px-6">
-        {/* 레일은 `<li>` 의 왼쪽 테두리다. 마지막 단계만 선을 끊어 흐름이
-            거기서 끝났음을 말한다 — 선이 허공으로 더 내려가지 않는다. */}
-        <ol className="flex flex-col">
-          {flow.steps.map((step) => (
-            <li
-              key={step.nodes.map((n) => n.label).join("|")}
-              className="relative border-l border-border pb-6 pl-6 last:border-transparent last:pb-0 sm:pl-8"
-            >
-              <span
-                aria-hidden
-                className="absolute -left-[4px] top-2 size-[7px] rounded-full bg-foreground/40"
-              />
+      <div className="px-5 py-8 sm:px-6">
+        <ol className="mx-auto flex max-w-3xl flex-col items-stretch">
+          {flow.steps.map((step, index) => (
+            <li key={step.nodes.map((n) => n.label).join("|")} className="flex flex-col">
+              {index > 0 && <Connector label={step.edge} />}
               <StepBlock step={step} />
             </li>
           ))}
@@ -141,60 +127,80 @@ export function flowAnchorId(no: string): string {
   return `flow-${no}`;
 }
 
-function StepBlock({ step }: { step: FlowStep }) {
-  const isParallel = step.nodes.length > 1;
-  /* 연결말과 병렬 사유는 같은 자리에 선다. 데이터에 `edge: ""` 가 섞여 있어
-     빈 문자열은 그냥 떨어져 나간다. */
-  const lead = step.edge || (isParallel ? step.parallel : undefined);
-
+/** 단계와 단계 사이. 세로선, 조건 글, 화살촉 순서로 가운데 선다. */
+function Connector({ label }: { label?: string }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
-      <p className="text-xs leading-5 text-muted-foreground sm:pt-2 sm:text-right">{lead}</p>
-
-      <div className="flex min-w-0 flex-col gap-3">
-        <div
-          className={cn(
-            "grid gap-3",
-            /* 병렬 칸은 폭을 나눠 쓰고, 모바일에서는 세로로 쌓인다. 셋까지만
-               가로로 두는 이유는 넷이 되면 한 칸이 글자 두 자 폭이 된다. */
-            isParallel && step.nodes.length === 2 && "sm:grid-cols-2",
-            isParallel && step.nodes.length >= 3 && "sm:grid-cols-3",
-          )}
-        >
-          {step.nodes.map((node) => (
-            <NodeCard key={node.label} node={node} />
-          ))}
-        </div>
-
-        {step.loop && (
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <RotateCcw aria-hidden className="size-3.5 shrink-0" />
-            {step.loop}
-          </p>
-        )}
-
-        {/* 빠져나가는 길. 카드가 아니라 **주석처럼** 읽혀야 한다 — 같은 모양의
-            칸이면 다음 단계로 이어지는 칸처럼 보이고, 그러면 반려가 흐름의 일부가
-            된다. 그래서 테두리 없이 붉은 막대와 붉은 글자만 남겼다. */}
-        {step.exit && (
-          <div className="flex gap-3 rounded-md bg-live/5 py-2 pl-3 pr-3">
-            <span aria-hidden className="w-0.5 shrink-0 self-stretch rounded-full bg-live" />
-            <div className="min-w-0">
-              <p className="text-xs font-semibold text-live">{step.exit.label}</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                {step.exit.detail}
-              </p>
-            </div>
-          </div>
-        )}
-      </div>
+    <div aria-hidden={!label} className="flex flex-col items-center gap-1.5 py-3">
+      <span className="h-3 w-px bg-foreground/25" />
+      {label && (
+        <span className="rounded-full border border-border bg-surface-2 px-3 py-1 text-xs leading-none text-muted-foreground">
+          {label}
+        </span>
+      )}
+      <span className="h-3 w-px bg-foreground/25" />
+      <svg width="10" height="6" viewBox="0 0 10 6" className="text-foreground/40">
+        <path d="M0 0 L5 6 L10 0 Z" fill="currentColor" />
+      </svg>
     </div>
   );
 }
 
-function NodeCard({ node }: { node: FlowNode }) {
+function StepBlock({ step }: { step: FlowStep }) {
+  const isParallel = step.nodes.length > 1;
+
   return (
-    <div className={cn("flex min-w-0 flex-col rounded-xl px-3.5 py-3", KIND_STYLE[node.kind])}>
+    <div className="flex flex-col items-center gap-3">
+      {isParallel && step.parallel && (
+        <p className="text-xs text-muted-foreground">{step.parallel}</p>
+      )}
+
+      <div
+        className={cn(
+          "flex w-full flex-wrap justify-center gap-3",
+          isParallel ? "items-stretch" : "items-start",
+        )}
+      >
+        {step.nodes.map((node) => (
+          <NodeCard key={node.label} node={node} wide={isParallel} />
+        ))}
+      </div>
+
+      {step.loop && (
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <RotateCcw aria-hidden className="size-3.5 shrink-0" />
+          {step.loop}
+        </p>
+      )}
+
+      {/* 빠져나가는 길. 카드가 아니라 **주석처럼** 읽혀야 한다 — 같은 모양의
+          칸이면 다음 단계로 이어지는 칸처럼 보이고, 그러면 반려가 흐름의 일부가
+          된다. 그래서 테두리 없이 붉은 막대와 붉은 글자만 남겼다. */}
+      {step.exit && (
+        <div className="flex w-full max-w-xl gap-3 rounded-md bg-live/5 py-2.5 pl-3 pr-4">
+          <span aria-hidden className="w-0.5 shrink-0 self-stretch rounded-full bg-live" />
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-live">{step.exit.label}</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+              {step.exit.detail}
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function NodeCard({ node, wide }: { node: FlowNode; wide: boolean }) {
+  return (
+    <div
+      className={cn(
+        "flex min-w-0 flex-col rounded-xl px-4 py-3",
+        KIND_STYLE[node.kind],
+        /* 한 칸이면 읽기 좋은 폭으로 가운데, 나란하면 같은 폭을 나눠 쓴다.
+           셋까지만 가로로 두는 이유는 넷이 되면 한 칸이 글자 두 자 폭이 된다. */
+        wide ? "w-full sm:w-64 sm:flex-1" : "w-full max-w-md",
+      )}
+    >
       <div className="flex items-center gap-2">
         <span aria-hidden className={cn("shrink-0", KIND_MARK[node.kind])} />
         <span

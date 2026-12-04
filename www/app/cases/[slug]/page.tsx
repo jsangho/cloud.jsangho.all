@@ -152,9 +152,9 @@ export default async function CasePage({ params }: Props) {
 
       <Block id="flows" title="기술 흐름">
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          도면 {study.flows.length}장입니다. 왼쪽 세로선을 따라 위에서 아래로 흐르고, 나란한 칸은
-          동시에 일어나는 일입니다. 빨간 줄이 붙은 칸은 그 자리에서 빠져나가는 길 —
-          반려·보류·폴백입니다.
+          도면 {study.flows.length}장입니다. 위에서 아래로 흐르고, 화살표 옆 글은 다음 단계로
+          넘어가는 조건입니다. 나란한 칸은 동시에 일어나는 일이고, 붉은 줄이 붙은 칸은 그 자리에서
+          빠져나가는 길 — 반려·보류·폴백입니다.
         </p>
         <ol className="mt-5 flex flex-wrap gap-2">
           {study.flows.map((flow) => (
@@ -218,9 +218,14 @@ export default async function CasePage({ params }: Props) {
                       <p className="mt-1 text-sm tabular-nums text-muted-foreground">{item.date}</p>
                     )}
                   </div>
-                  <p className="text-base leading-relaxed text-[#3D4147] sm:col-span-8">
-                    <Emphasis text={item.body} />
-                  </p>
+                  <div className="flex flex-col gap-3 sm:col-span-8">
+                    <p className="text-lg font-semibold leading-snug text-brand-link">
+                      {item.headline}
+                    </p>
+                    <p className="text-base leading-relaxed text-[#3D4147]">
+                      <Emphasis text={item.body} />
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
