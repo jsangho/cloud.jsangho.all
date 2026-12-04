@@ -82,24 +82,26 @@ export default async function DemoPage({ params }: Props) {
         </ul>
       </Block>
 
-      <Block id="accounts" title="시연용 계정">
-        <p className="text-base text-muted-foreground">
-          데모 전용 계정입니다. 실제 운영 계정이 아니며 더미 데이터만 다룹니다.
-        </p>
-        <ul className="mt-2 divide-y divide-border border-y border-border">
-          {demo.accounts.map((account) => (
-            <li key={account.id} className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-6">
-              <span className="text-base text-foreground sm:col-span-3">{account.role}</span>
-              <span className="font-mono text-sm text-foreground sm:col-span-4">
-                ID {account.id}
-              </span>
-              <span className="font-mono text-sm text-foreground sm:col-span-5">
-                비밀번호 {account.password}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Block>
+      {demo.accounts.length > 0 && (
+        <Block id="accounts" title="시연용 계정">
+          <p className="text-base text-muted-foreground">
+            데모 전용 계정입니다. 실제 운영 계정이 아니며 더미 데이터만 다룹니다.
+          </p>
+          <ul className="mt-2 divide-y divide-border border-y border-border">
+            {demo.accounts.map((account) => (
+              <li key={account.id} className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:gap-6">
+                <span className="text-base text-foreground sm:col-span-3">{account.role}</span>
+                <span className="font-mono text-sm text-foreground sm:col-span-4">
+                  ID {account.id}
+                </span>
+                <span className="font-mono text-sm text-foreground sm:col-span-5">
+                  비밀번호 {account.password}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Block>
+      )}
 
       <Block id="not-yet" title="아직 없는 것">
         <ul className="flex flex-col gap-3">
