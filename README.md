@@ -3,6 +3,8 @@
 개인 포트폴리오(`jsangho.cloud`)와 그 뒤에서 돌아가는 서비스를 한 저장소에 모았다.
 백엔드는 허브-스포크 구조의 모듈러 모놀리스이고, 프론트는 Next.js다.
 
+**목차**: [한눈에 보기](#한눈에-보기) · [전체 구조](#1-전체-구조) · [백엔드 구조](#2-백엔드-앱-구조--허브와-스포크) · [요청 경로](#3-요청-한-번의-경로) · [로컬 개발](#4-로컬-개발) · [브랜치와 배포](#5-브랜치와-배포) · [저장소 구조](#6-저장소-구조) · [**트러블슈팅**](#7-트러블슈팅) · [환경 변수](#8-환경-변수) · [실행](#9-실행) · [검증 게이트](#10-검증-게이트)
+
 ---
 
 ## 한눈에 보기
@@ -15,34 +17,22 @@
 | 🗄️ 데이터 | 외부 관리형 Postgres(**Supabase**). 클러스터 안에는 DB를 두지 않는다 |
 | 🧪 데모 | `/demos`에 기능 학습용 데모(DeskCue, Clausely)를 모아 둔다 |
 
+도면의 칸 종류는 다음과 같다. 칩 이름이 칸의 성격을 말한다.
+
+| 칩 | 뜻 |
+|----|----|
+| 코드 | 결정론 코드. 같은 입력이면 같은 출력 |
+| 모델 | 언어·비전 모델 (블루) |
+| 저장 | 저장소 |
+| 외부 | 외부 서비스·공개 소스 (점선) |
+| 관문 | 통과하지 못하면 빠지는 자리 |
+| 산출 | 사람이 보는 산출물 |
+
 ---
 
 ## 1. 전체 구조
 
-```mermaid
-%%{init: {"theme": "neutral"}}%%
-flowchart LR
-    U(["방문자"]) --> V["jsangho.cloud<br/>Vercel · www/"]
-    U --> API["api.jsangho.cloud"]
-    U --> AUTH["auth.jsangho.cloud"]
-
-    API --> CF["cloudflared 터널"]
-    CF --> BE["backend :8000<br/>main.py"]
-    AUTH --> AG["auth :9000<br/>auth_main.py · 미노출"]
-
-    BE --> DB[("Supabase<br/>Postgres")]
-    AG --> DB
-    BE --> EXT["외부 서비스<br/>Gemini · n8n · S3"]
-
-    V -. "API 호출" .-> API
-
-    classDef paper fill:#EBEDEA,stroke:#D3D7DB,color:#17191C
-    classDef ink fill:#17191C,stroke:#17191C,color:#F5F6F4
-    classDef accent fill:#F5F6F4,stroke:#2A4FBF,color:#17191C,stroke-width:2px
-    class V,API,CF,AUTH,AG,EXT paper
-    class BE accent
-    class DB ink
-```
+![전체 구조](_docs/readme/01-architecture.svg)
 
 엔트리포인트는 두 개다. `auth_main.py`(9000)는 외부에 노출하지 않고 인증 요청만 받는다.
 
@@ -50,35 +40,7 @@ flowchart LR
 
 ## 2. 백엔드 앱 구조 — 허브와 스포크
 
-스포크는 허브만 import한다. 스포크끼리 직접 import하면 `lint-imports` 계약에 걸려 커밋이 멈춘다.
-
-```mermaid
-%%{init: {"theme": "neutral"}}%%
-flowchart TB
-    subgraph SPOKE["스포크 · 기능 앱"]
-        direction LR
-        K["kayfabe<br/>예측 · 랭킹 · 기록"]
-        A["admin<br/>페르소나 에이전트"]
-        H["heyman<br/>메일 · 알림 · 관리자 전용"]
-        L["lion_king<br/>사진 · 구조 템플릿"]
-    end
-
-    O{{"ontology<br/>허브 · 공유 커널"}}
-
-    K --> O
-    A --> O
-    H --> O
-    L --> O
-
-    AU["auth<br/>격리 · 누구도 import 불가"]
-
-    classDef paper fill:#EBEDEA,stroke:#D3D7DB,color:#17191C
-    classDef accent fill:#F5F6F4,stroke:#2A4FBF,color:#17191C,stroke-width:2px
-    classDef iso fill:#F5F6F4,stroke:#17191C,color:#17191C,stroke-dasharray: 4 3
-    class K,A,H,L paper
-    class O accent
-    class AU iso
-```
+![허브와 스포크](_docs/readme/02-hub-spoke.svg)
 
 | 앱 | 역할 | API 접두사 | 상태 |
 |----|------|-----------|------|
@@ -93,50 +55,13 @@ flowchart TB
 
 ## 3. 요청 한 번의 경로
 
-```mermaid
-%%{init: {"theme": "neutral"}}%%
-sequenceDiagram
-    autonumber
-    participant B as 브라우저
-    participant W as www (Next.js)
-    participant C as cloudflared
-    participant S as backend
-    participant H as ontology (허브)
-    participant D as Supabase
-
-    B->>W: 페이지 요청
-    W-->>B: HTML · 정적 자산
-    B->>C: api.jsangho.cloud/api/...
-    C->>S: 터널 전달
-    S->>H: 공유 로직 호출 (스포크 → 허브)
-    H-->>S: 결과
-    S->>D: 조회 / 저장
-    D-->>S: 행
-    S-->>B: JSON
-```
+![요청 한 번의 경로](_docs/readme/03-request-path.svg)
 
 ---
 
 ## 4. 로컬 개발
 
-```mermaid
-%%{init: {"theme": "neutral"}}%%
-flowchart LR
-    A["코드 수정"] --> B{"백엔드?"}
-    B -- 예 --> C["ruff · lint-imports"]
-    B -- 아니오 --> D["pnpm lint · type-check"]
-    C --> E["k3s-up.sh --no-build"]
-    E --> F["rollout restart<br/>deploy/backend"]
-    D --> G["pnpm dev"]
-    F --> H["로컬 k3s 반영"]
-    G --> H
-    H --> I["commit · push"]
-
-    classDef paper fill:#EBEDEA,stroke:#D3D7DB,color:#17191C
-    classDef accent fill:#F5F6F4,stroke:#2A4FBF,color:#17191C,stroke-width:2px
-    class A,B,C,D,E,F,G paper
-    class H,I accent
-```
+![로컬 개발 흐름](_docs/readme/05-local-dev.svg)
 
 | 명령 | 언제 쓰나 |
 |------|----------|
@@ -149,44 +74,13 @@ flowchart LR
 
 ## 5. 브랜치와 배포
 
-```mermaid
-%%{init: {"theme": "neutral"}}%%
-flowchart LR
-    HO["ho<br/>작업 브랜치"] --> MAIN["main<br/>기본 브랜치"]
-    HO --> MESSI["messi<br/>미러"]
-    HO --> AWS["aws<br/>서버 기준"]
-
-    MAIN --> VER["Vercel 자동 배포<br/>프론트"]
-    AWS --> ORA["Oracle 서버<br/>docker compose · 백엔드"]
-
-    classDef paper fill:#EBEDEA,stroke:#D3D7DB,color:#17191C
-    classDef accent fill:#F5F6F4,stroke:#2A4FBF,color:#17191C,stroke-width:2px
-    class MAIN,MESSI,AWS paper
-    class HO accent
-    class VER,ORA paper
-```
+![브랜치와 배포](_docs/readme/06-branches.svg)
 
 ---
 
 ## 6. 저장소 구조
 
-```mermaid
-%%{init: {"theme": "neutral"}}%%
-flowchart TB
-    R["jsangho.cloud"] --> W["www/<br/>Next.js 포트폴리오 · 데모"]
-    R --> F["fastapi/<br/>apps 6개 · core · Dockerfile"]
-    R --> FL["flutter/<br/>Flutter 앱"]
-    R --> AM["a2a-mcp/<br/>에이전트 · MCP 실험"]
-    R --> K8["k8s/<br/>로컬 k3s 매니페스트"]
-    R --> S["scripts/<br/>k3s-up.sh · validate_harness.py"]
-    R --> D["deploy/<br/>systemd 유닛"]
-    R --> DOC["_docs/<br/>공통 운영 문서"]
-
-    classDef paper fill:#EBEDEA,stroke:#D3D7DB,color:#17191C
-    classDef accent fill:#F5F6F4,stroke:#2A4FBF,color:#17191C,stroke-width:2px
-    class W,F,FL,AM,K8,S,D,DOC paper
-    class R accent
-```
+![저장소 구조](_docs/readme/07-repo-structure.svg)
 
 ---
 
@@ -194,19 +88,7 @@ flowchart TB
 
 프로젝트마다 실제로 부딪힌 문제를 정리했다. 근거는 커밋 메시지와 운영 기록이고, 기록이 없는 프로젝트는 비워 두었다.
 
-```mermaid
-%%{init: {"theme": "neutral"}}%%
-flowchart LR
-    S["운영에서 본 증상"] --> R["실측으로 재현"]
-    R --> C["가설을 하나씩 지움"]
-    C --> F["최소 변경으로 고침"]
-    F --> G["테스트·게이트로 고정"]
-
-    classDef paper fill:#EBEDEA,stroke:#D3D7DB,color:#17191C
-    classDef accent fill:#F5F6F4,stroke:#2A4FBF,color:#17191C,stroke-width:2px
-    class S,R,C paper
-    class F,G accent
-```
+![트러블슈팅 흐름](_docs/readme/04-troubleshooting.svg)
 
 ### 인프라 · 공통
 
@@ -323,25 +205,7 @@ cd www && pnpm install && pnpm dev
 
 ## 10. 검증 게이트
 
-```mermaid
-%%{init: {"theme": "neutral"}}%%
-flowchart LR
-    subgraph BE["백엔드"]
-        direction TB
-        b1["ruff check --fix"] --> b2["ruff format"] --> b3["lint-imports"]
-    end
-    subgraph FE["프론트엔드"]
-        direction TB
-        f1["pnpm lint"] --> f2["pnpm type-check"] --> f3["pnpm format"]
-    end
-    BE --> P{{"pre-commit"}}
-    FE --> P
-
-    classDef paper fill:#EBEDEA,stroke:#D3D7DB,color:#17191C
-    classDef accent fill:#F5F6F4,stroke:#2A4FBF,color:#17191C,stroke-width:2px
-    class b1,b2,b3,f1,f2,f3 paper
-    class P accent
-```
+![검증 게이트](_docs/readme/08-gates.svg)
 
 ---
 

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="680" viewBox="0 0 760 680">
+<rect x="0.5" y="0.5" width="759" height="679" rx="12" fill="#F5F6F4" stroke="#D3D7DB"/>
+<text x="28" y="34" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" letter-spacing="2.4" fill="#5C616A">도 01</text><text x="28" y="60" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="700" fill="#17191C">전체 구조</text><text x="28" y="80.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13" fill="#5C616A">방문자는 프론트나 API 도메인으로 들어온다. API는 터널을 거쳐 백엔드로 가고 상태는 외부 DB에 둔다.</text>
+<line x1="0" y1="96.5" x2="760" y2="96.5" stroke="#D3D7DB"/>
+<g transform="translate(0,6.0)">
+<line x1="30" y1="116.0" x2="30" y2="478.0" stroke="#D3D7DB" stroke-width="1"/>
+<circle cx="30" cy="116.0" r="3.5" fill="#D3D7DB"/>
+<circle cx="30" cy="210.0" r="3.5" fill="#D3D7DB"/>
+<circle cx="30" cy="344.0" r="3.5" fill="#D3D7DB"/>
+<circle cx="30" cy="478.0" r="3.5" fill="#D3D7DB"/>
+<rect x="52.0" y="114.0" width="680.0" height="68.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="66.0" y="126.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="139.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">외부</text>
+<text x="112.0" y="140.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">방문자</text>
+<text x="66.0" y="162.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">브라우저</text>
+<text x="52" y="220.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">화면은 프론트가, 데이터는 API가 맡는다</text>
+<rect x="52.0" y="230.0" width="334.0" height="86.0" rx="12" fill="#F5F6F4" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="242.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="255.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">코드</text>
+<text x="112.0" y="256.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">www · Vercel</text>
+<text x="66.0" y="278.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">Next.js</text>
+<text x="66.0" y="296.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">포트폴리오 · 데모 · KAYFABE</text>
+<rect x="398.0" y="230.0" width="334.0" height="68.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="412.0" y="242.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="419.0" y="255.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">외부</text>
+<text x="458.0" y="256.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">api.jsangho.cloud</text>
+<text x="412.0" y="278.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">cloudflared 터널로 전달</text>
+<text x="52" y="354.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">터널 → 백엔드</text>
+<rect x="52.0" y="364.0" width="334.0" height="86.0" rx="12" fill="#F5F6F4" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="376.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="389.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">코드</text>
+<text x="112.0" y="390.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">backend :8000</text>
+<text x="66.0" y="412.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">main.py</text>
+<text x="66.0" y="430.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">앱 6개 · 허브 1 + 스포크 5</text>
+<rect x="398.0" y="364.0" width="334.0" height="86.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="412.0" y="376.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="419.0" y="389.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">관문</text>
+<text x="458.0" y="390.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">auth :9000</text>
+<text x="412.0" y="412.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">auth_main.py · 외부 미노출</text>
+<text x="412.0" y="430.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">RS256 · JWKS</text>
+<text x="52" y="488.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">상태는 클러스터 밖에 둔다</text>
+<rect x="52.0" y="498.0" width="334.0" height="86.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="510.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="523.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">저장</text>
+<text x="112.0" y="524.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">Supabase Postgres</text>
+<text x="66.0" y="546.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">외부 관리형</text>
+<text x="66.0" y="564.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">pooler 5432 · session</text>
+<rect x="398.0" y="498.0" width="334.0" height="68.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="412.0" y="510.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="419.0" y="523.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">외부</text>
+<text x="458.0" y="524.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">외부 서비스</text>
+<text x="412.0" y="546.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">Gemini · n8n · S3</text>
+</g>
+<g transform="translate(0,6.0)">
+<line x1="0" y1="616.0" x2="760" y2="616.0" stroke="#D3D7DB"/>
+<text x="28" y="634.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">※ 클러스터 안에는 DB를 두지 않는다. 접속 주소는 fastapi/.env 한 곳에서 정한다.</text>
+</g>
+</svg>

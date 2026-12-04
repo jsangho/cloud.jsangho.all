@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="646" viewBox="0 0 760 646">
+<rect x="0.5" y="0.5" width="759" height="645" rx="12" fill="#F5F6F4" stroke="#D3D7DB"/>
+<text x="28" y="34" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" letter-spacing="2.4" fill="#5C616A">도 07</text><text x="28" y="60" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="700" fill="#17191C">저장소 구조</text><text x="28" y="80.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13" fill="#5C616A">최상위 폴더는 여덟 개다. 백엔드와 프론트가 나뉘고, 배포 설정과 운영 문서는 따로 모은다.</text>
+<line x1="0" y1="96.5" x2="760" y2="96.5" stroke="#D3D7DB"/>
+<g transform="translate(0,6.0)">
+<line x1="30" y1="116.0" x2="30" y2="406.0" stroke="#D3D7DB" stroke-width="1"/>
+<circle cx="30" cy="116.0" r="3.5" fill="#D3D7DB"/>
+<circle cx="30" cy="210.0" r="3.5" fill="#D3D7DB"/>
+<circle cx="30" cy="406.0" r="3.5" fill="#D3D7DB"/>
+<rect x="52.0" y="114.0" width="680.0" height="68.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="126.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="139.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">산출</text>
+<text x="112.0" y="140.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">jsangho.cloud</text>
+<text x="66.0" y="162.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">저장소 루트</text>
+<text x="52" y="220.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">앱 코드</text>
+<rect x="52.0" y="230.0" width="218.7" height="68.0" rx="12" fill="#F5F6F4" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="242.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="255.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">코드</text>
+<text x="112.0" y="256.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">www/</text>
+<text x="66.0" y="278.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">Next.js 포트폴리오 · 데모</text>
+<rect x="282.7" y="230.0" width="218.7" height="68.0" rx="12" fill="#F5F6F4" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="296.7" y="242.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="303.7" y="255.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">코드</text>
+<text x="342.7" y="256.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">fastapi/</text>
+<text x="296.7" y="278.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">apps 6개 · core · Dockerfile</text>
+<rect x="513.3" y="230.0" width="218.7" height="68.0" rx="12" fill="#F5F6F4" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="527.3" y="242.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="534.3" y="255.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">코드</text>
+<text x="573.3" y="256.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">flutter/</text>
+<text x="527.3" y="278.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">Flutter 앱</text>
+<rect x="52.0" y="310.0" width="218.7" height="68.0" rx="12" fill="#F5F6F4" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="322.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="335.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">코드</text>
+<text x="112.0" y="336.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">a2a-mcp/</text>
+<text x="66.0" y="358.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">에이전트 · MCP 실험</text>
+<text x="52" y="416.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">운영 · 배포 설정</text>
+<rect x="52.0" y="426.0" width="218.7" height="68.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="438.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="451.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">저장</text>
+<text x="112.0" y="452.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">k8s/</text>
+<text x="66.0" y="474.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">로컬 k3s 매니페스트</text>
+<rect x="282.7" y="426.0" width="218.7" height="86.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="296.7" y="438.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="303.7" y="451.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">관문</text>
+<text x="342.7" y="452.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">scripts/</text>
+<text x="296.7" y="474.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">k3s-up.sh · validate_harness</text>
+<text x="296.7" y="492.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">.py</text>
+<rect x="513.3" y="426.0" width="218.7" height="68.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="527.3" y="438.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="534.3" y="451.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">저장</text>
+<text x="573.3" y="452.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">deploy/</text>
+<text x="527.3" y="474.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">systemd 유닛</text>
+<rect x="52.0" y="524.0" width="218.7" height="68.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="536.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="549.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">저장</text>
+<text x="112.0" y="550.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">_docs/</text>
+<text x="66.0" y="572.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">공통 운영 문서 · 이 도면</text>
+</g>
+<g transform="translate(0,6.0)">
+
+</g>
+</svg>
