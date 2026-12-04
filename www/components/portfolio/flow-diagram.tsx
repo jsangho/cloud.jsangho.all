@@ -4,16 +4,18 @@ import { Emphasis } from "@/components/portfolio/emphasis";
 import { cn } from "@/lib/utils";
 
 /**
- * 기술 흐름도 — 가운데로 쌓이는 순서도. 서버 컴포넌트다(상태도 fetch도 없다).
+ * 기술 흐름도 — 번호 순서대로 읽는 단계 격자. 서버 컴포넌트다(상태도 fetch도 없다).
  *
- * **DOM 과 CSS 로 그린다.** 좌표를 손으로 쥐지 않으므로 라이트/다크 토큰이
- * 그대로 먹고, 긴 한글 라벨이 칸을 넘기지 않고, 글자가 선택·검색된다. 화살표만
- * 작은 SVG 를 쓴다.
+ * **세로로 길게 쌓지 않는다** (2026-10-08 사용자). 단계가 여덟이면 세로 한 줄은
+ * 화면 여러 장이 되어 흐름을 따라가기 어렵다. 그래서 단계를 **격자**에 놓는다 —
+ * 넓은 화면은 세 칸, 중간은 두 칸, 좁은 화면은 한 칸. 읽는 순서는 번호가 말한다.
  *
- * **가운데 정렬이다** (2026-10-08). 전에는 연결말을 왼쪽 열에 따로 두어서 글과
- * 칸이 화면 양 끝에 떨어졌다. 지금은 단계마다 **화살표 → 조건 글 → 칸** 이 한
- * 중심선 위에 선다. 조건은 화살표 위에 붙으니 어느 칸으로 가는 조건인지 한눈에
- * 보인다. 병렬 칸은 같은 줄에 나란히, 빠지는 길은 칸 아래 붉은 막대로 적는다.
+ * 각 칸의 머리는 「번호 + 그 단계로 들어오는 조건」이다. 조건이 칸마다 붙어 있어서
+ * 화살표를 따라가지 않아도 어느 단계인지 알 수 있다. 같은 칸 안의 카드는 나란한
+ * 것들이고, 빠지는 길은 붉은 막대로 칸 아래에 적는다.
+ *
+ * **DOM 과 CSS 로 그린다.** 좌표를 손으로 쥐지 않으므로 라이트/다크 토큰이 그대로
+ * 먹고, 긴 한글 라벨이 칸을 넘기지 않고, 글자가 선택·검색된다.
  *
  * **색은 둘만 쓴다** (DESIGN.md §2): 모델 칸의 블루, 빠지는 길의 레드.
  * 나머지 종류는 도형과 이름으로 갈린다 — 색각 이상에서도 같은 말이 남는다.
@@ -64,7 +66,7 @@ export type FlowStep = {
   nodes: readonly FlowNode[];
   /** 칸이 둘 이상일 때 왜 나란한지 — "동시 호출" · "둘 중 하나". */
   parallel?: string;
-  /** 이 단계로 들어오는 화살표 위에 붙는 조건. 첫 단계는 비운다. */
+  /** 이 단계로 들어오는 조건. 첫 단계는 비운다. */
   edge?: string;
   /** 여기서 빠져나가는 길 — 반려·보류·폴백. 레드는 이 자리에만 선다. */
   exit?: { label: string; detail: string };
@@ -95,16 +97,17 @@ export function FlowDiagram({ flow }: { flow: Flow }) {
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">{flow.summary}</p>
       </figcaption>
 
-      <div className="px-5 py-8 sm:px-6">
-        <ol className="mx-auto flex max-w-3xl flex-col items-stretch">
-          {flow.steps.map((step, index) => (
-            <li key={step.nodes.map((n) => n.label).join("|")} className="flex flex-col">
-              {index > 0 && <Connector label={step.edge} />}
-              <StepBlock step={step} />
-            </li>
-          ))}
-        </ol>
-      </div>
+      <ol className="grid gap-4 p-4 sm:p-5 md:grid-cols-2 xl:grid-cols-3">
+        {flow.steps.map((step, index) => (
+          <li
+            key={step.nodes.map((n) => n.label).join("|")}
+            className="flex min-w-0 flex-col gap-3 rounded-xl border border-border bg-background p-4"
+          >
+            <StepHead index={index} edge={step.edge} />
+            <StepBody step={step} />
+          </li>
+        ))}
+      </ol>
 
       {flow.notes && flow.notes.length > 0 && (
         <ul className="flex flex-col gap-1.5 border-t border-border bg-surface-2 px-5 py-4 text-xs leading-relaxed text-muted-foreground sm:px-6">
@@ -127,47 +130,32 @@ export function flowAnchorId(no: string): string {
   return `flow-${no}`;
 }
 
-/** 단계와 단계 사이. 세로선, 조건 글, 화살촉 순서로 가운데 선다. */
-function Connector({ label }: { label?: string }) {
+/** 칸의 머리: 번호와 들어오는 조건. 첫 단계는 「시작」이라고 적는다. */
+function StepHead({ index, edge }: { index: number; edge?: string }) {
   return (
-    <div aria-hidden={!label} className="flex flex-col items-center gap-1.5 py-3">
-      <span className="h-3 w-px bg-foreground/25" />
-      {label && (
-        <span className="rounded-full border border-border bg-surface-2 px-3 py-1 text-xs leading-none text-muted-foreground">
-          {label}
-        </span>
-      )}
-      <span className="h-3 w-px bg-foreground/25" />
-      <svg width="10" height="6" viewBox="0 0 10 6" className="text-foreground/40">
-        <path d="M0 0 L5 6 L10 0 Z" fill="currentColor" />
-      </svg>
+    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 border-b border-border pb-2.5">
+      <span className="font-sport text-base tabular-nums text-foreground">{index + 1}</span>
+      <span className="text-xs leading-5 text-muted-foreground">{edge || "시작"}</span>
     </div>
   );
 }
 
-function StepBlock({ step }: { step: FlowStep }) {
+function StepBody({ step }: { step: FlowStep }) {
   const isParallel = step.nodes.length > 1;
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-1 flex-col gap-2.5">
       {isParallel && step.parallel && (
         <p className="text-xs text-muted-foreground">{step.parallel}</p>
       )}
 
-      <div
-        className={cn(
-          "flex w-full flex-wrap justify-center gap-3",
-          isParallel ? "items-stretch" : "items-start",
-        )}
-      >
-        {step.nodes.map((node) => (
-          <NodeCard key={node.label} node={node} wide={isParallel} />
-        ))}
-      </div>
+      {step.nodes.map((node) => (
+        <NodeCard key={node.label} node={node} />
+      ))}
 
       {step.loop && (
-        <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <RotateCcw aria-hidden className="size-3.5 shrink-0" />
+        <p className="flex items-start gap-1.5 text-xs leading-relaxed text-muted-foreground">
+          <RotateCcw aria-hidden className="mt-0.5 size-3.5 shrink-0" />
           {step.loop}
         </p>
       )}
@@ -176,7 +164,7 @@ function StepBlock({ step }: { step: FlowStep }) {
           칸이면 다음 단계로 이어지는 칸처럼 보이고, 그러면 반려가 흐름의 일부가
           된다. 그래서 테두리 없이 붉은 막대와 붉은 글자만 남겼다. */}
       {step.exit && (
-        <div className="flex w-full max-w-xl gap-3 rounded-md bg-live/5 py-2.5 pl-3 pr-4">
+        <div className="mt-auto flex gap-3 rounded-md bg-live/5 py-2 pl-3 pr-3">
           <span aria-hidden className="w-0.5 shrink-0 self-stretch rounded-full bg-live" />
           <div className="min-w-0">
             <p className="text-xs font-semibold text-live">{step.exit.label}</p>
@@ -190,17 +178,9 @@ function StepBlock({ step }: { step: FlowStep }) {
   );
 }
 
-function NodeCard({ node, wide }: { node: FlowNode; wide: boolean }) {
+function NodeCard({ node }: { node: FlowNode }) {
   return (
-    <div
-      className={cn(
-        "flex min-w-0 flex-col rounded-xl px-4 py-3",
-        KIND_STYLE[node.kind],
-        /* 한 칸이면 읽기 좋은 폭으로 가운데, 나란하면 같은 폭을 나눠 쓴다.
-           셋까지만 가로로 두는 이유는 넷이 되면 한 칸이 글자 두 자 폭이 된다. */
-        wide ? "w-full sm:w-64 sm:flex-1" : "w-full max-w-md",
-      )}
-    >
+    <div className={cn("flex min-w-0 flex-col rounded-lg px-3.5 py-2.5", KIND_STYLE[node.kind])}>
       <div className="flex items-center gap-2">
         <span aria-hidden className={cn("shrink-0", KIND_MARK[node.kind])} />
         <span
@@ -213,7 +193,7 @@ function NodeCard({ node, wide }: { node: FlowNode; wide: boolean }) {
         </span>
       </div>
 
-      <p className="mt-1.5 text-sm font-semibold leading-snug text-foreground">{node.label}</p>
+      <p className="mt-1 text-sm font-semibold leading-snug text-foreground">{node.label}</p>
 
       {node.detail && node.detail.length > 0 && (
         <ul className="mt-1.5 flex flex-col gap-0.5 text-xs leading-relaxed text-muted-foreground">
@@ -226,7 +206,7 @@ function NodeCard({ node, wide }: { node: FlowNode; wide: boolean }) {
       )}
 
       {node.measured && (
-        <p className="mt-auto border-t border-border/70 pt-2 text-xs tabular-nums text-muted-foreground">
+        <p className="mt-2 border-t border-border/70 pt-1.5 text-xs tabular-nums text-muted-foreground">
           {node.measured}
         </p>
       )}

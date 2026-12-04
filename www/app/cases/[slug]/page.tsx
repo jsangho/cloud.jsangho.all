@@ -152,9 +152,9 @@ export default async function CasePage({ params }: Props) {
 
       <Block id="flows" title="기술 흐름">
         <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          도면 {study.flows.length}장입니다. 위에서 아래로 흐르고, 화살표 옆 글은 다음 단계로
-          넘어가는 조건입니다. 나란한 칸은 동시에 일어나는 일이고, 붉은 줄이 붙은 칸은 그 자리에서
-          빠져나가는 길 — 반려·보류·폴백입니다.
+          도면 {study.flows.length}장입니다. 칸은 번호 순서대로 읽습니다. 각 칸 머리의 글은 그
+          단계로 들어오는 조건이고, 한 칸 안의 카드는 나란히 일어나는 일입니다. 붉은 줄이 붙은
+          부분은 그 자리에서 빠져나가는 길 — 반려·보류·폴백입니다.
         </p>
         <ol className="mt-5 flex flex-wrap gap-2">
           {study.flows.map((flow) => (
