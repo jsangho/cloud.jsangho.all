@@ -1143,10 +1143,18 @@ export const PLE_MATCH_CARDS: Record<PleSlug, PleMatchCard[]> = {
     ),
   ],
 
-  // `Wrestlepalooza (2026)` · 2026-12-12 퍼스 RAC Arena · **대진 미발표**.
-  // 위키 문서에 `Matches` 절이 없다(Production·See also·References·External links뿐,
-  // 2026-09-29 확인). 통산 6번째이고 북미 밖 개최는 처음이다.
-  wrestlepalooza: [],
+  // `Wrestlepalooza: Perth (2026)` · 2026-12-12 퍼스 RAC Arena · **1차 대진 한 경기**.
+  // WWE 공식 프리뷰 페이지(2026-12-04 확인)에 발표된 경기만 옮겼다. 나머지 카드는
+  // 발표 전이라 넣지 않는다 — 언론의 예상 카드는 근거가 아니다.
+  wrestlepalooza: [
+    m2(
+      "wp26-ic",
+      "Intercontinental Championship",
+      "sideA",
+      { name: "Ethan Page", isChampion: true },
+      { name: "Chad Gable" },
+    ),
+  ],
 
   // `NXT Halloween Havoc (2026)` · 2026-10-31 올랜도 WWE Performance Center.
   // **2026-10-20에 위키 `Matches` 절이 생겨 두 경기를 넣었다**(9-29에는 절 자체가
