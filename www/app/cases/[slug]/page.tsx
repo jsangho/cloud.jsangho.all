@@ -198,6 +198,36 @@ export default async function CasePage({ params }: Props) {
         </ul>
       </Block>
 
+      <Block id="trouble" title="트러블슈팅">
+        {study.troubleshooting.length === 0 ? (
+          <p className="max-w-2xl text-base text-muted-foreground">아직 기록된 문제가 없습니다.</p>
+        ) : (
+          <>
+            <p className="max-w-2xl text-sm text-muted-foreground">
+              운영과 개발에서 실제로 부딪힌 문제입니다. 원인과 고친 방법을 함께 적었습니다.
+            </p>
+            <ul className="mt-5 divide-y divide-border border-y border-border">
+              {study.troubleshooting.map((item) => (
+                <li
+                  key={item.title}
+                  className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:gap-6"
+                >
+                  <div className="sm:col-span-4">
+                    <h3 className="text-lg font-bold text-foreground">{item.title}</h3>
+                    {item.date && (
+                      <p className="mt-1 text-sm tabular-nums text-muted-foreground">{item.date}</p>
+                    )}
+                  </div>
+                  <p className="text-base leading-relaxed text-[#3D4147] sm:col-span-8">
+                    <Emphasis text={item.body} />
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Block>
+
       <Block id="stack" title="이 프로젝트에서 쓴 것">
         <p className="max-w-2xl text-sm text-muted-foreground">
           실제로 돌아가는 것만 적었습니다. 각 기술이 어디에 쓰이는지는 위 도면이 말합니다.
