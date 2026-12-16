@@ -99,7 +99,41 @@ const CLAUSELY: DemoStudy = {
   links: [{ href: "https://clausely.jsangho.cloud", label: "데모 열기" }],
 };
 
-export const DEMOS: readonly DemoStudy[] = [DESKCUE, CLAUSELY];
+const AFTERBELL: DemoStudy = {
+  slug: "afterbell",
+  name: "Afterbell",
+  tagline: "배달앱 장애 경보 뒤에 피해 고객을 찾고 보상을 정하는 운영 콘솔 데모",
+  period: "2026-12-15 ~ 진행 중",
+  summary: "Zabbix 장애 경보 뒤 실제 피해 시간과 피해 고객을 찾아 보상안을 만드는 운영 콘솔 데모",
+  image: "/demos/afterbell-console.png",
+  imageAlt:
+    "Afterbell 장애 보상 화면 — 왼쪽 장애 목록, 가운데 보상 대상 고객·피해 주문·총 보상액·위험 등급, 오른쪽 고객 알림 미리보기",
+  lede: [
+    "이름은 경보(bell)가 울린 뒤(after)를 맡는다는 뜻입니다. 모니터링 경보는 장애가 났다는 것만 알려 주고, 누가 얼마나 피해를 봤는지와 무엇을 보상할지는 사람이 다시 찾아야 합니다. 그 뒤 과정을 MCP와 A2A로 이어 보려고 만든 데모입니다.",
+    "실제로 해 보니 경보 시각과 실제 피해 시각이 달랐습니다. Zabbix는 실패율이 2분 넘게 이어져야 경보를 올려서 발생 시각이 약 2분 30초 늦었고, 경보 시각 그대로 고객을 뽑으면 피해 주문 53건 중 37건을 놓쳤습니다. 그래서 실패율 이력에서 실제 피해 구간을 거꾸로 찾습니다.",
+  ],
+  works: [
+    "장애 사유 세 가지(결제 오류, 가게 접수 오류, 배차 지연)마다 Zabbix 항목과 트리거가 따로 있고, 그 사유의 실패율 이력으로 실제 피해 시간대를 찾아 그 사유의 피해 주문과 고객만 뽑습니다.",
+    "보상 화면이 대상 고객, 피해 주문, 총 보상액, 위험 등급을 보여 줍니다. 등급은 서버가 다시 계산하고, T1은 규칙대로 바로 지급, T2는 상담원 PIN 승인이 필요합니다. 같은 주문은 한 번만 보상하고, 겹친 장애는 이미 받은 금액과의 차액만 줍니다.",
+    "서버 안의 Claude Code 에이전트가 MCP 조회 도구만으로 피해 고객 수 같은 질문에 답하고, 화면과 같은 함수를 써서 같은 값을 냅니다.",
+    "배포 스크립트가 배포 전후에 Zabbix에 묻고, 장애 중이면 멈추거나 되돌리기를 권합니다. 멈출지 말지는 규칙이 정하고, 그때만 A2A로 장애 조사 에이전트에게 원인 조사를 맡깁니다.",
+  ],
+  dummy: [
+    "주문 API, 고객, 가게, 메뉴는 모두 가짜입니다. 트래픽 생성기가 주문을 만들고, 장애는 스위치로 일부러 냅니다.",
+    "쿠폰 금액, 등급 기준, 알림 문구는 정책 파일에 적은 가상 값입니다.",
+    "공개 주소는 읽기 전용입니다. 지급, 발송 멈추기, 보류는 막혀 있고 운영팀 로그인으로만 됩니다.",
+  ],
+  notYet: [
+    "장애 조사, 보상, 배포 에이전트를 나눠 맡기는 총괄 에이전트 (설계만 있음)",
+    "실패율 기준을 평상시 분포로 잡기 (지금은 실패율이 0보다 큰 구간)",
+    "배차 지연 판정을 고정 40분 대신 시간대·날씨별 분포로 바꾸기",
+    "실제 고객에게 알림 보내기",
+  ],
+  accounts: [],
+  links: [{ href: "https://afterbell.jsangho.cloud/console", label: "데모 열기" }],
+};
+
+export const DEMOS: readonly DemoStudy[] = [DESKCUE, CLAUSELY, AFTERBELL];
 
 export function findDemo(slug: string): DemoStudy | undefined {
   return DEMOS.find((item) => item.slug === slug);

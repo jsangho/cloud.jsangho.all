@@ -38,6 +38,12 @@ const SITES: SiteItem[] = [
     summary: "생활체육 용병 스카우팅 플랫폼",
     status: "목업 데이터 데모 — 예산 문제로 실제 영상 분석은 돌리지 않습니다",
   },
+  {
+    name: "SUNIL",
+    href: "https://sunil.jsangho.cloud",
+    summary: "석재 시공 자재 도매업체 사이트 — 품목 검색과 상담 챗봇",
+    status: "운영 중 · 임시 주소",
+  },
 ];
 
 const LINK = "text-brand-link underline-offset-4 hover:underline";

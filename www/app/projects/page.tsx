@@ -17,7 +17,7 @@ export default function ProjectsPage() {
     <SiteShell>
       <PageHeading
         title="프로젝트"
-        lede="직접 만든 서비스 세 개입니다. 각 항목의 주요 결정과 사이트 링크를 함께 적었고, 전체 설명은 상세 페이지에 있습니다."
+        lede="직접 만든 서비스 네 개입니다. 각 항목의 주요 결정과 사이트 링크를 함께 적었고, 전체 설명은 상세 페이지에 있습니다."
       />
 
       <section className="mx-auto w-full max-w-5xl px-5 pb-8 sm:px-8" aria-label="프로젝트 목록">

@@ -134,7 +134,8 @@ export default function PortfolioPage() {
         </div>
 
         <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {PROJECTS.map((project) => (
+          {/* 3열 격자라 앞의 셋만 싣는다. 전체는 /projects 에 있다. */}
+          {PROJECTS.slice(0, 3).map((project) => (
             <li key={project.name}>
               <Link href={project.href} className="group flex flex-col gap-4">
                 <span className="relative block aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border bg-card-2">
