@@ -39,6 +39,11 @@ const PROFILE: { label: string; value: string; note?: string }[] = [
   },
   { label: "교육", value: "IBM x RedHat · AI Transformation AX Academy 7기", note: "2026" },
   {
+    label: "교육",
+    value: "하이미디어아카데미 · 생성형 AI활용 인재양성 심화과정 (FDE) AI-X 18기",
+    note: "KDT · 2026.11 – 2027.01",
+  },
+  {
     label: "수상",
     value: "AI Transformation AX Academy 7기 프로젝트 발표회 · 장려상",
     note: "2026.10",
@@ -171,7 +176,10 @@ export default function PortfolioPage() {
 
         <dl className="mt-6 divide-y divide-border border-y border-border">
           {PROFILE.map((row) => (
-            <div key={row.label} className="grid grid-cols-1 gap-1 py-5 sm:grid-cols-12 sm:gap-6">
+            <div
+              key={`${row.label}-${row.value}`}
+              className="grid grid-cols-1 gap-1 py-5 sm:grid-cols-12 sm:gap-6"
+            >
               <dt className="text-sm font-semibold text-foreground sm:col-span-2">{row.label}</dt>
               <dd className="text-base sm:col-span-10">
                 <span className="text-foreground">{row.value}</span>
