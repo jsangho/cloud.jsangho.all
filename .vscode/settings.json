@@ -7,8 +7,8 @@
   "search.exclude": {
     "**/.git": true
   },
-  "python-envs.defaultEnvManager": "ms-python.python:conda",
-  "python-envs.defaultPackageManager": "ms-python.python:conda",
+  "python-envs.defaultEnvManager": "ms-python.python:system",
+  "python-envs.defaultPackageManager": "ms-python.python:pip",
   "python.defaultInterpreterPath": "C:\\Users\\hi\\anaconda3\\python.exe",
   "markdown.validate.enabled": true,
   "markdown.validate.referenceLinks.enabled": "ignore",
@@ -20,5 +20,6 @@
   "java.compile.nullAnalysis.mode": "disabled",
   "python.analysis.extraPaths": [
     "./fastapi/apps"
-  ]
+  ],
+  "python.terminal.useEnvFile": true
 }

@@ -830,45 +830,34 @@ export const PLE_MATCH_CARDS: Record<PleSlug, PleMatchCard[]> = {
   ],
 
   "survivor-series": [
+    // 위키 `Survivor Series: WarGames (2026)` rev 1385032283 (2026-11-11 발표분 3경기).
+    // 이전의 ss26-women-wg·ss26-ic·ss26-women-world·ss26-men-wg 넷은 발표 전 추측
+    // 카드였다 — id 를 재사용하지 않는다. 그 id 에 붙은 AI 예측이 새 경기에 달라붙기
+    // 때문이다(옛 예측은 withdrawn_match 로 남는다). 배당은 지어내지 않는다.
     m2(
-      "ss26-women-wg",
-      "Women's WarGames Match",
-      "sideA",
-      {
-        name: "Team Ripley — Charlotte, Rhea, IYO SKY, Bliss, AJ Lee",
-      },
-      {
-        name: "Team Lynch — Becky, Asuka, Kairi, Nia Jax, Lash Legend",
-      },
-      { left: 1.85, right: 1.95 },
-    ),
-    m2(
-      "ss26-ic",
-      "Intercontinental Championship",
-      "sideB",
-      { name: "Dominik Mysterio" },
-      { name: "John Cena", isChampion: true },
-      { left: 2.4, right: 1.58 },
-    ),
-    m2(
-      "ss26-women-world",
-      "Women's World Championship",
-      "sideA",
-      { name: "Stephanie Vaquer", isChampion: true },
-      { name: "Nikki Bella" },
-      { left: 1.55, right: 2.45 },
-    ),
-    m2(
-      "ss26-men-wg",
+      "ss26-bloodline-946",
       "Men's WarGames Match",
+      "sideA",
+      {
+        name: "The Bloodline — Roman Reigns, Jacob Fatu, Jey Uso, Jimmy Uso, Solo Sikoa",
+      },
+      {
+        name: "The 946 — Royce Keys, Bronco Nima, Carmelo Hayes, Cruz Montana, Lucien Price",
+      },
+    ),
+    m2(
+      "ss26-liv-becky",
+      "Women's World Championship",
       "sideB",
-      {
-        name: "The Vision — Lesnar, McIntyre, Logan Paul, Breakker, Reed",
-      },
-      {
-        name: "Team Rhodes — Punk, Cody, Roman, Jey Uso, Jimmy Uso",
-      },
-      { left: 2.2, right: 1.75 },
+      { name: "Liv Morgan", isChampion: true },
+      { name: "Becky Lynch" },
+    ),
+    m2(
+      "ss26-usa-mexico",
+      "5-on-5 Survivor Series Match",
+      "sideA",
+      { name: "Team USA — Cody Rhodes, CM Punk, Je'Von Evans + 미정 2" },
+      { name: "Team Mexico — Rey Mysterio, Penta + 미정 3" },
     ),
   ],
 
@@ -1141,12 +1130,31 @@ export const PLE_MATCH_CARDS: Record<PleSlug, PleMatchCard[]> = {
         },
       ],
     ),
+    // **사전 카드에 없던 경기다** — 쇼 도중 Tiffany Stratton 이 MITB 가방을 캐시인했다
+    // (위키 `Crown Jewel (2026)` rev 1384999908 match4 · 0:03). 결과 기록용으로
+    // 대회가 끝난 뒤(2026-11-11) 넣었다. 예측 채우기는 끝난 대회를 보지 않으므로
+    // 사후 예측이 생기지 않는다. 호가도 없다.
+    m2(
+      "cj26-women",
+      "WWE Women's Championship — Money in the Bank Cash-in",
+      "sideB",
+      { name: "Chelsea Green", isChampion: true },
+      { name: "Tiffany Stratton" },
+    ),
   ],
 
-  // `Wrestlepalooza (2026)` · 2026-12-12 퍼스 RAC Arena · **대진 미발표**.
-  // 위키 문서에 `Matches` 절이 없다(Production·See also·References·External links뿐,
-  // 2026-09-29 확인). 통산 6번째이고 북미 밖 개최는 처음이다.
-  wrestlepalooza: [],
+  // `Wrestlepalooza: Perth (2026)` · 2026-12-12 퍼스 RAC Arena · **1차 대진 한 경기**.
+  // WWE 공식 프리뷰 페이지(2026-12-04 확인)에 발표된 경기만 옮겼다. 나머지 카드는
+  // 발표 전이라 넣지 않는다 — 언론의 예상 카드는 근거가 아니다.
+  wrestlepalooza: [
+    m2(
+      "wp26-ic",
+      "Intercontinental Championship",
+      "sideA",
+      { name: "Ethan Page", isChampion: true },
+      { name: "Chad Gable" },
+    ),
+  ],
 
   // `NXT Halloween Havoc (2026)` · 2026-10-31 올랜도 WWE Performance Center.
   // **2026-10-20에 위키 `Matches` 절이 생겨 두 경기를 넣었다**(9-29에는 절 자체가

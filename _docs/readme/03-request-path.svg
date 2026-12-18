@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="816" viewBox="0 0 760 816">
+<rect x="0.5" y="0.5" width="759" height="815" rx="12" fill="#F5F6F4" stroke="#D3D7DB"/>
+<text x="28" y="34" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" letter-spacing="2.4" fill="#5C616A">도 03</text><text x="28" y="60" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="17" font-weight="700" fill="#17191C">요청 한 번의 경로</text><text x="28" y="80.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="13" fill="#5C616A">브라우저가 페이지를 받은 뒤 API를 부르면, 백엔드가 허브와 DB를 거쳐 JSON으로 돌려준다.</text>
+<line x1="0" y1="96.5" x2="760" y2="96.5" stroke="#D3D7DB"/>
+<g transform="translate(0,6.0)">
+<line x1="30" y1="116.0" x2="30" y2="674.0" stroke="#D3D7DB" stroke-width="1"/>
+<circle cx="30" cy="116.0" r="3.5" fill="#D3D7DB"/>
+<circle cx="30" cy="210.0" r="3.5" fill="#D3D7DB"/>
+<circle cx="30" cy="326.0" r="3.5" fill="#D3D7DB"/>
+<circle cx="30" cy="442.0" r="3.5" fill="#D3D7DB"/>
+<circle cx="30" cy="558.0" r="3.5" fill="#D3D7DB"/>
+<circle cx="30" cy="674.0" r="3.5" fill="#D3D7DB"/>
+<rect x="52.0" y="114.0" width="680.0" height="68.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="66.0" y="126.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="139.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">외부</text>
+<text x="112.0" y="140.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">브라우저</text>
+<text x="66.0" y="162.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">페이지 요청</text>
+<text x="52" y="220.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">① 페이지</text>
+<rect x="52.0" y="230.0" width="680.0" height="68.0" rx="12" fill="#F5F6F4" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="242.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="255.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">코드</text>
+<text x="112.0" y="256.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">www (Next.js)</text>
+<text x="66.0" y="278.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">HTML · 정적 자산을 돌려준다</text>
+<text x="52" y="336.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">② API 호출</text>
+<rect x="52.0" y="346.0" width="680.0" height="68.0" rx="12" fill="#F5F6F4" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="358.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="371.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">코드</text>
+<text x="112.0" y="372.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">cloudflared → backend</text>
+<text x="66.0" y="394.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">api.jsangho.cloud/api/... 를 받아 전달</text>
+<text x="52" y="452.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">③ 공유 로직</text>
+<rect x="52.0" y="462.0" width="680.0" height="68.0" rx="12" fill="#2A4FBF14" stroke="#2A4FBF66" stroke-width="1"/>
+<rect x="66.0" y="474.0" width="36.0" height="18" rx="6" fill="none" stroke="#2A4FBF66" stroke-width="1"/>
+<text x="73.0" y="487.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#2A4FBF" letter-spacing="1">모델</text>
+<text x="112.0" y="488.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">ontology (허브)</text>
+<text x="66.0" y="510.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">스포크 → 허브 공유 로직</text>
+<text x="52" y="568.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">④ 행</text>
+<rect x="52.0" y="578.0" width="680.0" height="68.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="590.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="603.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">저장</text>
+<text x="112.0" y="604.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">Supabase</text>
+<text x="66.0" y="626.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">조회 · 저장</text>
+<text x="52" y="684.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">⑤ 결과</text>
+<rect x="52.0" y="694.0" width="680.0" height="68.0" rx="12" fill="#EBEDEA" stroke="#D3D7DB" stroke-width="1"/>
+<rect x="66.0" y="706.0" width="36.0" height="18" rx="6" fill="none" stroke="#D3D7DB" stroke-width="1"/>
+<text x="73.0" y="719.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="11" fill="#5C616A" letter-spacing="1">산출</text>
+<text x="112.0" y="720.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="14" font-weight="700" fill="#17191C">JSON 응답</text>
+<text x="66.0" y="742.0" font-family="'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="12" fill="#5C616A">브라우저로 돌아간다</text>
+</g>
+<g transform="translate(0,6.0)">
+
+</g>
+</svg>

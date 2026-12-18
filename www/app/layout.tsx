@@ -13,7 +13,6 @@ const geistMono = Geist_Mono({
 });
 const oswald = Oswald({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   variable: "--font-sport",
 });
 const blackHanSans = Black_Han_Sans({

@@ -548,3 +548,138 @@ source_context: "/home/jsh/projects/cloud.jsangho.all/www/components/sandbox-car
 Introduced off-palette color(s) #ffe08a in /home/jsh/projects/cloud.jsangho.all/www/components/sandbox-career/career-ui.tsx — not in DESIGN.md
 
 > **무효** (2026-11-02) — 같은 작업 안에서 `var(--brand-200)` 으로 바꿨다. 이 값은 칠하지 않는다.
+
+## 2026-11-27T05:40:31.810Z — introduced-off-palette-color-s-17191c-5c
+
+```omd-meta
+id: pref_mwyjytaa_85f417f3
+timestamp: 2026-11-27T05:40:31.810Z
+scope: color
+signal: ambient
+confidence: inferred
+status: pending
+source_agent: claude-code
+source_context: "/home/sangho/project/cloud.jsangho.all/www/components/portfolio/site-shell.tsx"
+```
+
+Introduced off-palette color(s) #17191c, #5c616a, #2a4fbf in /home/sangho/project/cloud.jsangho.all/www/components/portfolio/site-shell.tsx — not in DESIGN.md
+
+## 2026-11-27T05:41:19.116Z — introduced-off-palette-color-s-f5f6f4-eb
+
+```omd-meta
+id: pref_mwyjztsc_03805cc8
+timestamp: 2026-11-27T05:41:19.116Z
+scope: color
+signal: ambient
+confidence: inferred
+status: pending
+source_agent: claude-code
+source_context: "/home/sangho/project/cloud.jsangho.all/www/components/portfolio/site-shell.tsx"
+```
+
+Introduced off-palette color(s) #f5f6f4, #ebedea in /home/sangho/project/cloud.jsangho.all/www/components/portfolio/site-shell.tsx — not in DESIGN.md
+
+## 2026-11-27T06:34:10.332Z — introduced-off-palette-color-s-3d4147-in
+
+```omd-meta
+id: pref_mwylvspo_9e36dc35
+timestamp: 2026-11-27T06:34:10.332Z
+scope: color
+signal: ambient
+confidence: inferred
+status: pending
+source_agent: claude-code
+source_context: "/home/sangho/project/cloud.jsangho.all/www/app/projects/page.tsx"
+```
+
+Introduced off-palette color(s) #3d4147 in /home/sangho/project/cloud.jsangho.all/www/app/projects/page.tsx — not in DESIGN.md
+
+## 2026-11-27T06:45:57.017Z — introduced-off-palette-color-s-3d4147-in
+
+```omd-meta
+id: pref_mwymaxzt_cc666b40
+timestamp: 2026-11-27T06:45:57.017Z
+scope: color
+signal: ambient
+confidence: inferred
+status: pending
+source_agent: claude-code
+source_context: "/home/sangho/project/cloud.jsangho.all/www/components/portfolio/project-banner.tsx"
+```
+
+Introduced off-palette color(s) #3d4147 in /home/sangho/project/cloud.jsangho.all/www/components/portfolio/project-banner.tsx — not in DESIGN.md
+
+## 2026-11-27T06:49:59.704Z — introduced-off-palette-color-s-3d4147-in
+
+```omd-meta
+id: pref_mwymg594_ecfaa452
+timestamp: 2026-11-27T06:49:59.704Z
+scope: color
+signal: ambient
+confidence: inferred
+status: pending
+source_agent: claude-code
+source_context: "/home/sangho/project/cloud.jsangho.all/www/app/cases/[slug]/page.tsx"
+```
+
+Introduced off-palette color(s) #3d4147 in /home/sangho/project/cloud.jsangho.all/www/app/cases/[slug]/page.tsx — not in DESIGN.md
+
+## 2026-11-27T07:12:46.911Z — introduced-off-scale-motion-duration-dur
+
+```omd-meta
+id: pref_mwyn9g73_a83fceb2
+timestamp: 2026-11-27T07:12:46.911Z
+scope: motion
+signal: ambient
+confidence: inferred
+status: pending
+source_agent: claude-code
+source_context: "/home/sangho/project/cloud.jsangho.all/www/app/page.tsx"
+```
+
+Introduced off-scale motion duration duration-500(500ms) in /home/sangho/project/cloud.jsangho.all/www/app/page.tsx — not in DESIGN.md motion scale
+
+## 2026-11-28T05:07:34.971Z — introduced-off-palette-color-s-4c5bd4-3f
+
+```omd-meta
+id: pref_mwzy8am3_6ba611f5
+timestamp: 2026-11-28T05:07:34.971Z
+scope: color
+signal: ambient
+confidence: inferred
+status: pending
+source_agent: claude-code
+source_context: "/home/sangho/project/cloud.jsangho.all/www/components/portfolio/ask-portfolio-shared.tsx"
+```
+
+Introduced off-palette color(s) #4c5bd4, #3f4dc2, #f2f4fd in /home/sangho/project/cloud.jsangho.all/www/components/portfolio/ask-portfolio-shared.tsx — not in DESIGN.md
+
+## 2026-11-28T05:08:05.439Z — introduced-off-scale-motion-duration-dur
+
+```omd-meta
+id: pref_mwzy8y4f_c9d650f2
+timestamp: 2026-11-28T05:08:05.439Z
+scope: motion
+signal: ambient
+confidence: inferred
+status: pending
+source_agent: claude-code
+source_context: "/home/sangho/project/cloud.jsangho.all/www/components/portfolio/ask-portfolio.tsx"
+```
+
+Introduced off-scale motion duration duration-300(300ms) in /home/sangho/project/cloud.jsangho.all/www/components/portfolio/ask-portfolio.tsx — not in DESIGN.md motion scale
+
+## 2026-12-04T08:25:44.248Z — introduced-off-palette-color-s-3d4147-in
+
+```omd-meta
+id: pref_mx8py8fs_04aa37d5
+timestamp: 2026-12-04T08:25:44.248Z
+scope: color
+signal: ambient
+confidence: inferred
+status: pending
+source_agent: claude-code
+source_context: "/home/sangho/project/cloud.jsangho.all/www/app/cases/[slug]/page.tsx"
+```
+
+Introduced off-palette color(s) #3d4147 in /home/sangho/project/cloud.jsangho.all/www/app/cases/[slug]/page.tsx — not in DESIGN.md

@@ -68,7 +68,7 @@ const youngSerif = Young_Serif({
 // 🔴 라틴만 있다 — 한글에 쓰지 않는다(다른 장식 글꼴들과 같은 규칙).
 const grenze = Grenze({
   variable: "--font-label",
-  weight: ["400", "600"],
+  weight: "600",
   subsets: ["latin"],
 });
 
