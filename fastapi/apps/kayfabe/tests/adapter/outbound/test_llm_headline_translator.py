@@ -76,3 +76,18 @@ async def test_retries_after_rate_limit_then_gives_up() -> None:
     slept.clear()
     out = await LlmHeadlineTranslator(_Down(), sleep=_sleep).translate(["a", "b"])  # type: ignore[arg-type]
     assert out == [None, None] and len(slept) == 2
+
+
+def test_number_changes_are_rejected() -> None:
+    from kayfabe.adapter.outbound.translation.llm_headline_translator import (
+        keeps_numbers,
+    )
+
+    assert not keeps_numbers(
+        "WWE SmackDown Results 12/25/26", "WWE SmackDown 결과 12/26/27"
+    )
+    assert keeps_numbers(
+        "WWE SmackDown Results 12/25/26", "WWE SmackDown 결과 12/25/26"
+    )
+    assert keeps_numbers("Paige names Rhea Ripley", "페이지, 리아 리플리 지명")
+    assert not keeps_numbers("Top 10 moments of 2026", "2026년 명장면")

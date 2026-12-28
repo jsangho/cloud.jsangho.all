@@ -94,7 +94,11 @@ class LlmHeadlineTranslator(HeadlineTranslator):
                 if attempt + 1 == _ATTEMPTS:
                     return [None] * len(titles)
                 await self._sleep(_RETRY_SECONDS)
-        return parse_translations("".join(chunks), expected=len(titles))
+        parsed = parse_translations("".join(chunks), expected=len(titles))
+        return [
+            ko if ko is not None and keeps_numbers(src, ko) else None
+            for src, ko in zip(titles, parsed, strict=True)
+        ]
 
 
 def parse_translations(text: str, *, expected: int) -> list[str | None]:
@@ -108,3 +112,21 @@ def parse_translations(text: str, *, expected: int) -> list[str | None]:
     if not isinstance(values, list) or len(values) != expected:
         return [None] * expected
     return [v.strip() if isinstance(v, str) and v.strip() else None for v in values]
+
+
+_NUMBER = re.compile(r"\d+")
+
+
+def keeps_numbers(source: str, translated: str) -> bool:
+    """원문의 숫자(날짜·회차·횟수)가 번역에 **그대로 다** 있는가.
+
+    2026-12-28 실측: `SmackDown Results 12/25/26`이 `결과 12/26/27`로 옮겨졌다 — 날짜가
+    바뀐 번역은 틀린 사실이다. 숫자가 하나라도 사라지거나 바뀌면 그 번역은 버리고
+    원문을 보여 준다(번역이 없는 쪽이 틀린 쪽보다 낫다).
+    """
+    remaining = _NUMBER.findall(translated)
+    for number in _NUMBER.findall(source):
+        if number not in remaining:
+            return False
+        remaining.remove(number)
+    return True
