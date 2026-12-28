@@ -22,6 +22,7 @@ import re
 from collections.abc import Awaitable, Callable
 
 from kayfabe.app.ports.output.headline_translator import HeadlineTranslator
+from kayfabe.domain.services.headline_glossary import koreanize_dates
 from ontology.app.dtos.gemini_generation_dto import GeminiGenerationCommand
 from ontology.app.ports.input.gemini_generation_use_case import GeminiGenerationUseCase
 
@@ -30,7 +31,8 @@ logger = logging.getLogger("uvicorn.error")
 _PROMPT = """You translate English pro-wrestling news headlines into natural Korean headlines.
 
 Rules:
-- Person names listed in the glossary below MUST be written with the given Korean spelling.
+- Names listed in the glossary below (people, venues, cities) MUST be written with the given
+  Korean spelling.
 - Any other person name, ring name or team name stays in its original English spelling.
 - Show names (Raw, SmackDown, NXT), event names (WrestleMania, Royal Rumble...) and company
   names (WWE, AEW, TKO) stay in English.
@@ -96,7 +98,7 @@ class LlmHeadlineTranslator(HeadlineTranslator):
                 await self._sleep(_RETRY_SECONDS)
         parsed = parse_translations("".join(chunks), expected=len(titles))
         return [
-            ko if ko is not None and keeps_numbers(src, ko) else None
+            koreanize_dates(ko) if ko is not None and keeps_numbers(src, ko) else None
             for src, ko in zip(titles, parsed, strict=True)
         ]
 
@@ -124,8 +126,10 @@ def keeps_numbers(source: str, translated: str) -> bool:
     바뀐 번역은 틀린 사실이다. 숫자가 하나라도 사라지거나 바뀌면 그 번역은 버리고
     원문을 보여 준다(번역이 없는 쪽이 틀린 쪽보다 낫다).
     """
-    remaining = _NUMBER.findall(translated)
-    for number in _NUMBER.findall(source):
+    # 날짜는 양쪽을 같은 한국식으로 펴서 비교한다 — 모델이 `2026년 12월 25일`로 옮겨도
+    # 맞는 번역이고, `12/26/27`로 바꾸면 여전히 틀린 번역이다.
+    remaining = _NUMBER.findall(koreanize_dates(translated))
+    for number in _NUMBER.findall(koreanize_dates(source)):
         if number not in remaining:
             return False
         remaining.remove(number)
