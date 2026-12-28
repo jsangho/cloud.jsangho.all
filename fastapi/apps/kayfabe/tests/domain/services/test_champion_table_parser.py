@@ -299,3 +299,21 @@ class TestUnreadableRows:
     """
         (parsed,) = parse_champion_table(row)
         assert parsed.champions == ("Alexa Bliss and Tatum Paxley",)
+
+    def test_event_name_with_commas_is_not_cut(self) -> None:
+        # 개정본 1393208738의 실제 행. 쉼표에서 끊으면 `TLC: Tables`가 남는다.
+        row = """
+    {| class=wikitable
+    |-
+    | NXT Women's Championship
+    | 100px
+    | Kendal Grey
+    | 1
+    | December 12, 2026
+    | 
+    | Orlando, Florida
+    | align=left | Defeated Kelani Jordan in a Tables, Ladders, and Chairs match at TLC: Tables, Ladders & Chairs.
+    |}
+    """
+        (parsed,) = parse_champion_table(row)
+        assert parsed.won_event == "TLC: Tables, Ladders & Chairs"
