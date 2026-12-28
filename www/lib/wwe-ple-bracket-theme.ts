@@ -14,7 +14,7 @@ export type PleBracketTheme = {
   sideB: BracketSideStyle;
 };
 
-export const PLE_BRACKET_THEMES: Record<PleSlug, PleBracketTheme> = {
+const BASE_BRACKET_THEMES: Record<PleSlug, PleBracketTheme> = {
   "royal-rumble": {
     sideA: {
       headerBg: "bg-amber-600",
@@ -368,6 +368,15 @@ export const PLE_BRACKET_THEMES: Record<PleSlug, PleBracketTheme> = {
       voteBar: "bg-red-500",
     },
   },
+};
+
+/** 2027 회차는 같은 대회의 2026 테마를 그대로 쓴다 — 색은 대회의 것이지 해의 것이 아니다. */
+export const PLE_BRACKET_THEMES: Record<PleSlug, PleBracketTheme> = {
+  ...BASE_BRACKET_THEMES,
+  "royal-rumble-2027": BASE_BRACKET_THEMES["royal-rumble"]!,
+  "elimination-chamber-2027": BASE_BRACKET_THEMES["elimination-chamber"]!,
+  "stand-and-deliver-2027": BASE_BRACKET_THEMES["stand-and-deliver"]!,
+  "wrestlemania-43": BASE_BRACKET_THEMES["wrestlemania"]!,
 };
 
 export function getBracketTheme(slug: PleSlug): PleBracketTheme {

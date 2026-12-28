@@ -63,11 +63,8 @@ export function KpiStrip({ className }: { className?: string }) {
 
   if (loading) {
     return (
-      <div
-        className={cn("grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6", className)}
-        aria-hidden
-      >
-        {[0, 1, 2, 3, 4, 5].map((i) => (
+      <div className={cn("grid grid-cols-2 gap-3 lg:grid-cols-4", className)} aria-hidden>
+        {[0, 1, 2, 3].map((i) => (
           <div
             key={i}
             className="h-[5.5rem] animate-pulse rounded-xl border border-border bg-card"
@@ -88,36 +85,26 @@ export function KpiStrip({ className }: { className?: string }) {
   // **표본이 없으면 AI 타일 자체가 없다** (DESIGN.md §14). 0%로 그리면
   // "틀렸다"로 읽히고, 숨기면 "아직 잴 것이 없다"로 읽힌다 — 후자가 사실이다.
   //
-  // **적중률 하나만 크게 세우지 않는다** (2026-08-20 사용자 결정). 12건짜리
-  // 100%를 단독으로 걸면 그 숫자가 실제보다 훨씬 단단해 보인다 — 표본 수와
-  // 분자/분모를 **같은 크기로 나란히** 세워야 100%가 무엇의 100%인지 읽힌다.
+  // **적중률 하나만 크게 세우지 않는다** (2026-08-20 사용자 결정) — 분자/분모를
+  // **같은 타일 안에 같은 크기로** 세운다. 예전에는 표본·적중·적중률을 타일 셋으로
+  // 나눴는데, 바로 아래 AI 스코어보드가 같은 숫자를 다시 보여 줘서 홈에 같은 값이
+  // 두 번 섰다(2026-12-28). 한 타일로 합쳐도 "무엇의 70%인가"는 그대로 읽힌다.
   if (ai && ai.totalGraded > 0) {
     tiles.push({
-      value: String(ai.totalGraded),
-      label: "Predictions",
-      note: "채점된 AI 예측",
+      value:
+        ai.accuracyPercent != null
+          ? `${ai.accuracyPercent}% · ${ai.correct}/${ai.totalGraded}`
+          : `${ai.correct}/${ai.totalGraded}`,
+      label: "AI Hit Rate",
+      note: `채점된 AI 예측 ${ai.totalGraded}건 · 빗나감 ${ai.incorrect}건`,
       tone: "data",
     });
-    tiles.push({
-      value: `${ai.correct} / ${ai.totalGraded}`,
-      label: "Correct",
-      note: `빗나감 ${ai.incorrect}건`,
-      tone: "data",
-    });
-    if (ai.accuracyPercent != null) {
-      tiles.push({
-        value: `${ai.accuracyPercent}%`,
-        label: "Current Hit Rate",
-        note: `Sample: ${ai.totalGraded}`,
-        tone: "data",
-      });
-    }
   }
 
   if (tiles.length === 0) return null;
 
   return (
-    <div className={cn("grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6", className)}>
+    <div className={cn("grid grid-cols-2 gap-3 lg:grid-cols-4", className)}>
       {tiles.map((tile) => (
         <Tile key={tile.label} tile={tile} />
       ))}

@@ -10,14 +10,19 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from kayfabe.adapter.outbound.orm.championship_orm import ChampionshipTitleModel
 from kayfabe.adapter.outbound.orm.title_reign_orm import TitleReignModel
+from kayfabe.app.ports.output.title_reign_read_repository import (
+    BeltReignRows,
+    TitleReignReadRepository,
+)
 from kayfabe.app.ports.output.title_reign_repository import (
     BoardBelt,
     TitleReignRepository,
 )
 from kayfabe.app.services.wiki_title_history import TitleHistory
+from kayfabe.domain.services.title_reign_summary import TitleReignEntry
 
 
-class TitleReignPgRepository(TitleReignRepository):
+class TitleReignPgRepository(TitleReignRepository, TitleReignReadRepository):
     def __init__(self, db: AsyncSession) -> None:
         self.db = db
 
@@ -48,6 +53,39 @@ class TitleReignPgRepository(TitleReignRepository):
             .where(TitleReignModel.belt_name == belt_name)
         )
         return int(result.scalar_one())
+
+    async def list_by_belt(self, belt_name: str) -> BeltReignRows | None:
+        rows = (
+            (
+                await self.db.execute(
+                    select(TitleReignModel)
+                    .where(TitleReignModel.belt_name == belt_name)
+                    .order_by(TitleReignModel.sort_order)
+                )
+            )
+            .scalars()
+            .all()
+        )
+        if not rows:
+            return None
+        return BeltReignRows(
+            source_title=rows[0].source_title,
+            source_revision=rows[0].source_revision,
+            entries=[
+                TitleReignEntry(
+                    sort_order=row.sort_order,
+                    champion=row.champion,
+                    is_vacancy=row.is_vacancy,
+                    reign_number=row.reign_number,
+                    won_on=row.won_on,
+                    days_held=row.days_held,
+                    is_current=row.is_current,
+                    event=row.event,
+                    location=row.location,
+                )
+                for row in rows
+            ],
+        )
 
     async def replace(self, history: TitleHistory) -> None:
         await self.db.execute(

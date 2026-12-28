@@ -11,10 +11,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from kayfabe.adapter.outbound.orm.wiki_pageview_orm import WikiPageviewModel
 from kayfabe.adapter.outbound.orm.wrestler_orm import WrestlerOrm
+from kayfabe.app.ports.output.wiki_pageview_read_repository import (
+    WikiPageviewReadRepository,
+)
 from kayfabe.app.ports.output.wiki_pageview_repository import WikiPageviewRepository
+from kayfabe.domain.services.pageview_trend import WeekTotal
 
 
-class WikiPageviewPgRepository(WikiPageviewRepository):
+class WikiPageviewPgRepository(WikiPageviewRepository, WikiPageviewReadRepository):
     def __init__(self, db: AsyncSession) -> None:
         self.db = db
 
@@ -23,6 +27,39 @@ class WikiPageviewPgRepository(WikiPageviewRepository):
             select(WrestlerOrm.name).order_by(WrestlerOrm.name)
         )
         return [name for (name,) in rows.all() if name]
+
+    async def latest_collected_day(self) -> date | None:
+        result = await self.db.execute(select(func.max(WikiPageviewModel.day)))
+        return result.scalar_one_or_none()
+
+    async def daily_views(
+        self, wrestler_name: str, start: date, end: date
+    ) -> list[tuple[date, int]]:
+        rows = await self.db.execute(
+            select(WikiPageviewModel.day, func.sum(WikiPageviewModel.views))
+            .where(
+                WikiPageviewModel.wrestler_name == wrestler_name,
+                WikiPageviewModel.day.between(start, end),
+            )
+            .group_by(WikiPageviewModel.day)
+            .order_by(WikiPageviewModel.day)
+        )
+        return [(day, int(views)) for day, views in rows.all()]
+
+    async def totals_between(self, start: date, end: date) -> dict[str, WeekTotal]:
+        rows = await self.db.execute(
+            select(
+                WikiPageviewModel.wrestler_name,
+                func.sum(WikiPageviewModel.views),
+                func.count(func.distinct(WikiPageviewModel.day)),
+            )
+            .where(WikiPageviewModel.day.between(start, end))
+            .group_by(WikiPageviewModel.wrestler_name)
+        )
+        return {
+            name: WeekTotal(views=int(views), days=int(days))
+            for name, views, days in rows.all()
+        }
 
     async def latest_day(self, article_title: str) -> date | None:
         result = await self.db.execute(

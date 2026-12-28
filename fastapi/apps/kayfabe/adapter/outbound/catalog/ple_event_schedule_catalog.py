@@ -99,6 +99,12 @@ PLE_EVENT_SCHEDULE: dict[str, tuple[date, date | None]] = {
     "survivor-series": (date(2026, 11, 28), None),
     # 위키 인포박스로 확인함 (리비전 1373256857). `ple_events`에 행이 아직 없다.
     "wrestlepalooza": (date(2026, 12, 12), None),
+    # --- 2027 (2026-12-28 추가) — 위키 `List of WWE pay-per-view and livestreaming
+    # supercards` 의 2027 표로 확인했다. 발표된 것만 넣는다.
+    "royal-rumble-2027": (date(2027, 2, 6), None),  # 글렌데일 State Farm Stadium
+    "elimination-chamber-2027": (date(2027, 2, 27), None),  # 뉴어크 Prudential Center
+    "wrestlemania-43": (date(2027, 4, 10), date(2027, 4, 11)),  # 리야드 · 경기장 미정
+    # stand-and-deliver-2027 은 「4월」까지만 발표됐다 — 날을 지어내지 않고 비운다.
     # bad-blood 는 2026년에 열리지 않는다 — 목록에만 남기고 날짜는 영영 비운다.
     # king-queen-of-the-ring 은 대회 대응 관계가 미정이다. 둘 다 위 독스트링 참조.
 }

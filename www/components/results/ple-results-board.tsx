@@ -124,6 +124,12 @@ function buildInitialDrafts(
   return drafts;
 }
 
+/** 경기 시간 `mm:ss`. 60분을 넘어도 분을 그대로 센다(아이언맨 매치 `60:00`). */
+function formatDuration(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  return `${minutes}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
 function MatchResultRow({
   matchRow,
   matchCard,
@@ -150,7 +156,14 @@ function MatchResultRow({
       )}
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="font-semibold text-stone-800 dark:text-stone-100">{matchRow.title}</h3>
+        <h3 className="font-semibold text-stone-800 dark:text-stone-100">
+          {matchRow.title}
+          {matchRow.durationSeconds != null && (
+            <span className="ml-2 text-xs font-normal tabular-nums text-muted-foreground">
+              경기 시간 {formatDuration(matchRow.durationSeconds)}
+            </span>
+          )}
+        </h3>
         {hasResult && (
           <span className="rounded-full bg-emerald-900/80 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
             결과 등록됨
@@ -387,6 +400,15 @@ export function PleResultsBoard({ slug }: PleResultsBoardProps) {
       {syncError && (
         <p className="rounded-lg border border-brand-500/60 bg-brand-100/60 dark:bg-brand-950/30 px-4 py-3 text-sm text-brand-800 dark:text-brand-200">
           서버 연결 없음 — 결과를 등록하려면 백엔드가 실행 중이어야 합니다. ({syncError})
+        </p>
+      )}
+      {board?.attendance != null && (
+        <p className="text-sm text-muted-foreground">
+          관중{" "}
+          <span className="font-semibold tabular-nums text-foreground">
+            {board.attendance.toLocaleString("ko-KR")}
+          </span>
+          명 <span className="text-xs">(위키백과 기준)</span>
         </p>
       )}
       {loading && <p className="text-center text-sm text-stone-500">경기 목록 불러오는 중…</p>}

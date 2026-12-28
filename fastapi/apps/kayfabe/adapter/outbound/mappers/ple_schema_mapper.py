@@ -157,6 +157,7 @@ def board_to_schema(dto: PleBoardResponse) -> PleBoardSchema:
         finishedAt=dto.finished_at,
         matches=[_match_board_to_schema(m) for m in dto.matches],
         updatedAt=dto.updated_at,
+        attendance=dto.attendance,
     )
 
 
@@ -187,6 +188,7 @@ def _match_board_to_schema(dto: MatchBoardResponse) -> MatchBoardSchema:
         aiPickName=dto.ai_pick_name,
         aiCorrect=dto.ai_correct,
         pointValue=dto.point_value,
+        durationSeconds=dto.duration_seconds,
     )
 
 

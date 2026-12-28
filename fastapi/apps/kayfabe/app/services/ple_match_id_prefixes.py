@@ -54,6 +54,11 @@ PLE_MATCH_ID_PREFIXES: dict[str, str] = {
     "survivor-series": "ss26",
     # 대진 미발표 — `halloween-havoc`과 같은 자리다.
     "wrestlepalooza": "wp26",
+    # --- 2027 (2026-12-28) — 전부 대진 미발표. 2026 회차와 겹치지 않게 연도를 바꿨다.
+    "royal-rumble-2027": "rr27",
+    "elimination-chamber-2027": "ec27",
+    "stand-and-deliver-2027": "sad27",
+    "wrestlemania-43": "wm43",
 }
 
 

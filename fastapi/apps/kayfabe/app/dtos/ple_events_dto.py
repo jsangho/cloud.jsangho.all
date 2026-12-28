@@ -136,6 +136,8 @@ class MatchBoardResponse:
     ai_pick_name: str | None
     ai_correct: bool | None
     point_value: int = 1
+    #: 경기 시간(초) — 위키 결과 표에서 옮긴 값. 모르면 `None`.
+    duration_seconds: int | None = None
 
 
 @dataclass(frozen=True)
@@ -148,6 +150,8 @@ class PleBoardResponse:
     finished_at: datetime | None
     matches: list[MatchBoardResponse]
     updated_at: datetime
+    #: 관중 수 — 위키 인포박스에서 옮긴 값. 모르면 `None`.
+    attendance: int | None = None
 
 
 @dataclass(frozen=True)
@@ -229,6 +233,7 @@ class PleMatchReadQuery:
     ai_pick_name: str | None
     ai_correct: bool | None
     point_value: int = 1
+    duration_seconds: int | None = None
 
 
 @dataclass(frozen=True)
@@ -241,6 +246,7 @@ class PleEventReadQuery:
     finished_at: datetime | None
     updated_at: datetime
     matches: list[PleMatchReadQuery]
+    attendance: int | None = None
 
 
 PleEventStatus = Literal["upcoming", "live", "finished"]

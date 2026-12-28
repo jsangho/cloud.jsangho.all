@@ -10,7 +10,13 @@ import {
   LoadingBlock,
   StatTile,
 } from "@/components/data-center/data-center-shell";
-import { fetchBeltDetail, type BeltDetail } from "@/lib/data-center-api";
+import { BeltReignHistory } from "@/components/data-center/belt-reign-history";
+import {
+  fetchBeltDetail,
+  fetchBeltReigns,
+  type BeltDetail,
+  type BeltReigns,
+} from "@/lib/data-center-api";
 import { fetchChampionshipBoard } from "@/lib/championship-api";
 import type { BrandRoster, ChampionshipBoard, TitleReign } from "@/lib/championship-api";
 import { formatChampionshipDate, TIER_LABELS } from "@/lib/wwe-current-champions";
@@ -28,6 +34,8 @@ import { formatChampionshipDate, TIER_LABELS } from "@/lib/wwe-current-champions
 type BeltPageState = {
   loading: boolean;
   detail: BeltDetail | null;
+  /** 위키 이력 문서에서 옮긴 역대 재위. 못 받으면 `null`. */
+  reigns: BeltReigns | null;
   /** 보드에서 찾은 현 챔피언 + 그 브랜드. 보드를 못 받으면 `null`. */
   current: { brand: BrandRoster; reign: TitleReign } | null;
   /** 보드는 받았는데 그 안에 이 벨트가 없었다 = 현존하지 않는 이름이다. */
@@ -37,6 +45,7 @@ type BeltPageState = {
 const initialState: BeltPageState = {
   loading: true,
   detail: null,
+  reigns: null,
   current: null,
   notABelt: false,
 };
@@ -65,15 +74,17 @@ export default function BeltDetailPage() {
     let cancelled = false;
     setState(initialState);
     void (async () => {
-      const [detail, board] = await Promise.all([
+      const [detail, board, reigns] = await Promise.all([
         fetchBeltDetail(beltName),
         fetchChampionshipBoard(),
+        fetchBeltReigns(beltName),
       ]);
       if (cancelled) return;
       const found = board ? findOnBoard(board, beltName) : null;
       setState({
         loading: false,
         detail,
+        reigns,
         current: found,
         notABelt: board !== null && found === null,
       });
@@ -83,7 +94,7 @@ export default function BeltDetailPage() {
     };
   }, [beltName]);
 
-  const { loading, detail, current, notABelt } = state;
+  const { loading, detail, reigns, current, notABelt } = state;
   const topHolder = detail?.holders[0] ?? null;
 
   return (
@@ -241,11 +252,19 @@ export default function BeltDetailPage() {
                 )}
                 <p className="mt-2 text-xs text-muted-foreground">
                   획득 일자가 자유 텍스트라 시간순으로 세우지 않고 획득 횟수 순으로 세웁니다. 재위
-                  기간도 같은 이유로 계산하지 않습니다.
+                  기간도 같은 이유로 계산하지 않습니다 — 날짜와 일수는 아래 「역대 재위」(위키 이력
+                  문서)에 있습니다.
                 </p>
               </section>
             </>
           )}
+
+          <section aria-labelledby="reign-history">
+            <h2 id="reign-history" className="mb-3 font-sport text-lg text-foreground">
+              역대 재위
+            </h2>
+            {!reigns ? <DataUnavailable what="역대 재위" /> : <BeltReignHistory data={reigns} />}
+          </section>
         </div>
       )}
     </DataCenterShell>

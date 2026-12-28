@@ -121,6 +121,24 @@ export function LeaderboardPreview({ className }: { className?: string }) {
           ))}
         </ul>
       )}
+
+      {/* 참가자가 적을 때 표가 덜 차 보이는 것을 숨기지 않고 사실대로 적는다.
+          숫자를 채워 넣지 않고, 순위에 오르는 길(예측 참여)만 알려 준다. */}
+      {!state.loading && !state.unavailable && state.rows.length < 3 && (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed border-border px-3 py-3">
+          <p className="text-sm text-muted-foreground">
+            {state.rows.length === 0
+              ? "첫 예측을 남기면 이 자리에 오릅니다."
+              : `아직 참가자가 ${state.rows.length}명입니다. 예측에 참여하면 순위에 오릅니다.`}
+          </p>
+          <Link
+            href="/ple"
+            className="inline-flex h-8 items-center rounded-full border border-border bg-card px-4 text-xs font-semibold text-foreground transition-colors hover:bg-card-2"
+          >
+            예측하러 가기
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

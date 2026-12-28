@@ -92,6 +92,8 @@ class MatchBoardSchema(BaseModel):
     ai_pick_name: str | None = Field(default=None, alias="aiPickName")
     ai_correct: bool | None = Field(default=None, alias="aiCorrect")
     point_value: int = Field(default=1, alias="pointValue")
+    #: 경기 시간(초). 위키 결과 표에서 옮긴 값이고, 모르면 `None`이다.
+    duration_seconds: int | None = Field(default=None, alias="durationSeconds")
 
     model_config = ConfigDict(populate_by_name=True)
 
@@ -105,6 +107,8 @@ class PleBoardSchema(BaseModel):
     finished_at: datetime | None = Field(default=None, alias="finishedAt")
     matches: list[MatchBoardSchema]
     updated_at: datetime = Field(alias="updatedAt")
+    #: 관중 수. 위키 인포박스에서 옮긴 값이고, 모르면 `None`이다.
+    attendance: int | None = None
 
     model_config = ConfigDict(populate_by_name=True)
 
