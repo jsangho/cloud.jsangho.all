@@ -284,3 +284,15 @@ def test_no_predictions_at_all() -> None:
 
     assert (stats.total_graded, stats.correct, stats.incorrect) == (0, 0, 0)
     assert stats.accuracy_percent is None
+
+
+def test_recent_carries_the_win_probability_given_to_the_pick() -> None:
+    """홈의 「자신 있던 경기를 더 맞혔나」가 이 값으로 나뉜다."""
+    stats = _stats(
+        [
+            _match(1, key="a", winner="left"),
+            _prediction(10, key="a", pick="left"),
+        ]
+    )
+
+    assert stats.recent[0].win_probability == 0.7

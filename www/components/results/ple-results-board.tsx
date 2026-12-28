@@ -147,16 +147,11 @@ function MatchResultRow({
   const readonlyWinner = winnerLabel(matchRow, matchCard);
 
   return (
-    <li
-      className={cn(
-        "rounded-xl border p-4",
-        hasResult
-          ? "border-emerald-500/50 bg-emerald-50/60 dark:bg-emerald-950/25"
-          : "border-stone-300/70 dark:border-stone-600/70 bg-stone-100/50 dark:bg-stone-800/50",
-      )}
-    >
+    // 구분선으로 나눈 줄 — 결과 유무를 면 색(에메랄드 틴트)으로 가르지 않는다. 팔레트 밖 색이었고
+    // 「승자:」 줄과 배지가 이미 같은 말을 한다(2026-12-28 통일).
+    <li className="border-b border-border py-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="font-semibold text-stone-800 dark:text-stone-100">
+        <h3 className="font-semibold text-foreground">
           {matchRow.title}
           {matchRow.durationSeconds != null && (
             <span className="ml-2 text-xs font-normal tabular-nums text-muted-foreground">
@@ -165,20 +160,20 @@ function MatchResultRow({
           )}
         </h3>
         {hasResult && (
-          <span className="rounded-full bg-emerald-900/80 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+          <span className="rounded-md border border-border px-2 py-0.5 text-xs font-medium text-muted-foreground">
             결과 등록됨
           </span>
         )}
       </div>
 
       {!canEdit && hasResult && readonlyWinner && (
-        <p className="mt-3 text-sm font-medium text-emerald-800 dark:text-emerald-200/90">
-          승자: {readonlyWinner}
+        <p className="mt-2 text-sm text-muted-foreground">
+          승자 <span className="font-semibold text-foreground">{readonlyWinner}</span>
         </p>
       )}
 
       {!canEdit && !hasResult && (
-        <p className="mt-3 text-sm text-stone-500">아직 등록된 결과가 없습니다.</p>
+        <p className="mt-2 text-sm text-muted-foreground">아직 등록된 결과가 없습니다.</p>
       )}
 
       {canEdit && (
@@ -236,7 +231,7 @@ function MatchResultRow({
 
       {canEdit && pick && (
         <p className="mt-2 text-xs text-muted-foreground">
-          선택: <span className="text-stone-800 dark:text-stone-200">{pick.name}</span>
+          선택: <span className="text-foreground">{pick.name}</span>
         </p>
       )}
     </li>
@@ -384,7 +379,7 @@ export function PleResultsBoard({ slug }: PleResultsBoardProps) {
 
   if (staticMatches.length === 0) {
     return (
-      <p className="rounded-xl border border-stone-300/60 dark:border-stone-700/60 bg-stone-100/40 dark:bg-stone-800/40 px-4 py-8 text-center text-sm text-stone-500 dark:text-stone-400">
+      <p className="border-y border-border py-8 text-center text-sm text-muted-foreground">
         이 PLE의 경기 카드가 아직 등록되지 않았습니다.
       </p>
     );
@@ -393,7 +388,7 @@ export function PleResultsBoard({ slug }: PleResultsBoardProps) {
   return (
     <div className="space-y-4">
       {canEdit && (
-        <p className="rounded-xl border border-stone-300/70 dark:border-stone-600/70 bg-stone-100/45 dark:bg-stone-800/45 px-4 py-3 text-sm text-stone-600 dark:text-stone-300">
+        <p className="border-l-2 border-border pl-3 text-sm text-muted-foreground">
           관리자 모드 — 경기 결과를 등록·수정할 수 있습니다.
         </p>
       )}
@@ -411,7 +406,9 @@ export function PleResultsBoard({ slug }: PleResultsBoardProps) {
           명 <span className="text-xs">(위키백과 기준)</span>
         </p>
       )}
-      {loading && <p className="text-center text-sm text-stone-500">경기 목록 불러오는 중…</p>}
+      {loading && (
+        <p className="text-center text-sm text-muted-foreground">경기 목록 불러오는 중…</p>
+      )}
       {!loading && (
         <>
           {canEdit && (
@@ -420,7 +417,7 @@ export function PleResultsBoard({ slug }: PleResultsBoardProps) {
               언제든지 변경할 수 있습니다.
             </p>
           )}
-          <ul className="space-y-4">
+          <ul className="border-t-2 border-foreground">
             {matches.map((matchRow) => {
               const matchCard = matchCards[matchRow.id]!;
               return (
@@ -440,11 +437,11 @@ export function PleResultsBoard({ slug }: PleResultsBoardProps) {
             })}
           </ul>
           {canEdit && (
-            <div className="sticky bottom-0 z-20 border-t border-stone-200/80 dark:border-stone-700/80 bg-background/95 py-4 backdrop-blur-md">
+            <div className="sticky bottom-0 z-20 border-t border-border bg-background/95 py-4 backdrop-blur-md">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-center text-sm text-muted-foreground sm:text-left">
                   선택{" "}
-                  <span className="font-semibold tabular-nums text-stone-700 dark:text-stone-200">
+                  <span className="font-semibold tabular-nums text-foreground">
                     {draftCount}/{matches.length}
                   </span>
                 </p>

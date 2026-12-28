@@ -125,7 +125,10 @@ export default function BeltDetailPage() {
       ) : (
         <div className="flex flex-col gap-8">
           <section aria-labelledby="current-champion">
-            <h2 id="current-champion" className="mb-3 font-sport text-lg text-foreground">
+            <h2
+              id="current-champion"
+              className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+            >
               현 챔피언
             </h2>
             {!current ? (
@@ -191,7 +194,10 @@ export default function BeltDetailPage() {
               )}
 
               <section aria-labelledby="holders">
-                <h2 id="holders" className="mb-3 font-sport text-lg text-foreground">
+                <h2
+                  id="holders"
+                  className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+                >
                   보유자
                 </h2>
                 {detail.holders.length === 0 ? (
@@ -260,7 +266,10 @@ export default function BeltDetailPage() {
           )}
 
           <section aria-labelledby="reign-history">
-            <h2 id="reign-history" className="mb-3 font-sport text-lg text-foreground">
+            <h2
+              id="reign-history"
+              className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+            >
               역대 재위
             </h2>
             {!reigns ? <DataUnavailable what="역대 재위" /> : <BeltReignHistory data={reigns} />}

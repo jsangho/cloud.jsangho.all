@@ -142,15 +142,15 @@ export function WrestlerChatPanel({ className }: { className?: string }) {
       <div ref={scrollRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto">
         {isEmpty ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-4 text-center">
-            <div className="hero-ring-glow flex h-14 w-14 items-center justify-center rounded-2xl border border-stone-300/60 dark:border-stone-700/60 bg-stone-100/60 dark:bg-stone-900/60 backdrop-blur-sm">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-card">
               <KayfabeMark className="h-8 w-8" />
             </div>
             <div>
-              <h1 className="font-sport text-2xl text-head-of-table sm:text-3xl">고릴라 포지션</h1>
-              <p className="mt-1.5 text-sm text-stone-500 dark:text-stone-400">
-                선수 정보라면 뭐든 물어보세요
-              </p>
-              <p className="mt-0.5 text-xs text-stone-400 dark:text-stone-500">
+              <h1 className="font-sport text-4xl leading-none text-foreground sm:text-5xl">
+                고릴라 포지션
+              </h1>
+              <p className="mt-3 text-sm text-muted-foreground">선수 정보라면 뭐든 물어보세요</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 WWE 로스터 정보로 24시간 대기 중입니다
               </p>
             </div>
@@ -160,7 +160,7 @@ export function WrestlerChatPanel({ className }: { className?: string }) {
                   key={s}
                   type="button"
                   onClick={() => submitText(s)}
-                  className="rounded-full border border-stone-300/60 dark:border-stone-700/60 bg-stone-100/40 dark:bg-stone-900/40 px-3 py-1.5 text-xs text-stone-600 dark:text-stone-300 transition-colors hover:bg-stone-200/60 dark:hover:bg-stone-800/60"
+                  className="rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-card hover:text-foreground"
                 >
                   {s}
                 </button>

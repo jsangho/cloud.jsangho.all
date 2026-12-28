@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { PageHeader, PageTabs } from "@/components/page-header";
 import { WweArenaShell } from "@/components/wwe-arena-shell";
 import { cn } from "@/lib/utils";
 
@@ -53,11 +54,10 @@ function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-const TAB_BASE =
-  "inline-flex h-8 items-center rounded-lg border px-3 text-sm font-medium transition-colors";
-const TAB_ACTIVE = "border-data-500/50 bg-data-surface text-data";
-const TAB_IDLE =
-  "border-border bg-card text-muted-foreground hover:bg-card-2 hover:text-foreground";
+// 접히는 뒷줄은 앞줄(밑줄 탭)보다 한 단 조용한 글자 링크다.
+const TAB_BASE = "inline-flex h-7 items-center text-sm transition-colors";
+const TAB_ACTIVE = "font-semibold text-foreground underline underline-offset-4";
+const TAB_IDLE = "text-muted-foreground hover:text-foreground";
 
 export function AiLabShell({
   title,
@@ -75,45 +75,19 @@ export function AiLabShell({
   return (
     <WweArenaShell>
       <div className="mx-auto w-full max-w-6xl min-w-0 px-4 py-8 sm:py-10">
-        <header className="mb-5">
-          {/* 예전 이 자리는 파란 `AI LAB` eyebrow였다 — 데이터 센터와 같은 이유로
-              뺐다. 돌아갈 곳이 있는 화면에서만 상위 링크를 세운다. */}
-          {!isRoot && (
-            <Link
-              href="/ai-lab"
-              className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <span aria-hidden>←</span>
-              AI 예측
-            </Link>
-          )}
-          <h1 className={cn("font-sport text-3xl text-foreground sm:text-4xl", !isRoot && "mt-2")}>
-            {title}
-          </h1>
-          {description && (
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
-              {description}
-            </p>
-          )}
-        </header>
+        <PageHeader
+          title={title}
+          description={description}
+          back={isRoot ? undefined : { href: "/ai-lab", label: "AI 예측" }}
+          className="mb-4"
+        />
 
-        <nav aria-label="AI 예측 메뉴" className="mb-6 flex flex-col gap-2">
-          <ul className="-mx-4 flex min-w-max items-center gap-1.5 overflow-x-auto px-4 pb-1">
-            {AI_LAB_TABS.map((tab) => {
-              const active = isActive(pathname, tab.href);
-              return (
-                <li key={tab.href}>
-                  <Link
-                    href={tab.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(TAB_BASE, active ? TAB_ACTIVE : TAB_IDLE)}
-                  >
-                    {tab.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+        <nav aria-label="AI 예측 메뉴" className="mb-8 flex flex-col gap-3">
+          <PageTabs
+            tabs={AI_LAB_TABS}
+            isActive={(href) => isActive(pathname, href)}
+            label="AI 예측 탭"
+          />
 
           {/*
             `<details>`를 쓴 이유: 펼침 상태 하나 때문에 클라이언트 상태를 만들지
@@ -129,7 +103,7 @@ export function AiLabShell({
               개발 노트
               <span className="text-xs">— 이 예측을 어디까지 믿을 수 있는지</span>
             </summary>
-            <ul className="-mx-4 mt-2 flex min-w-max items-center gap-1.5 overflow-x-auto px-4 pb-1">
+            <ul className="-mx-4 mt-1 flex min-w-max items-center gap-4 overflow-x-auto px-4 pb-1">
               {AI_LAB_NOTE_TABS.map((tab) => {
                 const active = isActive(pathname, tab.href);
                 return (

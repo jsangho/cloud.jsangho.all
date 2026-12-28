@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionHeading } from "@/components/section-heading";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CalendarDays, CheckCircle2, Radio } from "lucide-react";
@@ -176,10 +177,10 @@ export function PleStatusBoard() {
   // 서버 목록을 못 받았을 때만 예전 그리드로 되돌아간다.
   if (!rows || rows.length === 0) {
     return (
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-12">
         <PleEventGrid variant="large" featured events={WWE_PLE_MAIN} />
         <section>
-          <h2 className="font-sport mb-3 text-lg text-foreground">NXT</h2>
+          <SectionHeading title="NXT" className="mb-4" />
           <PleEventGrid variant="large" events={WWE_PLE_NXT} />
         </section>
       </div>
@@ -214,19 +215,16 @@ export function PleStatusBoard() {
   ];
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-12">
       {groups.map((group) =>
         group.rows.length === 0 ? null : (
           <section key={group.key} aria-labelledby={`ple-group-${group.key}`}>
-            <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h2 id={`ple-group-${group.key}`} className="font-sport text-lg text-foreground">
-                {group.title}
-              </h2>
-              <span className="text-sm tabular-nums text-muted-foreground">
-                {group.rows.length}개
-              </span>
-              <span className="text-sm text-muted-foreground">{group.blurb}</span>
-            </div>
+            <SectionHeading
+              id={`ple-group-${group.key}`}
+              title={group.title}
+              note={`${group.rows.length}개 · ${group.blurb}`}
+              className="mb-4"
+            />
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {group.rows.map((row) => (
                 <EventCard key={row.slug} row={row} group={group.key} ai={aiTally[row.slug]} />
@@ -238,15 +236,12 @@ export function PleStatusBoard() {
 
       {nxtRows.length > 0 && (
         <section aria-labelledby="ple-group-nxt">
-          <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h2 id="ple-group-nxt" className="font-sport text-lg text-foreground">
-              NXT
-            </h2>
-            <span className="text-sm tabular-nums text-muted-foreground">{nxtRows.length}개</span>
-            <span className="text-sm text-muted-foreground">
-              메인 로스터와 따로 도는 NXT 계열 대회입니다.
-            </span>
-          </div>
+          <SectionHeading
+            id="ple-group-nxt"
+            title="NXT"
+            note={`${nxtRows.length}개 · 메인 로스터와 따로 도는 NXT 계열 대회입니다.`}
+            className="mb-4"
+          />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {nxtRows.map((row) => (
               <EventCard

@@ -29,6 +29,27 @@ type AiScoreboardUi = {
 /** PLE별 예측 캐시. 펼친 대회만 담긴다 — 접힌 대회까지 미리 받지 않는다. */
 type PredictionCache = Record<string, AiPredictionsResult | { status: "loading" }>;
 
+/**
+ * 「AI가 자신 있던 경기를 더 맞혔나」를 가르는 선 — AI가 준 승률 60%.
+ * 선 하나를 정해 두고 양쪽을 분모와 함께 세운다. 선을 데이터에 맞춰 옮기지 않는다.
+ */
+const CONFIDENT_AT = 0.6;
+
+type ConfidenceSplit = { high: { hit: number; n: number }; low: { hit: number; n: number } };
+
+function splitByConfidence(records: PleAiRecord[]): ConfidenceSplit | null {
+  const scored = records.filter((r) => r.winProbability != null);
+  const high = scored.filter((r) => (r.winProbability ?? 0) >= CONFIDENT_AT);
+  const low = scored.filter((r) => (r.winProbability ?? 0) < CONFIDENT_AT);
+  // 한쪽이 비면 비교가 아니다 — 줄 자체를 내지 않는다.
+  if (high.length === 0 || low.length === 0) return null;
+  const hits = (rows: PleAiRecord[]) => rows.filter((r) => r.correct).length;
+  return {
+    high: { hit: hits(high), n: high.length },
+    low: { hit: hits(low), n: low.length },
+  };
+}
+
 const initialUi: AiScoreboardUi = {
   sectionOpen: false,
   expandedSlug: null,
@@ -143,6 +164,11 @@ export function PleAiScoreboard() {
 
   const patchUi = (patch: Partial<AiScoreboardUi>) => setUi((prev) => ({ ...prev, ...patch }));
 
+  const confidence = useMemo(
+    () => (stats?.recent.length ? splitByConfidence(stats.recent) : null),
+    [stats],
+  );
+
   const pleGroups = useMemo(
     () => (stats?.recent.length ? groupRecordsByPle(stats.recent) : []),
     [stats],
@@ -248,6 +274,32 @@ export function PleAiScoreboard() {
             </div>
           )}
         </div>
+
+        {/* 확신도 대비 적중 — 숫자를 지어내지 않고 분모를 같이 쓴다(DESIGN §14). 표본이 작아
+            「경향」 이상으로 읽히지 않게 표본 수와 다인전 주의를 바로 옆에 둔다. */}
+        {!loading && confidence && (
+          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-t border-border py-3 text-sm">
+            <span className="font-semibold text-foreground">자신 있던 경기를 더 맞혔나</span>
+            <span className="text-muted-foreground">
+              AI 승률 {Math.round(CONFIDENT_AT * 100)}% 이상{" "}
+              <b className="font-bold text-data tabular-nums">
+                {confidence.high.hit}/{confidence.high.n}
+              </b>{" "}
+              적중
+            </span>
+            <span className="text-muted-foreground">
+              {Math.round(CONFIDENT_AT * 100)}% 미만{" "}
+              <b className="font-bold text-foreground tabular-nums">
+                {confidence.low.hit}/{confidence.low.n}
+              </b>{" "}
+              적중
+            </span>
+            <span className="text-xs text-muted-foreground">
+              표본 {confidence.high.n + confidence.low.n}경기 · 다인전은 선택지가 많아 승률이 낮게
+              나온다
+            </span>
+          </div>
+        )}
 
         {loading && (
           <p className="border-t border-border py-6 text-center text-sm text-stone-500">

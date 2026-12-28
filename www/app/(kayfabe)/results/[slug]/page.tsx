@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageHeader } from "@/components/page-header";
 import { RelatedHeadlines } from "@/components/news/related-headlines";
 import { PleResultsBoard } from "@/components/results/ple-results-board";
 import {
@@ -40,60 +41,58 @@ export default async function ResultsEventPage({ params }: Props) {
   const next = idx >= 0 && idx < WWE_PLE_LISTED.length - 1 ? WWE_PLE_LISTED[idx + 1] : undefined;
 
   return (
-    <main className="min-h-[calc(100dvh-5.5rem)] w-full min-w-0 bg-stone-50 dark:bg-stone-900 px-4 py-10 text-stone-900 dark:text-stone-100">
-      <div className="mx-auto w-full max-w-3xl min-w-0">
-        <nav className="mb-8 flex flex-wrap items-center justify-between gap-3 text-sm">
+    <main className="mx-auto w-full max-w-6xl min-w-0 px-4 py-8 text-foreground sm:py-10">
+      <div className="min-w-0">
+        <nav className="flex flex-wrap items-center justify-between gap-3 text-sm">
           <Link
             href="/results"
-            className="text-stone-500 transition-colors hover:text-stone-800 dark:hover:text-stone-200"
+            className="text-muted-foreground transition-colors hover:text-foreground"
           >
             ← 결과 목록
           </Link>
-          <div className="flex gap-2">
+          <div className="flex gap-4">
             {prev && (
               <Link
                 href={`/results/${prev.slug}`}
-                className="rounded-lg border border-stone-300/60 dark:border-stone-700/60 px-3 py-1 text-stone-500 dark:text-stone-400 hover:border-stone-500 hover:text-stone-800 dark:hover:text-stone-200"
+                className="text-muted-foreground transition-colors hover:text-foreground"
               >
-                {formatPleMonth(prev.month)}
+                ← {prev.label}
               </Link>
             )}
             {next && (
               <Link
                 href={`/results/${next.slug}`}
-                className="rounded-lg border border-stone-300/60 dark:border-stone-700/60 px-3 py-1 text-stone-500 dark:text-stone-400 hover:border-stone-500 hover:text-stone-800 dark:hover:text-stone-200"
+                className="text-muted-foreground transition-colors hover:text-foreground"
               >
-                {formatPleMonth(next.month)}
+                {next.label} →
               </Link>
             )}
           </div>
         </nav>
 
-        <header className="mb-8 rounded-2xl border border-stone-300/70 dark:border-stone-600/70 bg-stone-100/50 dark:bg-stone-800/50 p-6">
-          <span className="text-sm font-medium text-stone-500">
-            {formatPleMonth(ple.month)} PLE
-          </span>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
-            {ple.label}
-          </h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            등록된 승자는 누구나 확인할 수 있습니다. 등록·수정은 관리자 인증 후에만 가능합니다.
-          </p>
-        </header>
+        <PageHeader
+          title={ple.label}
+          description={`${formatPleMonth(ple.month)} PLE · 등록된 승자는 누구나 확인할 수 있습니다. 등록·수정은 관리자 인증 후에만 가능합니다.`}
+          className="mt-4 mb-8"
+        />
 
-        <PleResultsBoard slug={ple.slug as PleSlug} />
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <div className="min-w-0">
+            <PleResultsBoard slug={ple.slug as PleSlug} />
+          </div>
 
-        {reportWindow && (
-          <RelatedHeadlines
-            className="mt-8"
-            heading="리포트 기사"
-            description="대회 당일부터 나흘 사이에 나온 PLE 결과·리뷰 헤드라인 · 제목은 기계 번역, 누르면 원문"
-            category="ple"
-            start={reportWindow.start}
-            end={reportWindow.end}
-            limit={8}
-          />
-        )}
+          {reportWindow && (
+            <RelatedHeadlines
+              className="min-w-0"
+              heading="리포트 기사"
+              description="대회 당일부터 나흘 사이에 나온 PLE 결과·리뷰 헤드라인 · 제목은 기계 번역, 누르면 원문"
+              category="ple"
+              start={reportWindow.start}
+              end={reportWindow.end}
+              limit={8}
+            />
+          )}
+        </div>
       </div>
     </main>
   );

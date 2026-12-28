@@ -153,7 +153,10 @@ export default function DataCenterAnalyticsPage() {
         )}
 
         <section aria-labelledby="rate-table">
-          <h2 id="rate-table" className="mb-3 font-sport text-lg text-foreground">
+          <h2
+            id="rate-table"
+            className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+          >
             승률 표
           </h2>
           {/* 차트 옆에 **표를 함께 둔다** — 색을 못 읽는 경우에도 값이 남아야 한다. */}
@@ -196,7 +199,10 @@ export default function DataCenterAnalyticsPage() {
 
         {(analytics.firstBeltAges?.length ?? 0) > 0 ? (
           <section aria-labelledby="first-belt-age">
-            <h2 id="first-belt-age" className="mb-1 font-sport text-lg text-foreground">
+            <h2
+              id="first-belt-age"
+              className="mb-1 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+            >
               첫 벨트 연령
             </h2>
             {/*

@@ -51,10 +51,12 @@ export default function SandboxPage() {
 
   return (
     <WweArenaShell>
-      <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-10">
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10 *:max-w-3xl">
         <header className="mb-6">
-          <h1 className="font-sport text-2xl text-foreground sm:text-3xl">경기 시뮬레이터</h1>
-          <p className="mt-2 rounded-xl border border-dashed border-border px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+          <h1 className="font-sport text-4xl leading-none text-foreground sm:text-5xl">
+            경기 시뮬레이터
+          </h1>
+          <p className="mt-3 border-l-2 border-border pl-3 text-xs leading-relaxed text-muted-foreground">
             <strong className="text-foreground">장난감입니다.</strong> 공식 하나와 고정 난수로
             승자를 뽑습니다 — 타이틀 획득 수와 나이만 봅니다. 승률은 쓰지 않습니다(결과 있는 경기가
             5건 이상인 선수가 169명 중 11명뿐이라 잡음입니다). 실제 예측은{" "}

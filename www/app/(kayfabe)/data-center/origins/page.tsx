@@ -151,8 +151,8 @@ function OriginSection({
 
   return (
     <section aria-labelledby={id} className="flex flex-col gap-4">
-      <div>
-        <h2 id={id} className="font-sport text-lg text-foreground">
+      <div className="border-t-2 border-foreground pt-3">
+        <h2 id={id} className="text-lg font-bold text-foreground sm:text-xl">
           {heading}
         </h2>
         <p className="mt-1 text-xs text-muted-foreground">{note}</p>

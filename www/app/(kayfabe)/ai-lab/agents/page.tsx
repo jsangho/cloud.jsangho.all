@@ -113,7 +113,7 @@ function AgentRow({ agent, totals }: { agent: AgentAnalysis; totals: AiLabAgents
   const lowResponse = agent.responseRate !== null && agent.reports < totals.totalPredictions;
 
   return (
-    <li className="rounded-xl border border-border bg-card px-4 py-3 sm:px-5 sm:py-4">
+    <li className="border-b border-border pb-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="font-sport text-base text-data">{agentLabel(agent.agent)}</h3>
         <Link

@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Search, UserRound } from "lucide-react";
-import { SectionHeading } from "@/components/home/section-heading";
+import { Search } from "lucide-react";
+import { SectionHeading } from "@/components/section-heading";
 import { HeadlineItem } from "@/components/news/headline-item";
 import {
   fetchPageviewRisers,
@@ -11,7 +11,8 @@ import {
   type PageviewRisers,
   type RiserTag,
 } from "@/lib/data-center-api";
-import { fetchWikiPhotos, type WikiPhoto } from "@/lib/wiki-photos";
+import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
+import { wrestlerPhoto, type WrestlerPhoto } from "@/lib/wrestler-photos";
 import { cn } from "@/lib/utils";
 
 /**
@@ -82,39 +83,11 @@ function ViewsBar({ previous, current, max }: ViewsBarProps) {
   );
 }
 
-/**
- * 선수 사진 — 위키미디어 공용 자유 라이선스(2026-12-28). 홈 하단에 선수 얼굴이 하나도
- * 없어 이름과 숫자만 있었다(slop-audit VISUAL-06). 사진이 없으면 같은 크기의 빈 원이다.
- */
-function RiserPhoto({ photo }: { photo: WikiPhoto | undefined }) {
-  if (!photo) {
-    return (
-      <span
-        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface-2 text-muted-foreground"
-        aria-hidden
-      >
-        <UserRound className="size-5" />
-      </span>
-    );
-  }
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- 위키미디어 썸네일, images.unoptimized 설정
-    <img
-      src={photo.src}
-      alt=""
-      width={44}
-      height={44}
-      loading="lazy"
-      className="size-11 shrink-0 rounded-full bg-surface-2 object-cover object-top"
-    />
-  );
-}
-
 type RiserRowProps = {
   riser: PageviewRiser;
   rank: number;
   maxViews: number;
-  photo: WikiPhoto | undefined;
+  photo: WrestlerPhoto | null;
 };
 
 function RiserRow({ riser, rank, maxViews, photo }: RiserRowProps) {
@@ -129,7 +102,7 @@ function RiserRow({ riser, rank, maxViews, photo }: RiserRowProps) {
         <span className="w-5 text-right font-sport text-xl tabular-nums text-muted-foreground">
           {rank}
         </span>
-        <RiserPhoto photo={photo} />
+        <WrestlerAvatar photo={photo} className="size-11" />
         <Link
           href={`/records/${encodeURIComponent(riser.wrestlerName)}`}
           className="min-w-0 flex-1 truncate text-base font-semibold text-foreground hover:underline"
@@ -176,7 +149,6 @@ function RiserRow({ riser, rank, maxViews, photo }: RiserRowProps) {
 
 export function PageviewRisersCard({ className }: { className?: string }) {
   const [data, setData] = useState<PageviewRisers | null>(null);
-  const [photos, setPhotos] = useState<Map<string, WikiPhoto>>(new Map());
 
   useEffect(() => {
     let cancelled = false;
@@ -184,12 +156,6 @@ export function PageviewRisersCard({ className }: { className?: string }) {
       const result = await fetchPageviewRisers(5);
       if (cancelled) return;
       setData(result);
-      const titles = (result?.risers ?? [])
-        .map((riser) => riser.articleTitle)
-        .filter((title): title is string => Boolean(title));
-      // 사진은 곁가지다 — 목록을 먼저 그리고, 오면 끼운다.
-      const found = await fetchWikiPhotos(titles);
-      if (!cancelled) setPhotos(found);
     })();
     return () => {
       cancelled = true;
@@ -199,8 +165,8 @@ export function PageviewRisersCard({ className }: { className?: string }) {
   if (!data || data.risers.length === 0) return null;
 
   const maxViews = Math.max(...data.risers.map((riser) => riser.currentViews));
-  const photoOf = (riser: PageviewRiser) =>
-    riser.articleTitle ? photos.get(riser.articleTitle) : undefined;
+  // 사진은 저장소에 받아 둔 자유 라이선스 사진이다(lib/wrestler-photos.ts).
+  const photoOf = (riser: PageviewRiser) => wrestlerPhoto(riser.wrestlerName);
   const credited = data.risers.flatMap((riser) => {
     const photo = photoOf(riser);
     return photo ? [{ name: riser.wrestlerName, photo }] : [];
@@ -227,44 +193,7 @@ export function PageviewRisersCard({ className }: { className?: string }) {
       <p className="mt-2 border-t border-border pt-2 text-xs text-muted-foreground">
         막대의 옅은 칸은 앞선 7일, 진한 칸은 이번 주 · 기사는 그 주 레슬링 매체 헤드라인(기계 번역)
       </p>
-      {/* CC BY·BY-SA 는 작가·라이선스 표기가 사용 조건이다 — 사진마다 원본으로 잇는다. */}
-      {credited.length > 0 && (
-        <p className="mt-1 text-xs text-muted-foreground">
-          사진(원형으로 자름): 위키미디어 공용 —{" "}
-          {credited.map(({ name, photo }, i) => (
-            <span key={name}>
-              {i > 0 && " · "}
-              <a
-                href={photo.filePage}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-foreground hover:underline"
-              >
-                {name}
-              </a>
-              {photo.artist && ` (${photo.artist}`}
-              {photo.license && (
-                <>
-                  {photo.artist ? ", " : " ("}
-                  {photo.licenseUrl ? (
-                    <a
-                      href={photo.licenseUrl}
-                      target="_blank"
-                      rel="noopener noreferrer license"
-                      className="hover:text-foreground hover:underline"
-                    >
-                      {photo.license}
-                    </a>
-                  ) : (
-                    photo.license
-                  )}
-                </>
-              )}
-              {(photo.artist || photo.license) && ")"}
-            </span>
-          ))}
-        </p>
-      )}
+      <PhotoCredits items={credited} className="mt-1" />
     </section>
   );
 }

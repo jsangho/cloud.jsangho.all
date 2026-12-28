@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Bot, Loader2 } from "lucide-react";
-import { SectionHeading } from "@/components/home/section-heading";
+import { SectionHeading } from "@/components/section-heading";
 import { useAuth } from "@/context/auth-context";
 import { cn } from "@/lib/utils";
 import { fetchPleAiStats, type PleAiStats } from "@/lib/ple-ai-stats";

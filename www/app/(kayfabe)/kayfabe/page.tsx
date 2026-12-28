@@ -25,78 +25,52 @@ export default function HomePage() {
       <KayfabeIntro />
       <div className="flex flex-col">
         {/*
-         * ── 히어로 (KAYFABE 2.0 §2) ─────────────────────────────────────
-         * **비디오를 지우지 않았다.** 화면 전체를 먹던 것을 왼쪽 칸 안으로
-         * 줄였을 뿐이다 — 오른쪽은 실제 AI 예측이 선다. 첫 화면에서
-         * "무엇을 하는 서비스인가"와 "그래서 지금 뭘 아는가"가 같이 보여야 한다.
+         * ── 상단 (KAYFABE 2.0 §2) — 홈 하단과 같은 지면 문법 (2026-12-28) ──────
+         * 영상은 뺐다. 화면 왼쪽 절반을 먹으면서 아무 정보도 주지 않았고, 하단을
+         * 「상자 없이 잉크 선」으로 바꾼 뒤에는 혼자 다른 화면처럼 보였다. 그 자리에
+         * 실제 숫자(KPI 점수판)가 선다 — 숫자가 주인공이다(DESIGN §1).
+         * 밝은 밴드(`arena-band`)도 뺐다 — 하단처럼 캔버스 위에 바로 선다.
          */}
-        {/*
-         * **밴드는 전폭이고 안쪽만 폭을 잡는다.** 경계가 화면 끝까지 닿아야
-         * 아래 구역과 갈리는 선이 의도로 읽힌다 — 가운데만 색이 다르면
-         * 카드 하나가 커진 것처럼 보인다. 글자·테두리는 토큰 그대로다:
-         * 밴드는 밝은 면이라 대비 방향이 바뀌지 않는다.
-         */}
-        <section className="arena-band relative w-full py-10 sm:py-14">
-          <div className="mx-auto w-full max-w-6xl px-4">
-            <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:gap-10">
-              <div className="min-w-0">
-                <p className="font-sport text-sm tracking-[0.3em] text-brand-link">KAYFABE</p>
-                <h1 className="mt-3 font-sport text-4xl leading-[1.05] text-foreground sm:text-5xl lg:text-6xl">
-                  WWE DATA &<br />
-                  PREDICTION
-                  <br />
-                  PLATFORM
-                </h1>
-                <p className="mt-4 max-w-lg text-base text-muted-foreground sm:text-lg">
-                  경기를 예측하고 데이터를 분석합니다.
-                </p>
+        <section className="mx-auto w-full max-w-6xl px-4 pt-10 pb-12 sm:pt-14">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+            <div className="min-w-0">
+              <p className="font-sport text-sm tracking-[0.3em] text-brand-link">KAYFABE</p>
+              <h1 className="mt-3 font-sport text-5xl leading-[0.95] text-foreground sm:text-6xl lg:text-7xl">
+                WWE DATA &amp;
+                <br />
+                PREDICTION
+              </h1>
+              <p className="mt-4 max-w-lg text-base text-muted-foreground sm:text-lg">
+                경기를 예측하고 데이터를 분석합니다.
+              </p>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
-                  <Link
-                    href="/ple"
-                    className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-hover"
-                  >
-                    PLE 예측하기
-                  </Link>
-                  <Link
-                    href="/rankings"
-                    className="inline-flex h-10 items-center rounded-full border border-border bg-card px-5 text-sm font-semibold text-foreground transition-colors hover:bg-card-2"
-                  >
-                    랭킹 보기
-                  </Link>
-                </div>
-
-                {/* 골드 블러(`hero-title-backdrop`)는 뺐다 — 크림 면 위에서
-                    다시 번짐으로 읽힌다. 영상 자체가 이미 어두운 덩어리라
-                    뒤에 빛을 깔 이유도 없다. */}
-                <div className="relative mt-7 max-w-lg">
-                  <video
-                    className="hero-ring-glow relative z-10 aspect-video w-full rounded-2xl border border-border object-cover"
-                    src="/intro/kayfabe-hero.mp4"
-                    poster="/intro/kayfabe-hero-poster.jpg"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    aria-label="KAYFABE · WWE PLE 예측 게임 인트로 영상"
-                  />
-                </div>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/ple"
+                  className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-hover"
+                >
+                  PLE 예측하기
+                </Link>
+                <Link
+                  href="/rankings"
+                  className="inline-flex h-10 items-center rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-card"
+                >
+                  랭킹 보기
+                </Link>
               </div>
 
-              {/* 오른쪽 기둥은 AI 예측이 주인공이고 생일은 그 아래 곁다리다.
-                  홈에서는 셋만 — 히어로가 길어지면 영상·CTA가 접힌다. */}
-              <div className="flex w-full flex-col gap-4">
-                <AiPredictionCard className="w-full" />
-                <BirthdayCard limit={3} className="rounded-2xl p-5 sm:p-6" />
-              </div>
+              {/* KPI — 실제 수치만 (§7·§12). 좁은 칸이라 2×2로 선다. */}
+              <section className="mt-10" aria-label="서비스 현황">
+                <KpiStrip className="lg:grid-cols-2" />
+              </section>
+            </div>
+
+            {/* 오른쪽 기둥 — AI 예측이 주인공이고 생일은 그 아래 곁다리다. */}
+            <div className="flex w-full min-w-0 flex-col gap-10">
+              <AiPredictionCard />
+              <BirthdayCard limit={3} />
             </div>
           </div>
-        </section>
-
-        {/* ── KPI — 실제 수치만 (§7·§12) · 상자 없는 점수판 한 줄 ────────── */}
-        <section className="mx-auto w-full max-w-6xl px-4 pt-8 pb-10" aria-label="서비스 현황">
-          <KpiStrip />
         </section>
 
         {/*

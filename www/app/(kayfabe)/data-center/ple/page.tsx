@@ -112,7 +112,10 @@ export default function DataCenterPlePage() {
           </ChartFrame>
 
           <section aria-labelledby="event-table">
-            <h2 id="event-table" className="mb-3 font-sport text-lg text-foreground">
+            <h2
+              id="event-table"
+              className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+            >
               대회 목록
             </h2>
             <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">

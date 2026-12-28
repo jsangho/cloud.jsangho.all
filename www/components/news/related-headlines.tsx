@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { HeadlineItem } from "@/components/news/headline-item";
 import { fetchHeadlines, type Headline, type HeadlineCategory } from "@/lib/data-center-api";
-import { cn } from "@/lib/utils";
 
 /**
  * 선수·대회 페이지의 「관련 기사」 — 조건에 맞는 헤드라인 몇 줄과 `/news`로 가는 링크.
@@ -49,10 +48,11 @@ export function RelatedHeadlines({
   if (!items || items.length === 0) return null;
 
   return (
-    <section className={cn("rounded-2xl border border-border bg-card p-5 sm:p-6", className)}>
-      <div className="mb-3 flex items-start justify-between gap-3">
+    <section className={className}>
+      {/* 상자 없이 잉크 선으로 연다 — 모든 화면의 구역 문법이다(2026-12-28 통일). */}
+      <div className="mb-2 flex items-end justify-between gap-3 border-t-2 border-foreground pt-3">
         <div className="min-w-0">
-          <h2 className="text-lg font-bold text-foreground">{heading}</h2>
+          <h2 className="text-lg font-bold text-foreground sm:text-xl">{heading}</h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {description ?? "레슬링 매체 RSS 헤드라인 · 제목은 기계 번역, 누르면 원문"}
           </p>

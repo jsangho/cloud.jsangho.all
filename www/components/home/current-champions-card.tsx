@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { SectionHeading } from "@/components/home/section-heading";
+import { SectionHeading } from "@/components/section-heading";
 import { fetchChampionshipBoard, type BrandRoster, type TitleReign } from "@/lib/championship-api";
+import { fetchBeltReigns, type TitleReignRow } from "@/lib/data-center-api";
 
 /** 맨 위 큰 칸 — Raw · SmackDown 메인 타이틀. 그 아래 두 브랜드의 나머지, 맨 아래 NXT 메인만. */
 const TOP_BRANDS = new Set(["raw", "smackdown"]);
@@ -99,6 +100,17 @@ function toSections(brands: BrandRoster[]): Sections {
   };
 }
 
+/** 지금 재위가 그 벨트 역대 재위 중 기간으로 몇 위인가 — 날짜가 있는 재위만 센다. */
+type ReignRank = { rank: number; of: number };
+
+function rankCurrent(reigns: TitleReignRow[]): ReignRank | null {
+  const dated = reigns.filter((r) => !r.isVacancy && r.days != null);
+  const current = dated.find((r) => r.isCurrent);
+  if (!current || current.days == null) return null;
+  const days = current.days;
+  return { rank: 1 + dated.filter((r) => (r.days ?? 0) > days).length, of: dated.length };
+}
+
 const LINK_FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground";
 
@@ -113,7 +125,7 @@ function BrandLogo({ id, className }: { id: string; className?: string }) {
 }
 
 /** 큰 칸 — 벨트 사진이 주인공. 투명 배경 금속이라 `dark` 면 위에 세운다(DESIGN §2 구역 예외). */
-function MainTitleCard({ title }: { title: Title }) {
+function MainTitleCard({ title, rank }: { title: Title; rank?: ReignRank }) {
   const reign = reignLabel(title);
   return (
     <Link
@@ -132,6 +144,15 @@ function MainTitleCard({ title }: { title: Title }) {
       <p className="mt-2 font-sport text-2xl leading-tight">{holder(title)}</p>
       <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{title.beltName}</p>
       <p className="mt-auto pt-1 text-xs text-muted-foreground tabular-nums">{reign}</p>
+      {/* 분모를 같이 쓴다(DESIGN §14) — 「3위」만 쓰면 몇 명 중인지 모른다. */}
+      {rank && (
+        <p
+          className="text-xs font-semibold text-foreground tabular-nums"
+          title={`위키백과 역대 재위 표 기준 · 날짜가 남은 재위 ${rank.of}회 중 기간 순위(지금 재위는 오늘까지)`}
+        >
+          {rank.rank === 1 ? "역대 최장 재위" : `역대 재위 기간 ${rank.rank}위 / ${rank.of}`}
+        </p>
+      )}
     </Link>
   );
 }
@@ -175,6 +196,7 @@ function TitleRow({ title }: { title: Title }) {
  */
 export function CurrentChampionsCard() {
   const [sections, setSections] = useState<Sections | null>(null);
+  const [ranks, setRanks] = useState<Record<string, ReignRank>>({});
 
   useEffect(() => {
     let alive = true;
@@ -185,6 +207,26 @@ export function CurrentChampionsCard() {
       alive = false;
     };
   }, []);
+
+  // 큰 카드 넷만 순위를 단다 — 홈에서 벨트마다 요청을 보내지 않는다. 실패한 벨트는 그냥 빠진다.
+  const mainBelts = sections?.mains.map((t) => t.beltName).join("|") ?? "";
+  useEffect(() => {
+    if (!mainBelts) return;
+    let alive = true;
+    const belts = mainBelts.split("|");
+    Promise.all(belts.map((belt) => fetchBeltReigns(belt))).then((all) => {
+      if (!alive) return;
+      const next: Record<string, ReignRank> = {};
+      all.forEach((data, i) => {
+        const rank = data ? rankCurrent(data.reigns) : null;
+        if (rank) next[belts[i]] = rank;
+      });
+      setRanks(next);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [mainBelts]);
 
   if (sections === null) {
     return <div className="min-h-96 animate-pulse rounded-xl bg-surface-2" aria-hidden />;
@@ -210,7 +252,7 @@ export function CurrentChampionsCard() {
       {mains.length > 0 && (
         <div className="mt-4 grid grid-cols-2 gap-3">
           {mains.map((title) => (
-            <MainTitleCard key={title.beltName} title={title} />
+            <MainTitleCard key={title.beltName} title={title} rank={ranks[title.beltName]} />
           ))}
         </div>
       )}

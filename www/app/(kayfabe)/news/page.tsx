@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { PageHeader } from "@/components/page-header";
 import { HeadlineItem } from "@/components/news/headline-item";
 import { fetchHeadlines, type Headline, type HeadlineCategory } from "@/lib/data-center-api";
 import { cn } from "@/lib/utils";
@@ -78,21 +79,25 @@ function NewsView() {
   const activeHint = TABS.find((t) => t.key === tab)?.hint;
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-4 py-10">
-      <header className="mb-6">
-        <h1 className="font-sport text-3xl text-foreground">레슬링 뉴스</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Fightful · POST Wrestling · PWTorch · Wrestling Inc · Wrestling Headlines · WrestleTalk의
-          헤드라인입니다. 제목은 기계 번역이라 원문을 함께 적었고, 누르면 매체 원문이 열립니다.
+    <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10">
+      <PageHeader
+        title="레슬링 뉴스"
+        description="Fightful · POST Wrestling · PWTorch · Wrestling Inc · Wrestling Headlines · WrestleTalk의 헤드라인입니다. 제목은 기계 번역이라 원문을 함께 적었고, 누르면 매체 원문이 열립니다."
+        className="mb-4"
+      />
+      {name && (
+        <p className="-mt-1 mb-4 text-sm text-foreground">
+          <span className="font-semibold">{name}</span> 관련 기사만 보는 중
         </p>
-        {name && (
-          <p className="mt-2 text-sm text-foreground">
-            <span className="font-semibold">{name}</span> 관련 기사만 보는 중
-          </p>
-        )}
-      </header>
+      )}
 
-      <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="기사 종류">
+      {/* 밑줄 탭 — 다른 화면의 `PageTabs` 와 같은 모양이다. 여기는 주소가 아니라 상태를
+          바꾸는 탭이라 링크 대신 버튼을 쓴다. */}
+      <div
+        className="-mx-4 mb-4 flex min-w-max items-end gap-5 overflow-x-auto border-b border-border px-4"
+        role="tablist"
+        aria-label="기사 종류"
+      >
         {TABS.map((t) => (
           <button
             key={t.key}
@@ -101,10 +106,10 @@ function NewsView() {
             aria-selected={tab === t.key}
             onClick={() => setTab(t.key)}
             className={cn(
-              "h-8 rounded-full border px-3 text-sm transition-colors",
+              "-mb-px h-10 border-b-2 text-sm transition-colors",
               tab === t.key
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-card text-muted-foreground hover:text-foreground",
+                ? "border-foreground font-semibold text-foreground"
+                : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
             {t.label}
@@ -116,7 +121,7 @@ function NewsView() {
         {!state.loading && ` · ${state.total}건`}
       </p>
 
-      <div className="rounded-2xl border border-border bg-card px-5">
+      <div className="max-w-4xl border-y border-border">
         {state.items.length === 0 && !state.loading ? (
           <p className="py-10 text-center text-sm text-muted-foreground">
             {state.failed
@@ -138,12 +143,12 @@ function NewsView() {
       </div>
 
       {state.items.length < state.total && (
-        <div className="mt-4 text-center">
+        <div className="mt-4 max-w-4xl text-center">
           <button
             type="button"
             onClick={() => void loadMore()}
             disabled={state.loading}
-            className="h-8 rounded-full border border-border bg-card px-4 text-sm text-foreground hover:bg-card-2 disabled:opacity-50"
+            className="h-8 rounded-full border border-border px-4 text-sm text-foreground hover:bg-card disabled:opacity-50"
           >
             {state.loading ? "불러오는 중…" : `더 보기 (${state.items.length}/${state.total})`}
           </button>

@@ -121,6 +121,8 @@ class PleAiRecordSchema(BaseModel):
     ai_pick_name: str = Field(alias="aiPickName")
     winner_name: str | None = Field(default=None, alias="winnerName")
     correct: bool
+    win_probability: float | None = Field(default=None, alias="winProbability")
+    """AI가 그 픽에 준 승률(0~1). 화면에서만 %로 바꾼다."""
 
     model_config = ConfigDict(populate_by_name=True)
 

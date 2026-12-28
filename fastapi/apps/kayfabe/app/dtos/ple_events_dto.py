@@ -163,6 +163,8 @@ class PleAiRecordResponse:
     ai_pick_name: str
     winner_name: str | None
     correct: bool
+    #: AI가 그 픽에 준 승률(0~1) — 「자신 있던 경기를 더 맞혔나」를 보는 재료.
+    win_probability: float | None = None
 
 
 @dataclass(frozen=True)

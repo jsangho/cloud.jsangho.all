@@ -68,7 +68,10 @@ export default function DataCenterChampionshipsPage() {
           )}
 
           <section aria-labelledby="current-champions">
-            <h2 id="current-champions" className="mb-3 font-sport text-lg text-foreground">
+            <h2
+              id="current-champions"
+              className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+            >
               현 챔피언
               {board && (
                 <span className="ml-2 text-xs font-normal text-muted-foreground">
@@ -125,15 +128,18 @@ export default function DataCenterChampionshipsPage() {
           ) : (
             <>
               <section aria-labelledby="most-reigns">
-                <h2 id="most-reigns" className="mb-3 font-sport text-lg text-foreground">
+                <h2
+                  id="most-reigns"
+                  className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+                >
                   최다 획득
                 </h2>
-                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                   {stats.topHolders.map((holder, index) => (
                     <li key={holder.name}>
                       <Link
                         href={`/records/${encodeURIComponent(holder.name)}`}
-                        className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:bg-card-2"
+                        className="flex items-center gap-3 border-b border-border py-2.5 transition-colors hover:text-brand-link"
                       >
                         <span className="w-5 shrink-0 text-sm font-bold tabular-nums text-muted-foreground">
                           {index + 1}
@@ -154,7 +160,10 @@ export default function DataCenterChampionshipsPage() {
               </section>
 
               <section aria-labelledby="belt-table">
-                <h2 id="belt-table" className="mb-3 font-sport text-lg text-foreground">
+                <h2
+                  id="belt-table"
+                  className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+                >
                   벨트별 획득 횟수
                   <span className="ml-2 text-xs font-normal text-muted-foreground">
                     지금 있는 벨트 {stats.belts.length}종

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SectionHeading } from "@/components/section-heading";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
@@ -61,10 +62,7 @@ export function BirthdayCard({ limit = 5, className }: { limit?: number; classNa
 
   if (state.status === "loading") {
     return (
-      <div
-        className={cn("h-40 animate-pulse rounded-xl border border-border bg-card", className)}
-        aria-hidden
-      />
+      <div className={cn("h-40 animate-pulse rounded-lg bg-surface-2", className)} aria-hidden />
     );
   }
 
@@ -76,24 +74,21 @@ export function BirthdayCard({ limit = 5, className }: { limit?: number; classNa
   const todayBirthdays = entries.filter((entry) => entry.daysAway === 0);
 
   return (
-    <section
-      aria-labelledby="birthdays"
-      className={cn("rounded-xl border border-border bg-card p-5", className)}
-    >
-      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="birthdays" className="font-sport text-lg text-foreground">
-          다가오는 생일
-        </h2>
-        <Link
-          href="/data-center/wrestlers"
-          className="text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
-        >
-          선수 전체 보기 →
-        </Link>
-      </div>
-      <p className="text-xs text-muted-foreground">
-        선수·관계자 {dated}/{total}명 기준 · {today}
-      </p>
+    // 상자 없이 잉크 선으로 연다 — 모든 화면의 구역 문법이다(2026-12-28 통일).
+    <section aria-labelledby="birthdays" className={className}>
+      <SectionHeading
+        id="birthdays"
+        title="다가오는 생일"
+        note={`선수·관계자 ${dated}/${total}명 기준 · ${today}`}
+        action={
+          <Link
+            href="/data-center/wrestlers"
+            className="text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
+          >
+            선수 전체 보기 →
+          </Link>
+        }
+      />
       {/* **있는 날에만 나타나는 줄이다.** 1년의 과반이 빈 날이라 상시 자리를
           비워 두면 빈 상자가 된다 (DESIGN.md §14). 색은 목록의 「오늘」 배지와
           같은 골드 틴트다 — 같은 신호를 두 색으로 말하지 않는다. */}
@@ -103,13 +98,13 @@ export function BirthdayCard({ limit = 5, className }: { limit?: number; classNa
           생일입니다
         </p>
       )}
-      <ul className="mt-4 flex flex-col divide-y divide-border">
+      <ul className="mt-3 flex flex-col divide-y divide-border">
         {entries.map((entry) => {
           const isToday = entry.daysAway === 0;
           return (
             <li
               key={`${entry.name}-${entry.monthDay}`}
-              className="flex items-baseline gap-3 py-2 first:pt-0 last:pb-0"
+              className="flex items-baseline gap-3 py-2.5"
             >
               <span className="w-12 shrink-0 text-sm tabular-nums text-muted-foreground">
                 {formatMonthDay(entry.monthDay)}

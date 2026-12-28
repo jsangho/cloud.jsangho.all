@@ -9,6 +9,8 @@ export type PleAiRecord = {
   aiPickName: string;
   winnerName?: string | null;
   correct: boolean;
+  /** AI가 그 픽에 준 승률(0~1). 옛 서버는 안 준다. */
+  winProbability?: number | null;
 };
 
 export type PleAiStats = {
