@@ -165,8 +165,8 @@ function VsDivider() {
       className="relative z-10 flex shrink-0 flex-col items-center justify-center px-1 sm:px-2"
       aria-hidden
     >
-      <div className="h-full w-px bg-gradient-to-b from-transparent via-red-500/50 to-transparent" />
-      <span className="font-sport absolute text-base font-bold tracking-[-0.06em] text-red-500 drop-shadow-[0_0_10px_rgba(239,68,68,0.55)] sm:text-lg">
+      <div className="h-full w-px bg-gradient-to-b from-transparent via-border to-transparent" />
+      <span className="font-sport absolute text-base font-bold tracking-[-0.06em] text-muted-foreground sm:text-lg">
         VS
       </span>
     </div>
@@ -348,7 +348,7 @@ function SiteVoteMulti({
           return (
             <li key={`${c.name}-${i}`} className="space-y-0.5">
               <div className="flex justify-between gap-2 text-xs">
-                <span className="truncate font-medium text-stone-400">{c.name}</span>
+                <span className="truncate font-medium text-muted-foreground">{c.name}</span>
                 <span className="shrink-0 tabular-nums font-semibold text-stone-300">{pct}%</span>
               </div>
               <div className="h-1.5 overflow-hidden rounded-full bg-stone-200/60 dark:bg-white/10">
@@ -386,7 +386,7 @@ function DualStatBar({
         <span className={cn("font-medium", muted ? "text-stone-400" : "text-stone-500")}>
           {label}
         </span>
-        <span className="tabular-nums text-stone-400">
+        <span className="tabular-nums text-muted-foreground">
           <span className="font-semibold">{leftPercent}%</span>
           <span className="mx-1 text-stone-500 dark:text-stone-300">
             {BRACKET_LABELS.percentSep}
@@ -448,7 +448,7 @@ function BookmakerMulti({
 
   return (
     <div className="space-y-2">
-      <span className="text-xs font-medium text-stone-400">{BRACKET_LABELS.bookmaker}</span>
+      <span className="text-xs font-medium text-muted-foreground">{BRACKET_LABELS.bookmaker}</span>
       <ul className="space-y-1">
         {competitors.map((c, i) => (
           <li

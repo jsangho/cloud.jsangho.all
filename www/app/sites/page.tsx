@@ -22,7 +22,7 @@ const SITES: SiteItem[] = [
   {
     name: "KAYFABE",
     href: "https://kayfabe.jsangho.cloud",
-    summary: "WWE 경기 예측 · 데이터 분석 플랫폼",
+    summary: "프로레슬링 경기 예측 · 데이터 분석 플랫폼",
     status: "운영 중",
   },
   {

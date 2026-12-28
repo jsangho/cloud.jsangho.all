@@ -1,5 +1,6 @@
 import { pleEventsBaseUrl, requestTimeoutMs } from "@/lib/api";
 import { getPleMatches, isMultiMatch } from "@/lib/wwe-ple-matches";
+import { shareInFlight } from "@/lib/share-in-flight";
 
 /** 에이전트 한 명의 의견. `pick`이 null이면 **의견 없음**이다 (빈 문자열과 다르다). */
 export type AiAgentReport = {
@@ -137,12 +138,28 @@ export async function generateAiPredictions(
   }
 }
 
-export async function fetchAiPredictions(slug: string): Promise<AiPredictionsResult> {
+/**
+ * 저장된 AI 예측. 이 응답은 브라우저가 30초 캐시한다(`Cache-Control`).
+ *
+ * `fresh`는 **방금 예측을 만든 관리자 화면**만 쓴다 — 캐시를 건너뛰지 않으면 생성
+ * 직후 다시 읽어도 "없음"이 남는다.
+ */
+export function fetchAiPredictions(
+  slug: string,
+  options: { fresh?: boolean } = {},
+): Promise<AiPredictionsResult> {
+  return options.fresh ? loadAiPredictions(slug, true) : sharedLoadAiPredictions(slug);
+}
+
+const sharedLoadAiPredictions = shareInFlight((slug: string) => loadAiPredictions(slug, false));
+
+async function loadAiPredictions(slug: string, fresh: boolean): Promise<AiPredictionsResult> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), requestTimeoutMs);
   try {
     const res = await fetch(`${pleEventsBaseUrl}/${slug}/ai-predictions`, {
       signal: controller.signal,
+      cache: fresh ? "no-store" : "default",
     });
     if (!res.ok) return { status: "error" };
 

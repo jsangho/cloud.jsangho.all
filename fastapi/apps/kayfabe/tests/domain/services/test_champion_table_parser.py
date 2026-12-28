@@ -280,3 +280,22 @@ class TestUnreadableRows:
     |}
     """
         assert parse_champion_table(broken) == ()
+
+    def test_pictured_caption_is_not_part_of_the_name(self) -> None:
+        # 개정본 1393208738의 실제 행. 한 명만 사진이 있어 이름 뒤에 꼬리가 붙었다.
+        row = """
+    {| class=wikitable
+    |-
+    | WWE Women's Tag Team Championship
+    | 100px
+    | Alexa Bliss (pictured) and Tatum Paxley
+    | 2(6, 2)
+    | November 23, 2026
+    | 
+    | 
+    | Wichita, Kansas
+    | align=left | Defeated Michin and B-Fab on SmackDown.
+    |}
+    """
+        (parsed,) = parse_champion_table(row)
+        assert parsed.champions == ("Alexa Bliss and Tatum Paxley",)

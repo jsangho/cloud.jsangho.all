@@ -3,12 +3,12 @@ import type { PortfolioProject } from "@/components/portfolio/project-banner";
 export const PROJECTS: PortfolioProject[] = [
   {
     name: "KAYFABE",
-    tagline: "WWE 경기 예측 · 데이터 분석 플랫폼",
+    tagline: "프로레슬링 경기 예측 · 데이터 분석 플랫폼",
     description:
       "세 개의 AI 에이전트가 각본 · 배당 · 소식을 근거로 경기 결과를 예측하고, 그 예측이 무엇을 읽고 나온 것인지를 함께 남깁니다. 적중률을 자랑하는 대신 그 숫자를 성적에 세도 되는지를 시스템이 스스로 판정합니다.",
     href: "/cases/kayfabe",
     image: "/projects/kayfabe-title.png",
-    imageAlt: "KAYFABE 제목 화면 — WWE 경기 결과를 예측하고, 그 예측을 검증하는 플랫폼",
+    imageAlt: "KAYFABE 제목 화면 — 프로레슬링 경기 결과를 예측하고, 그 예측을 검증하는 플랫폼",
     facts: ["API 핸들러 48개", "테스트 1,349건", "아키텍처 계약 4", "커밋 422"],
   },
   {

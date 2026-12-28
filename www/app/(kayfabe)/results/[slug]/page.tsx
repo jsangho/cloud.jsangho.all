@@ -57,7 +57,7 @@ export default async function ResultsEventPage({ params }: Props) {
           <h1 className="mt-1 text-3xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
             {ple.label}
           </h1>
-          <p className="mt-2 text-sm text-stone-400">
+          <p className="mt-2 text-sm text-muted-foreground">
             등록된 승자는 누구나 확인할 수 있습니다. 등록·수정은 관리자 인증 후에만 가능합니다.
           </p>
         </header>

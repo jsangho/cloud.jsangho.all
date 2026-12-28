@@ -1,4 +1,5 @@
 import { pleEventsBaseUrl, requestTimeoutMs } from "@/lib/api";
+import { shareInFlight } from "@/lib/share-in-flight";
 
 export type PleAiRecord = {
   eventSlug: string;
@@ -19,7 +20,12 @@ export type PleAiStats = {
   recent: PleAiRecord[];
 };
 
-export async function fetchPleAiStats(): Promise<PleAiStats | null> {
+/** 홈의 KPI 띠와 성적표가 동시에 부른다 — 진행 중인 요청 하나를 나눠 쓴다. */
+export function fetchPleAiStats(): Promise<PleAiStats | null> {
+  return sharedFetchPleAiStats(undefined);
+}
+
+const sharedFetchPleAiStats = shareInFlight(async (_: undefined): Promise<PleAiStats | null> => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), requestTimeoutMs);
   try {
@@ -27,10 +33,10 @@ export async function fetchPleAiStats(): Promise<PleAiStats | null> {
       signal: controller.signal,
     });
     if (!res.ok) return null;
-    return res.json();
+    return (await res.json()) as PleAiStats;
   } catch {
     return null;
   } finally {
     clearTimeout(timer);
   }
-}
+});

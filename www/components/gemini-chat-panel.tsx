@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect, KeyboardEvent, FormEvent, useCallback } from "react";
-import { Loader2, Mic, Plus, RefreshCw, Send, SlidersHorizontal } from "lucide-react";
+import { Loader2, Mic, RefreshCw, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { getChatEndpoint } from "@/lib/api";
 
@@ -269,7 +269,7 @@ export function GeminiChatPanel({ className }: { className?: string }) {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-2">
-        <div className="rounded-[1.35rem] border border-zinc-200/90 bg-white px-3 pt-2 pb-2 shadow-sm dark:border-zinc-600 dark:bg-zinc-800/80">
+        <div className="rounded-2xl border border-border bg-card px-3 pt-2 pb-2 focus-within:ring-2 focus-within:ring-ring">
           <label htmlFor="gemini-input" className="sr-only">
             Gemini에게 물어보기
           </label>
@@ -285,27 +285,7 @@ export function GeminiChatPanel({ className }: { className?: string }) {
             className="w-full resize-none border-0 bg-transparent px-1 py-1 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-0 disabled:opacity-50 dark:text-zinc-100 dark:placeholder:text-zinc-500"
           />
 
-          <div className="mt-1 flex items-center justify-between gap-2 border-t border-zinc-100 pt-2 dark:border-zinc-700/80">
-            <div className="flex items-center gap-0.5">
-              <button
-                type="button"
-                title="준비 중입니다"
-                aria-label="첨부"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-700"
-              >
-                <Plus size={20} strokeWidth={1.75} />
-              </button>
-              <button
-                type="button"
-                title="준비 중입니다"
-                aria-label="도구"
-                className="inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-sm text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-700"
-              >
-                <SlidersHorizontal size={18} strokeWidth={1.75} />
-                <span>도구</span>
-              </button>
-            </div>
-
+          <div className="mt-1 flex items-center justify-end gap-2 border-t border-zinc-100 pt-2 dark:border-zinc-700/80">
             <div className="flex items-center gap-1">
               <div className="relative">
                 <select

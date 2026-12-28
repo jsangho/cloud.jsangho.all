@@ -611,9 +611,9 @@ export function PleMatchBracket({ slug, className }: PleMatchBracketProps) {
       </ul>
 
       {showActionBar && user && (
-        <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-stone-200/80 dark:border-white/10 bg-white/95 dark:bg-[#0a0a0c]/95 px-4 py-4 backdrop-blur-md">
+        <div className="fixed bottom-0 left-0 right-0 z-30 border-t border-stone-200/80 dark:border-white/10 bg-background/95 px-4 py-4 backdrop-blur-md">
           <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-center text-sm text-stone-400 sm:text-left">
+            <p className="text-center text-sm text-muted-foreground sm:text-left">
               {!canPredict ? (
                 <span>이 PLE는 종료되어 새 예측을 받지 않습니다.</span>
               ) : ui.committed ? (

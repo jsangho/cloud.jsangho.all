@@ -542,7 +542,7 @@ const KAYFABE_FLOWS: readonly Flow[] = [
 const KAYFABE: CaseStudy = {
   slug: "kayfabe",
   name: "KAYFABE",
-  tagline: "WWE 경기 예측 · 데이터 분석 플랫폼",
+  tagline: "프로레슬링 경기 예측 · 데이터 분석 플랫폼",
   period: "2026.07 – 진행 중",
   links: [
     {

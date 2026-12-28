@@ -77,7 +77,7 @@ export default function RecordsPage() {
           <h1 className="font-kr-hero relative z-10 text-2xl text-stone-900 dark:text-white sm:text-3xl md:text-4xl">
             기록
           </h1>
-          <p className="relative z-10 mx-auto mt-3 max-w-lg text-sm font-medium leading-relaxed text-stone-400 sm:text-base">
+          <p className="relative z-10 mx-auto mt-3 max-w-lg text-sm font-medium leading-relaxed text-muted-foreground sm:text-base">
             PLE 출전 선수 목록에서 선택하면{" "}
             <span className="font-semibold text-stone-700 dark:text-stone-200">승패 기록</span>을
             확인할 수 있습니다.
@@ -86,7 +86,7 @@ export default function RecordsPage() {
 
         <RecordsSubnav active="players" />
 
-        <section className="ple-section-glow mb-6 rounded-2xl border border-stone-300/50 dark:border-stone-700/50 bg-stone-50/60 dark:bg-stone-950/60 p-4 backdrop-blur-sm sm:rounded-3xl sm:p-5">
+        <section className="ple-section-glow mb-6 rounded-2xl border border-stone-300/50 dark:border-stone-700/50 bg-stone-50/60 dark:bg-stone-950/60 p-4 backdrop-blur-sm sm:rounded-2xl sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <label
               className="font-sport text-sm font-semibold tracking-[-0.04em] text-stone-600 dark:text-stone-300"

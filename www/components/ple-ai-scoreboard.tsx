@@ -87,9 +87,8 @@ function AiMatchRow({ row, prediction }: { row: PleAiRecord; prediction?: AiPred
         {row.matchTitle}
       </p>
       <div className="flex shrink-0 flex-wrap items-center gap-2 text-xs sm:text-sm">
-        <span className="text-stone-400">
-          AI:{" "}
-          <span className="font-medium text-violet-700 dark:text-violet-200">{row.aiPickName}</span>
+        <span className="text-muted-foreground">
+          AI: <span className="font-medium text-data">{row.aiPickName}</span>
         </span>
         {row.winnerName && (
           <span className="text-stone-500">
@@ -187,7 +186,7 @@ export function PleAiScoreboard() {
 
   return (
     <section className="mx-auto mt-6 w-full max-w-5xl px-4">
-      <div className="rounded-2xl border border-stone-300/60 dark:border-stone-600/60 bg-stone-100/40 dark:bg-stone-800/40 shadow-lg shadow-black/20 backdrop-blur-sm">
+      <div className="rounded-2xl border border-stone-300/60 dark:border-stone-600/60 bg-stone-100/40 dark:bg-stone-800/40 backdrop-blur-sm">
         <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-6">
           <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-stone-500">
@@ -196,7 +195,7 @@ export function PleAiScoreboard() {
             <h3 className="mt-1 text-lg font-bold text-stone-900 dark:text-stone-50 sm:text-xl">
               PLE 승패 예측 기록
             </h3>
-            <p className="mt-1 text-sm text-stone-400">
+            <p className="mt-1 text-sm text-muted-foreground">
               서사·오즈·루머 분석을 합쳐 예측 · 경기 결과 확정 시 자동 채점
             </p>
           </div>
@@ -271,7 +270,7 @@ export function PleAiScoreboard() {
                       <span className="font-semibold text-stone-800 dark:text-stone-100">
                         {group.label}
                       </span>
-                      <span className="flex shrink-0 items-center gap-2 text-sm text-stone-400">
+                      <span className="flex shrink-0 items-center gap-2 text-sm text-muted-foreground">
                         <span className="tabular-nums">
                           {group.correct}/{group.total}
                           <span className="mx-1 text-stone-600">·</span>
