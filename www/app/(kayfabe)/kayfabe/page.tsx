@@ -6,6 +6,7 @@ import { GeminiChatPanel } from "@/components/gemini-chat-panel";
 import { BirthdayCard } from "@/components/data-center/birthday-card";
 import { AiPredictionCard } from "@/components/home/ai-prediction-card";
 import { KayfabeIntro } from "@/components/home/kayfabe-intro";
+import { CurrentChampionsCard } from "@/components/home/current-champions-card";
 import { KpiStrip } from "@/components/home/kpi-strip";
 import { PageviewRisersCard } from "@/components/home/pageview-risers-card";
 import { PleAiScoreboard } from "@/components/ple-ai-scoreboard";
@@ -93,29 +94,47 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ── KPI — 실제 수치만 (§7·§12) ───────────────────────────────── */}
-        <section className="mx-auto w-full max-w-6xl px-4 pt-6 pb-8" aria-label="서비스 현황">
+        {/* ── KPI — 실제 수치만 (§7·§12) · 상자 없는 점수판 한 줄 ────────── */}
+        <section className="mx-auto w-full max-w-6xl px-4 pt-8 pb-10" aria-label="서비스 현황">
           <KpiStrip />
         </section>
 
-        {/* ── 다음 PLE · 리더보드 (§4·§6) ──────────────────────────────── */}
-        <section className="mx-auto w-full max-w-6xl px-4 pb-8">
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <NextPleCountdownCard />
-            <LeaderboardPreview />
-            {/* 데이터가 없으면 스스로 사라진다 — 그때 그리드는 두 칸 그대로다. */}
-            <PageviewRisersCard className="lg:col-span-2" />
+        {/*
+         * ── 메인 이벤트 — 다음 PLE (§4) ───────────────────────────────────
+         * 홈 하단의 유일한 「면」이다. 나머지 구역은 상자 없이 굵은 선으로 연다 —
+         * 같은 카드 여섯 장이 나란하던 것이 위계를 평평하게 만들었다(2026-12-28).
+         */}
+        <NextPleCountdownCard />
+
+        {/* ── 현재 챔피언 · 급상승 (§6) — 예측 순위는 아래로 내렸다(2026-12-28) ── */}
+        <section className="mx-auto w-full max-w-6xl px-4 py-10">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <CurrentChampionsCard />
+            {/* 데이터가 없으면 스스로 사라진다 — 그때 순위표가 혼자 남는다. */}
+            <PageviewRisersCard />
           </div>
         </section>
 
-        {/* ── AI 예측 기록 (§5) — 기존 스코어보드를 그대로 둔다 ─────────── */}
-        <div className="pb-2">
+        {/* ── AI 예측 기록 (§5) — KPI의 AI 칸이 `#ai-record`로 여기를 가리킨다 ── */}
+        <div className="pb-10">
           <PleAiScoreboard />
         </div>
 
-        <div className="mx-auto w-full max-w-2xl px-4 pb-8 pt-4">
-          <GeminiChatPanel className="min-h-[240px] h-[min(40dvh,480px)] max-h-[46dvh] sm:min-h-[280px] sm:h-[min(46dvh,560px)] sm:max-h-[52dvh]" />
-        </div>
+        {/* ── 예측 순위 — 참가자가 적어 홈 위쪽에서 내렸다. 데이터가 쌓이면 다시 올린다. ── */}
+        <section className="mx-auto w-full max-w-6xl px-4 pb-10">
+          <LeaderboardPreview className="lg:max-w-xl" />
+        </section>
+
+        {/* 챗은 입력하는 자리라 상자를 남긴다 — 하단에서 면이 있는 것은 이것과 다음 PLE뿐이다.
+            대화가 비면 입력창 높이만 차지하고, 쌓이면 max-h까지 자란 뒤 안에서 스크롤한다. */}
+        <section className="mx-auto w-full max-w-6xl px-4 pb-12" aria-labelledby="home-chat-title">
+          <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+            <h2 id="home-chat-title" className="text-lg font-bold text-foreground">
+              Gemini에게 물어보기
+            </h2>
+            <GeminiChatPanel className="mt-3 h-auto min-h-0 max-h-[min(60dvh,560px)]" />
+          </div>
+        </section>
       </div>
     </WweArenaShell>
   );

@@ -176,6 +176,12 @@ export function PleAiScoreboard() {
     if (opening) void loadPredictions(slug);
   };
 
+  /** 머리의 대회 칩 — 섹션을 열고 그 대회까지 바로 펼친다. */
+  const openPle = (slug: string) => {
+    patchUi({ sectionOpen: true, expandedSlug: slug });
+    void loadPredictions(slug);
+  };
+
   /** 펼칠 때 한 번만 받는다. 실패해도 목록 자체는 그대로 보인다. */
   const loadPredictions = async (slug: string) => {
     if (predictions[slug]) return;
@@ -185,47 +191,54 @@ export function PleAiScoreboard() {
   };
 
   return (
-    <section className="mx-auto mt-6 w-full max-w-5xl px-4">
-      <div className="rounded-2xl border border-stone-300/60 dark:border-stone-600/60 bg-stone-100/40 dark:bg-stone-800/40 backdrop-blur-sm">
-        <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-6">
+    <section id="ai-record" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4">
+      <div className="border-t-2 border-foreground">
+        <div className="flex flex-col gap-4 pt-3 pb-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-stone-500">
-              KayFabe AI
-            </p>
-            <h2 className="mt-1 text-lg font-bold text-stone-900 dark:text-stone-50 sm:text-xl">
-              PLE 승패 예측 기록
-            </h2>
+            <h2 className="text-lg font-bold text-foreground sm:text-xl">AI 승패 예측 기록</h2>
             <p className="mt-1 text-sm text-muted-foreground">
               서사·오즈·루머 분석을 합쳐 예측 · 경기 결과 확정 시 자동 채점
             </p>
           </div>
+          {/* 전체 적중률은 바로 위 KPI 타일이 이미 크게 세운다 — 같은 숫자를 두 번 세우지
+              않고, 여기서는 **대회별로 나눈 성적**을 접힌 상태에서도 보여 준다(2026-12-28).
+              칩을 누르면 그 대회의 경기별 기록이 바로 펼쳐진다. */}
           {stats && stats.totalGraded > 0 && (
-            <div className="flex shrink-0 flex-wrap items-center gap-4">
-              <div className="flex gap-6 rounded-xl border border-stone-300/50 dark:border-stone-600/50 bg-stone-100/50 dark:bg-stone-900/50 px-5 py-3">
-                <div className="text-center">
-                  <p className="text-2xl font-bold tabular-nums text-emerald-700 dark:text-emerald-300">
-                    {stats.accuracyPercent != null ? `${stats.accuracyPercent}%` : "—"}
-                  </p>
-                  <p className="text-xs text-stone-500">적중률</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-2xl font-bold tabular-nums text-stone-800 dark:text-stone-100">
-                    {stats.correct}
-                    <span className="text-base font-medium text-stone-500">
-                      /{stats.totalGraded}
-                    </span>
-                  </p>
-                  <p className="text-xs text-stone-500">적중</p>
-                </div>
-              </div>
+            <div className="flex min-w-0 flex-col gap-2 sm:items-end">
+              {pleGroups.length > 0 && (
+                <ul className="flex flex-wrap gap-2 sm:justify-end">
+                  {pleGroups.map((group) => (
+                    <li key={group.slug}>
+                      <button
+                        type="button"
+                        onClick={() => openPle(group.slug)}
+                        className={cn(
+                          "flex flex-col rounded-lg border px-3 py-1.5 text-left transition-colors hover:bg-card-2",
+                          ui.sectionOpen && ui.expandedSlug === group.slug
+                            ? "border-data/40"
+                            : "border-border",
+                        )}
+                      >
+                        <span className="text-xs text-muted-foreground">{group.label}</span>
+                        <span className="text-sm font-bold tabular-nums text-foreground">
+                          {group.correct}/{group.total}
+                          <span className="ml-1 text-xs font-medium text-muted-foreground">
+                            적중
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {!loading && pleGroups.length > 0 && (
                 <button
                   type="button"
                   onClick={toggleSection}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300/70 dark:border-stone-600/70 bg-stone-100/60 dark:bg-stone-900/60 px-3 py-2 text-sm font-medium text-stone-700 dark:text-stone-200 transition-colors hover:bg-stone-200 dark:hover:bg-stone-800"
+                  className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-card-2"
                   aria-expanded={ui.sectionOpen}
                 >
-                  {ui.sectionOpen ? "접기" : "PLE별 기록 보기"}
+                  {ui.sectionOpen ? "접기" : "경기별 기록 보기"}
                   <ChevronDown
                     className={cn("size-4 transition-transform", ui.sectionOpen && "rotate-180")}
                     aria-hidden
@@ -237,20 +250,20 @@ export function PleAiScoreboard() {
         </div>
 
         {loading && (
-          <p className="border-t border-stone-200/50 dark:border-stone-700/50 px-5 py-6 text-center text-sm text-stone-500 sm:px-6">
+          <p className="border-t border-border py-6 text-center text-sm text-stone-500">
             기록 불러오는 중…
           </p>
         )}
 
         {!loading && (!stats || stats.totalGraded === 0) && (
-          <p className="border-t border-stone-200/50 dark:border-stone-700/50 px-5 py-6 text-center text-sm text-stone-500 sm:px-6">
+          <p className="border-t border-border py-6 text-center text-sm text-stone-500">
             아직 채점된 AI 예측이 없습니다. PLE 페이지에서 카드를 동기화하고 결과를 등록하면 기록이
             쌓입니다.
           </p>
         )}
 
         {!loading && ui.sectionOpen && pleGroups.length > 0 && (
-          <div className="border-t border-stone-200/50 dark:border-stone-700/50 px-3 pb-4 pt-2 sm:px-4 sm:pb-5">
+          <div className="border-t border-border pb-4 pt-2">
             <ul className="space-y-1">
               {pleGroups.map((group) => {
                 const isOpen = ui.expandedSlug === group.slug;
@@ -259,12 +272,12 @@ export function PleAiScoreboard() {
                 return (
                   <li
                     key={group.slug}
-                    className="overflow-hidden rounded-xl border border-stone-300/60 dark:border-stone-700/60 bg-stone-100/40 dark:bg-stone-900/40"
+                    className="overflow-hidden rounded-xl border border-border bg-card"
                   >
                     <button
                       type="button"
                       onClick={() => togglePle(group.slug)}
-                      className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-stone-100/50 dark:hover:bg-stone-800/50"
+                      className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-card-2"
                       aria-expanded={isOpen}
                     >
                       <span className="font-semibold text-stone-800 dark:text-stone-100">
@@ -286,7 +299,7 @@ export function PleAiScoreboard() {
                       </span>
                     </button>
                     {isOpen && (
-                      <div className="border-t border-stone-200/50 dark:border-stone-700/50 px-3 py-3">
+                      <div className="border-t border-border px-3 py-3">
                         <ul className="space-y-1.5">
                           {group.rows.map((row) => (
                             <AiMatchRow

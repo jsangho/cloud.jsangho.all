@@ -418,6 +418,8 @@ export type RiserHeadline = {
   url: string;
   /** ISO 시각(UTC) */
   publishedAt: string;
+  /** 급상승 근거에서 이름을 찾은 곳 — `body`면 제목엔 없고 본문(RSS 요약)에만 나온다. 옛 서버는 안 준다. */
+  matchedIn?: "title" | "body";
 };
 
 /** 위클리 리포트 · PLE 리포트 · 뉴스 — 서버 `headline_classifier`가 제목으로 가른다. */
@@ -461,6 +463,8 @@ export type PageviewRiser = {
   tags?: RiserTag[];
   /** 최신순 최대 셋. */
   headlines?: Headline[];
+  /** 조회수를 센 영어 위키백과 문서 제목 — 선수 사진을 찾는 열쇠. 옛 서버는 안 준다. */
+  articleTitle?: string | null;
 };
 
 export type PageviewRisers = {
