@@ -53,7 +53,11 @@ class WikiPageviewPgRepository(WikiPageviewRepository, WikiPageviewReadRepositor
                 func.sum(WikiPageviewModel.views),
                 func.count(func.distinct(WikiPageviewModel.day)),
             )
-            .where(WikiPageviewModel.day.between(start, end))
+            .where(
+                WikiPageviewModel.day.between(start, end),
+                # 명부에서 빠진 선수는 비교 대상이 아니다(포트 독스트링).
+                WikiPageviewModel.wrestler_name.in_(select(WrestlerOrm.name)),
+            )
             .group_by(WikiPageviewModel.wrestler_name)
         )
         return {
