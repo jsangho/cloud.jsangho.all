@@ -25,6 +25,11 @@ _PUBLIC_GET_PATHS = re.compile(
 )
 
 
+def is_public_get(method: str, path: str) -> bool:
+    """누구에게나 같은 답을 주는 GET인가 — 헤더와 서버 응답 캐시가 **같은 목록**을 쓴다."""
+    return method == "GET" and _PUBLIC_GET_PATHS.match(path) is not None
+
+
 def cache_control_for(method: str, path: str, status_code: int) -> str | None:
     """붙일 `Cache-Control` 값. 붙이지 않을 응답이면 `None`.
 
@@ -33,8 +38,6 @@ def cache_control_for(method: str, path: str, status_code: int) -> str | None:
 
     실패 응답은 캐시하지 않는다 — DB가 잠깐 끊긴 503이 1분 동안 남으면 안 된다.
     """
-    if method != "GET" or status_code != 200:
-        return None
-    if not _PUBLIC_GET_PATHS.match(path):
+    if status_code != 200 or not is_public_get(method, path):
         return None
     return PUBLIC_CACHE_CONTROL

@@ -138,12 +138,12 @@ function EmailComposeCard() {
 
         {isGoogleLinked ? (
           <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1 text-[11px] text-emerald-400">
+            <span className="flex items-center gap-1 text-xs text-emerald-400">
               <CheckCircle className="h-3 w-3" /> 주소록 연동됨
             </span>
             <button
               onClick={() => signOut({ redirect: false })}
-              className="text-[11px] text-stone-500 underline hover:text-stone-300"
+              className="text-xs text-stone-500 underline hover:text-stone-300"
             >
               해제
             </button>
@@ -151,7 +151,7 @@ function EmailComposeCard() {
         ) : (
           <button
             onClick={() => signIn("google")}
-            className="flex items-center gap-1.5 rounded-lg border border-stone-600/70 bg-stone-800/60 px-3 py-1.5 text-[11px] text-stone-300 transition-colors hover:bg-stone-700/60"
+            className="flex items-center gap-1.5 rounded-lg border border-stone-600/70 bg-stone-800/60 px-3 py-1.5 text-xs text-stone-300 transition-colors hover:bg-stone-700/60"
           >
             <svg className="h-3.5 w-3.5" viewBox="0 0 24 24">
               <path
@@ -178,7 +178,7 @@ function EmailComposeCard() {
 
       <div className="space-y-3">
         <div>
-          <label className="mb-1 block text-[11px] text-stone-500">
+          <label className="mb-1 block text-xs text-stone-500">
             받는 사람
             <span className="ml-1 text-stone-600">— 이름으로 검색 가능</span>
           </label>
@@ -200,7 +200,7 @@ function EmailComposeCard() {
                     className="flex cursor-pointer flex-col px-3 py-2.5 hover:bg-stone-800"
                   >
                     <span className="text-xs font-medium text-stone-100">{s.name}</span>
-                    <span className="text-[11px] text-muted-foreground">{s.email}</span>
+                    <span className="text-xs text-muted-foreground">{s.email}</span>
                   </li>
                 ))}
               </ul>
@@ -209,7 +209,7 @@ function EmailComposeCard() {
         </div>
 
         <div>
-          <label className="mb-1 block text-[11px] text-stone-500">제목</label>
+          <label className="mb-1 block text-xs text-stone-500">제목</label>
           <input
             type="text"
             placeholder="제목을 입력하세요"
@@ -220,7 +220,7 @@ function EmailComposeCard() {
         </div>
 
         <div>
-          <label className="mb-1 block text-[11px] text-stone-500">내용</label>
+          <label className="mb-1 block text-xs text-stone-500">내용</label>
           <textarea
             rows={8}
             placeholder="내용을 입력하세요"
@@ -302,7 +302,7 @@ function TelegramComposeCard() {
 
       <div className="space-y-3">
         <div>
-          <label className="mb-1 block text-[11px] text-stone-500">Chat ID</label>
+          <label className="mb-1 block text-xs text-stone-500">Chat ID</label>
           <input
             type="text"
             placeholder="@username 또는 숫자 Chat ID"
@@ -313,7 +313,7 @@ function TelegramComposeCard() {
         </div>
 
         <div>
-          <label className="mb-1 block text-[11px] text-stone-500">메시지</label>
+          <label className="mb-1 block text-xs text-stone-500">메시지</label>
           <textarea
             rows={8}
             placeholder="전송할 메시지를 입력하세요 (HTML 태그 지원)"
@@ -408,14 +408,14 @@ function ReceiverPanel() {
             <Inbox className="h-4 w-4 text-muted-foreground" />
             <span className="text-sm font-semibold text-stone-100">받은편지함</span>
             {unreadCount > 0 && (
-              <span className="rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+              <span className="rounded-full bg-red-600 px-1.5 py-0.5 text-xs font-bold text-white">
                 {unreadCount}
               </span>
             )}
           </div>
           <button
             onClick={fetchEmails}
-            className="text-[11px] text-stone-500 hover:text-stone-300 transition-colors"
+            className="text-xs text-stone-500 hover:text-stone-300 transition-colors"
           >
             새로고침
           </button>
@@ -426,7 +426,7 @@ function ReceiverPanel() {
             <Loader2 className="h-5 w-5 animate-spin text-stone-500" />
           </div>
         ) : emails.length === 0 ? (
-          <div className="py-12 text-center text-[11px] text-stone-600">받은 메일이 없습니다.</div>
+          <div className="py-12 text-center text-xs text-stone-600">받은 메일이 없습니다.</div>
         ) : (
           <ul className="divide-y divide-stone-800 overflow-y-auto max-h-[600px]">
             {emails.map((email) => (
@@ -450,12 +450,12 @@ function ReceiverPanel() {
                       </span>
                     </div>
                     <p
-                      className={`mt-0.5 truncate text-[11px] ${email.is_read ? "text-stone-600" : "text-stone-300"}`}
+                      className={`mt-0.5 truncate text-xs ${email.is_read ? "text-stone-600" : "text-stone-300"}`}
                     >
                       {email.subject || "(제목 없음)"}
                     </p>
                   </div>
-                  <span className="shrink-0 text-[10px] text-stone-600">
+                  <span className="shrink-0 text-xs text-stone-600">
                     {new Date(email.receiver_at).toLocaleDateString("ko-KR", {
                       month: "short",
                       day: "numeric",
@@ -476,7 +476,7 @@ function ReceiverPanel() {
               <h3 className="mb-2 text-sm font-semibold text-stone-100">
                 {selected.subject || "(제목 없음)"}
               </h3>
-              <div className="flex items-center gap-2 text-[11px] text-stone-500">
+              <div className="flex items-center gap-2 text-xs text-stone-500">
                 <MailOpen className="h-3.5 w-3.5" />
                 <span>
                   {selected.from_name
@@ -493,7 +493,7 @@ function ReceiverPanel() {
             />
           </>
         ) : (
-          <div className="flex h-full min-h-[200px] items-center justify-center text-[11px] text-stone-600">
+          <div className="flex h-full min-h-[200px] items-center justify-center text-xs text-stone-600">
             메일을 선택하면 내용이 표시됩니다.
           </div>
         )}
@@ -553,7 +553,7 @@ function AddressBookPanel() {
           <BookUser className="h-4 w-4 text-muted-foreground" />
           <h3 className="text-sm font-semibold text-stone-100">주소록</h3>
           {contacts.length > 0 && (
-            <span className="rounded-full bg-stone-700 px-1.5 py-0.5 text-[10px] text-stone-300">
+            <span className="rounded-full bg-stone-700 px-1.5 py-0.5 text-xs text-stone-300">
               {contacts.length}
             </span>
           )}
@@ -563,14 +563,14 @@ function AddressBookPanel() {
             <button
               onClick={handleReset}
               disabled={resetting}
-              className="flex items-center gap-1 rounded-lg border border-red-800/60 bg-red-900/30 px-2.5 py-1 text-[11px] font-medium text-red-400 transition-colors hover:bg-red-900/50 disabled:opacity-50"
+              className="flex items-center gap-1 rounded-lg border border-red-800/60 bg-red-900/30 px-2.5 py-1 text-xs font-medium text-red-400 transition-colors hover:bg-red-900/50 disabled:opacity-50"
             >
               {resetting ? "삭제 중..." : "리셋"}
             </button>
           )}
           <button
             onClick={() => setUploadOpen(true)}
-            className="flex items-center gap-1 rounded-lg border border-stone-600/70 bg-stone-800/45 px-2.5 py-1 text-[11px] font-medium text-stone-200 transition-colors hover:bg-stone-700/65"
+            className="flex items-center gap-1 rounded-lg border border-stone-600/70 bg-stone-800/45 px-2.5 py-1 text-xs font-medium text-stone-200 transition-colors hover:bg-stone-700/65"
           >
             <Plus className="h-3 w-3" />
             등록
@@ -579,7 +579,7 @@ function AddressBookPanel() {
       </div>
 
       {contacts.length === 0 ? (
-        <div className="py-8 text-center text-[11px] text-stone-600">
+        <div className="py-8 text-center text-xs text-stone-600">
           등록된 연락처가 없습니다.
           <br />
           CSV 파일을 업로드해 주세요.
@@ -589,11 +589,9 @@ function AddressBookPanel() {
           {contacts.map((c) => (
             <li key={c.id} className="flex flex-col gap-0.5 py-2.5">
               <span className="text-[12px] font-medium text-stone-100">{c.name}</span>
-              {c.org_name && (
-                <span className="text-[10px] text-muted-foreground">{c.org_name}</span>
-              )}
-              {c.email && <span className="text-[10px] text-stone-500">{c.email}</span>}
-              {c.phone && <span className="text-[10px] text-stone-500">{c.phone}</span>}
+              {c.org_name && <span className="text-xs text-muted-foreground">{c.org_name}</span>}
+              {c.email && <span className="text-xs text-stone-500">{c.email}</span>}
+              {c.phone && <span className="text-xs text-stone-500">{c.phone}</span>}
             </li>
           ))}
         </ul>
@@ -709,7 +707,7 @@ export default function AdminDashboard() {
                 <button
                   onClick={() => setShowAddressBook((v) => !v)}
                   className={[
-                    "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-[11px] font-medium transition-colors",
+                    "flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors",
                     showAddressBook
                       ? "border-stone-400 bg-stone-600 text-stone-50"
                       : "border-stone-600/70 bg-stone-800/45 text-stone-300 hover:bg-stone-700/65",

@@ -74,6 +74,22 @@ class WrestlerRow:
 
 
 @dataclass(frozen=True)
+class OverviewCounts:
+    """개요 카드의 개수 다섯 — **DB 왕복 한 번**으로 받는다.
+
+    표가 작아(선수 ~170 · 이력 ~400) 읽는 양은 문제가 아니었다. 쿼리마다 DB 왕복이
+    ~30ms 들고 개요가 그것을 여섯 번 차례로 했다(2026-12-28 운영 실측). 그래서
+    행을 덜 읽는 것이 아니라 **왕복을 줄이려고** 묶었다.
+    """
+
+    wrestlers: int
+    title_acquisitions: int
+    events: int
+    finished_events: int
+    championship_belts: int
+
+
+@dataclass(frozen=True)
 class TitleRow:
     """`title_acquisitions` 한 행. `won_at`은 자유 텍스트다 — 날짜로 파싱하지 않는다."""
 

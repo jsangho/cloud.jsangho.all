@@ -173,9 +173,7 @@ export function PleEventGrid({
                 <span
                   className={cn(
                     "mt-1.5 block leading-snug",
-                    tbd
-                      ? "text-[11px] text-stone-700 sm:text-xs"
-                      : "text-xs text-stone-500 sm:text-sm",
+                    tbd ? "text-xs text-stone-700" : "text-xs text-stone-500 sm:text-sm",
                   )}
                 >
                   {formatPleSchedule(ple)}
@@ -184,7 +182,7 @@ export function PleEventGrid({
                 {isLarge && (
                   <span
                     className={cn(
-                      "mt-2.5 block text-[11px] leading-snug sm:text-xs",
+                      "mt-2.5 block text-xs leading-snug",
                       tbd ? "text-stone-800" : "text-stone-500",
                     )}
                   >

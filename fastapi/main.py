@@ -53,6 +53,7 @@ from core.matrix.vault_keymaker_secret_manager import get_keymaker
 from heyman.adapter.inbound.api import manager_router
 from kayfabe.adapter.inbound.api import kayfabe_router
 from kayfabe.adapter.inbound.api.public_cache import cache_control_for
+from kayfabe.adapter.inbound.api.public_response_cache import PublicResponseCache
 from lion_king.adapter.inbound.api.v1.photo_router import photo_router
 from ontology.adapter.inbound.api import ontology_router
 from ontology.dependencies.spam_classifier_provider import get_spam_classifier_use_case
@@ -113,6 +114,11 @@ app = FastAPI(
     redoc_url=None,
     openapi_url=None,
 )
+
+# **CORS보다 먼저 등록한다** — 나중에 등록한 미들웨어가 바깥이 되므로, 이렇게 해야
+# 캐시가 CORS 안쪽에 있다. 바깥에 두면 첫 요청자의 `Access-Control-Allow-Origin`이
+# 저장돼 다른 도메인(jsangho.cloud ↔ kayfabe.jsangho.cloud)에서 응답이 버려진다.
+app.add_middleware(PublicResponseCache)
 
 app.add_middleware(
     CORSMiddleware,

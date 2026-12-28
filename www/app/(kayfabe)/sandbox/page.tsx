@@ -138,7 +138,7 @@ export default function SandboxPage() {
               </table>
             </div>
 
-            <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
               뽑기 값 {result.roll.toFixed(3)} — 두 이름에서 나온 고정값이라{" "}
               <strong className="text-foreground">같은 쌍이면 항상 같은 결과</strong>
               입니다. 확률은 15%~85% 안에 머물게 눌러 두었습니다(업셋이 항상 남습니다). 그래서

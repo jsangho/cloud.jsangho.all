@@ -22,6 +22,7 @@ from kayfabe.adapter.outbound.orm.wrestler_orm import WrestlerOrm
 from kayfabe.app.ports.output.data_center_repository import DataCenterRepository
 from kayfabe.app.services.data_center_stats import (
     MatchRow,
+    OverviewCounts,
     StaffRow,
     TitleRow,
     WrestlerRow,
@@ -152,17 +153,32 @@ class DataCenterPgRepository(DataCenterRepository):
         )
         return rows
 
-    async def count_events(self) -> tuple[int, int]:
-        total = await self.db.execute(select(func.count()).select_from(PleEventModel))
-        finished = await self.db.execute(
+    async def count_overview(self) -> OverviewCounts:
+        # 스칼라 서브쿼리 다섯을 SELECT 하나에 싣는다 — 왕복 한 번.
+        def count_of(model):  # noqa: ANN001, ANN202
+            return select(func.count()).select_from(model).scalar_subquery()
+
+        finished_events = (
             select(func.count())
             .select_from(PleEventModel)
             .where(PleEventModel.status == FINISHED)
+            .scalar_subquery()
         )
-        return int(total.scalar_one()), int(finished.scalar_one())
-
-    async def count_championship_belts(self) -> int:
-        result = await self.db.execute(
-            select(func.count()).select_from(ChampionshipTitleModel)
+        row = (
+            await self.db.execute(
+                select(
+                    count_of(WrestlerOrm).label("wrestlers"),
+                    count_of(TitleAcquisitionModel).label("titles"),
+                    count_of(PleEventModel).label("events"),
+                    finished_events.label("finished_events"),
+                    count_of(ChampionshipTitleModel).label("belts"),
+                )
+            )
+        ).one()
+        return OverviewCounts(
+            wrestlers=int(row.wrestlers),
+            title_acquisitions=int(row.titles),
+            events=int(row.events),
+            finished_events=int(row.finished_events),
+            championship_belts=int(row.belts),
         )
-        return int(result.scalar_one())

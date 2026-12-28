@@ -58,7 +58,7 @@ export function CareerTabs({
             >
               {tab.label}
               {badge > 0 ? (
-                <span className="ml-1.5 rounded-full bg-live px-1.5 align-middle font-sans text-[10px] font-bold tabular-nums text-stone-50">
+                <span className="ml-1.5 rounded-full bg-live px-1.5 align-middle font-sans text-xs font-bold tabular-nums text-stone-50">
                   {badge}
                 </span>
               ) : null}

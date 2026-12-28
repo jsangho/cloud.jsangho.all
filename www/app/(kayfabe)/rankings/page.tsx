@@ -81,7 +81,7 @@ function TableRow({ row, isMe }: { row: RankingRow; isMe: boolean }) {
         </span>
         <RankingBadgeTag item={row.badge} className="ml-1.5" />
         {isMe && (
-          <span className="ml-2 rounded-md border border-brand-500/25 bg-brand-100 dark:bg-brand-950/30 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-brand-700 dark:text-brand-200/90">
+          <span className="ml-2 rounded-md border border-brand-500/25 bg-brand-100 dark:bg-brand-950/30 px-1.5 py-0.5 text-xs font-bold tracking-wide text-brand-700 dark:text-brand-200/90">
             나
           </span>
         )}
@@ -107,16 +107,16 @@ function RankingsTable({ rows, userNickname }: { rows: RankingRow[]; userNicknam
       <table className="w-full min-w-[520px]">
         <thead>
           <tr className="border-b border-stone-200/50 dark:border-stone-700/50">
-            <th className="py-3 pr-3 text-right text-[11px] font-bold uppercase tracking-wider text-stone-500">
+            <th className="py-3 pr-3 text-right text-xs font-bold uppercase tracking-wider text-stone-500">
               순위
             </th>
-            <th className="py-3 pr-3 text-left text-[11px] font-bold uppercase tracking-wider text-stone-500">
+            <th className="py-3 pr-3 text-left text-xs font-bold uppercase tracking-wider text-stone-500">
               닉네임
             </th>
-            <th className="py-3 pr-3 text-right text-[11px] font-bold uppercase tracking-wider text-stone-500">
+            <th className="py-3 pr-3 text-right text-xs font-bold uppercase tracking-wider text-stone-500">
               점수
             </th>
-            <th className="py-3 text-right text-[11px] font-bold uppercase tracking-wider text-stone-500">
+            <th className="py-3 text-right text-xs font-bold uppercase tracking-wider text-stone-500">
               성공 확률
             </th>
           </tr>

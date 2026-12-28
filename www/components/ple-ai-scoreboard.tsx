@@ -97,7 +97,7 @@ function AiMatchRow({ row, prediction }: { row: PleAiRecord; prediction?: AiPred
         )}
         <span
           className={cn(
-            "rounded-full px-2 py-0.5 text-[11px] font-bold",
+            "rounded-full px-2 py-0.5 text-xs font-bold",
             row.correct
               ? "bg-emerald-100 dark:bg-emerald-900/70 text-emerald-700 dark:text-emerald-300"
               : "bg-red-100 dark:bg-red-900/60 text-red-700 dark:text-red-300",
@@ -192,9 +192,9 @@ export function PleAiScoreboard() {
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-stone-500">
               KayFabe AI
             </p>
-            <h3 className="mt-1 text-lg font-bold text-stone-900 dark:text-stone-50 sm:text-xl">
+            <h2 className="mt-1 text-lg font-bold text-stone-900 dark:text-stone-50 sm:text-xl">
               PLE 승패 예측 기록
-            </h3>
+            </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               서사·오즈·루머 분석을 합쳐 예측 · 경기 결과 확정 시 자동 채점
             </p>

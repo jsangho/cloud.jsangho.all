@@ -130,7 +130,7 @@ export function CareerWorldPanel({
         )}
 
         {filters.status === "retired" && rows.length > 0 ? (
-          <p className="mt-3 text-[11px] text-stone-400">
+          <p className="mt-3 text-xs text-stone-400">
             은퇴 선수는 세계관에서 지워지지 않습니다 — 기록과 관계가 남고, 새 대진에만 들어가지
             않습니다. 헌액 규칙(명예의 전당)은 서버에 없으므로 여기 명부를 공식 헌액자로 적지
             않습니다.
@@ -193,7 +193,7 @@ export function CareerWorldPanel({
                       {relation.history.length > 0 ? ` (${relation.history.join(" → ")})` : ""}
                     </span>
                     {relation.feud ? (
-                      <span className="ml-1 rounded-md border border-live/50 px-1 text-[10px] font-bold text-live">
+                      <span className="ml-1 rounded-md border border-live/50 px-1 text-xs font-bold text-live">
                         격화
                       </span>
                     ) : null}
@@ -202,7 +202,7 @@ export function CareerWorldPanel({
             </ul>
           )}
         </div>
-        <p className="mt-2 text-[11px] text-stone-400">
+        <p className="mt-2 text-xs text-stone-400">
           「격화」는 서버가 경기로 풀어야 할 수준이라고 판정한 관계입니다 — 라이벌 표시는 경기마다
           붙으므로 그것만으로는 세지 않습니다.
         </p>
@@ -231,7 +231,7 @@ function RosterRow({ wrestler, onOpen }: { wrestler: CareerWrestler; onOpen: () 
     >
       <span className="text-sm font-semibold text-stone-100">{wrestler.name}</span>
       {wrestler.isPlayer ? (
-        <span className="rounded-md border border-brand-400/60 px-1.5 text-[10px] font-bold text-brand-600 dark:text-brand-300">
+        <span className="rounded-md border border-brand-400/60 px-1.5 text-xs font-bold text-brand-600 dark:text-brand-300">
           내 선수
         </span>
       ) : null}
@@ -241,7 +241,7 @@ function RosterRow({ wrestler, onOpen }: { wrestler: CareerWrestler; onOpen: () 
       <span className="ml-auto shrink-0 text-xs tabular-nums text-stone-400">
         인기 {wrestler.popularity} · {wrestler.wins}승 {wrestler.losses}패
       </span>
-      <span className="w-full text-[11px] text-stone-400">
+      <span className="w-full text-xs text-stone-400">
         {retired && wrestler.retirement
           ? `은퇴 — 시즌 ${wrestler.retirement.season} · ${wrestler.retirement.age}세 · ${labelOf(CAUSE_LABEL, wrestler.retirement.cause)}`
           : `${labelOf(STATUS_LABEL, wrestler.status)}${wrestler.outWeeks > 0 ? ` · 결장 ${wrestler.outWeeks}주` : ""}${wrestler.held.length > 0 ? ` · ${wrestler.held.join(" · ")}` : ""}`}

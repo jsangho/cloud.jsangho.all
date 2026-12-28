@@ -71,7 +71,7 @@ export function PhaseAction({
         </svg>
         {label}
       </button>
-      <p className="mt-2 text-center text-[11px] text-stone-400">{hint}</p>
+      <p className="mt-2 text-center text-xs text-stone-400">{hint}</p>
     </div>
   );
 }

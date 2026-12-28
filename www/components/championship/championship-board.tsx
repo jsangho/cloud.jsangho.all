@@ -119,7 +119,7 @@ function TitleCard({
           <p
             className={cn(
               "font-medium leading-snug text-stone-500 dark:text-stone-400",
-              isMain ? "text-xs sm:text-sm" : "text-[11px] sm:text-xs",
+              isMain ? "text-xs sm:text-sm" : "text-xs",
             )}
           >
             {reign.beltName}
@@ -155,7 +155,7 @@ function TitleCard({
           </div>
         </div>
 
-        <p className="mt-2 text-[11px] font-medium text-stone-500 sm:text-xs">
+        <p className="mt-2 text-xs font-medium text-stone-500">
           {formatChampionshipDate(reign.wonAt)}
           {reign.champions.length === 0 ? "부터 공석" : null}
           {reign.wonEvent ? <span className="text-stone-600"> · {reign.wonEvent}</span> : null}
@@ -213,10 +213,7 @@ function BrandSection({ brand }: { brand: BrandRoster }) {
       <header className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-stone-200/60 dark:border-stone-800/60 pb-4">
         <div>
           <p
-            className={cn(
-              "font-sport text-[10px] font-bold uppercase tracking-[0.2em]",
-              styles.label,
-            )}
+            className={cn("font-sport text-xs font-bold uppercase tracking-[0.2em]", styles.label)}
           >
             {brand.id === "global" ? "Cross-Brand" : brand.id}
           </p>
@@ -230,7 +227,7 @@ function BrandSection({ brand }: { brand: BrandRoster }) {
         </div>
         <span
           className={cn(
-            "rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide",
+            "rounded-full border px-2.5 py-1 text-xs font-bold uppercase tracking-wide",
             styles.badge,
           )}
         >
@@ -316,7 +313,7 @@ export function ChampionshipBoard() {
         <BrandSection key={brand.id} brand={brand} />
       ))}
 
-      <p className="text-center text-[11px] font-medium text-stone-600">
+      <p className="text-center text-xs font-medium text-stone-600">
         기준일 {asOfLabel} · WWE 공식 브랜드·타이틀 구분
       </p>
     </div>

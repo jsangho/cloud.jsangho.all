@@ -41,7 +41,7 @@ export function seriesColor(index: number): string {
 
 const AXIS_TICK = {
   fill: "var(--muted-foreground)",
-  fontSize: 11,
+  fontSize: 12,
 } as const;
 
 /** 축 — 물러나 있는다. 선은 지우고 눈금 글자만 남긴다. */

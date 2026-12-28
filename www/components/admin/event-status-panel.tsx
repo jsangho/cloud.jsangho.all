@@ -106,13 +106,13 @@ export function EventStatusPanel() {
         <button
           onClick={() => void load()}
           disabled={state.loading || state.closing}
-          className="text-[11px] text-stone-500 transition-colors hover:text-stone-300 disabled:opacity-50"
+          className="text-xs text-stone-500 transition-colors hover:text-stone-300 disabled:opacity-50"
         >
           새로고침
         </button>
       </div>
 
-      <p className="mb-4 text-[11px] text-stone-500">
+      <p className="mb-4 text-xs text-stone-500">
         날짜가 지났는데 <code className="text-muted-foreground">status</code>가 아직 닫히지 않은
         대회를 찾습니다. 경기와 <code className="text-muted-foreground">finished_at</code>은
         건드리지 않고
@@ -121,7 +121,7 @@ export function EventStatusPanel() {
 
       {state.error && (
         <p
-          className="mb-3 rounded-lg border border-live/50 px-3 py-2 text-[11px] text-live"
+          className="mb-3 rounded-lg border border-live/50 px-3 py-2 text-xs text-live"
           role="alert"
         >
           {state.error}
@@ -133,7 +133,7 @@ export function EventStatusPanel() {
           <Loader2 className="h-5 w-5 animate-spin text-stone-500" />
         </div>
       ) : state.drift === null ? (
-        <p className="py-10 text-center text-[11px] text-stone-600">
+        <p className="py-10 text-center text-xs text-stone-600">
           점검 결과가 없습니다 — 새로고침을 눌러 보세요.
         </p>
       ) : (
@@ -144,15 +144,15 @@ export function EventStatusPanel() {
                 <span className="min-w-0 flex-1 truncate text-[12px] text-stone-200">
                   {item.slug}
                 </span>
-                <span className="shrink-0 text-[10px] tabular-nums text-stone-500">
+                <span className="shrink-0 text-xs tabular-nums text-stone-500">
                   {formatRange(item)}
                 </span>
-                <span className="w-14 shrink-0 text-right text-[10px] text-stone-500">
+                <span className="w-14 shrink-0 text-right text-xs text-stone-500">
                   {item.status}
                 </span>
                 <span
                   className={cn(
-                    "w-32 shrink-0 text-right text-[10px]",
+                    "w-32 shrink-0 text-right text-xs",
                     VERDICT_CLASS[item.verdict] ?? "text-muted-foreground",
                   )}
                 >
@@ -163,7 +163,7 @@ export function EventStatusPanel() {
           </ul>
 
           <div className="mt-5 flex flex-col gap-3 border-t border-stone-800 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-[11px] text-muted-foreground">
+            <div className="text-xs text-muted-foreground">
               <p>
                 기준일(UTC) <span className="tabular-nums text-stone-200">{state.drift.today}</span>{" "}
                 · 대회{" "}

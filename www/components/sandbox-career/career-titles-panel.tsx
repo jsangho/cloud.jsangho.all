@@ -93,7 +93,7 @@ export function CareerTitlesPanel({
             </ul>
           )}
         </div>
-        <p className="mt-3 text-[11px] text-stone-400">
+        <p className="mt-3 text-xs text-stone-400">
           방어 횟수는 <strong className="text-stone-100">현재 재위</strong> 기준이고, 재위 주차는
           절대 주차 차이입니다 — 둘 다 서버가 계산한 값을 그대로 적습니다.
         </p>
@@ -146,7 +146,7 @@ export function CareerTitlesPanel({
               {history.map((row) => (
                 <li key={row.key} className="flex gap-2">
                   <WeekTag season={row.season} week={row.week} />
-                  <span className="shrink-0 rounded-md border border-white/10 px-1.5 text-[11px] text-stone-400">
+                  <span className="shrink-0 rounded-md border border-white/10 px-1.5 text-xs text-stone-400">
                     {labelOf(LOG_KIND_LABEL, row.kind)}
                   </span>
                   <span className="min-w-0 text-stone-100">
@@ -171,12 +171,12 @@ function TitleRow({ title, player }: { title: CareerTitle; player: string }) {
         <span className="text-sm font-semibold text-stone-100">{title.name}</span>
         <span className="text-xs text-stone-400">{title.brand}</span>
         {mine ? (
-          <span className="rounded-md border border-brand-400/60 px-1.5 text-[10px] font-bold text-brand-600 dark:text-brand-300">
+          <span className="rounded-md border border-brand-400/60 px-1.5 text-xs font-bold text-brand-600 dark:text-brand-300">
             내 선수
           </span>
         ) : null}
         {vacant ? (
-          <span className="rounded-md border border-live/50 px-1.5 text-[10px] font-bold text-live">
+          <span className="rounded-md border border-live/50 px-1.5 text-xs font-bold text-live">
             공석
           </span>
         ) : null}

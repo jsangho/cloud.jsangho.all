@@ -156,7 +156,7 @@ export function SnsLoginButtons() {
     <div className="mt-6">
       <div className="flex items-center gap-3">
         <span className="h-px flex-1 bg-stone-300/70 dark:bg-stone-700/70" />
-        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
           SNS 로그인
         </span>
         <span className="h-px flex-1 bg-stone-300/70 dark:bg-stone-700/70" />

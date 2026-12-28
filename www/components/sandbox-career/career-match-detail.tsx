@@ -196,7 +196,7 @@ function MatchBody({ match, onClose }: { match: CareerMatchDetail; onClose: () =
             <span className="text-sm font-semibold text-brand-300">{match.title}</span>
             <span
               className={cn(
-                "rounded-md border px-1.5 text-[11px] font-bold",
+                "rounded-md border px-1.5 text-xs font-bold",
                 match.titleChanged
                   ? "border-brand-400/70 text-brand-300"
                   : "border-white/10 text-stone-400",
@@ -253,12 +253,12 @@ function TeamCard({
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
+        <span className="text-xs font-semibold uppercase tracking-wider text-stone-400">
           {label}
         </span>
         {winner ? (
           // 색만으로 말하지 않는다 — 글자가 함께 선다 (DESIGN.md §2).
-          <span className="rounded-md border border-brand-400/70 px-1.5 text-[11px] font-bold text-brand-300">
+          <span className="rounded-md border border-brand-400/70 px-1.5 text-xs font-bold text-brand-300">
             승리
           </span>
         ) : null}
@@ -273,7 +273,7 @@ function TeamCard({
             {participantRoles(match, p.name).map((role) => (
               <span
                 key={role}
-                className="rounded-md border border-white/10 px-1.5 text-[11px] text-stone-300"
+                className="rounded-md border border-white/10 px-1.5 text-xs text-stone-300"
               >
                 {role}
               </span>
@@ -293,7 +293,7 @@ function StateTable({ participant }: { participant: CareerMatchParticipant }) {
       <table className="mt-1 w-full text-xs tabular-nums">
         <caption className="sr-only">{participant.name} 경기 전후 상태</caption>
         <thead>
-          <tr className="text-[11px] text-stone-500">
+          <tr className="text-xs text-stone-500">
             <th scope="col" className="py-0.5 text-left font-normal">
               항목
             </th>
@@ -342,7 +342,7 @@ function Extras({ match }: { match: CareerMatchDetail }) {
       node: (
         <p className="text-sm text-stone-100">
           인기도 변화 <span className="font-semibold">{signed(match.popularityDelta)}</span>
-          <span className="ml-1 text-[11px] text-stone-400">
+          <span className="ml-1 text-xs text-stone-400">
             (엔진 계산값 · 상한·하한에 걸리면 실제 변화는 위 표가 더 작다)
           </span>
         </p>

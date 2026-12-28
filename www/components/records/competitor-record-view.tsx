@@ -127,7 +127,7 @@ function isTitleMatchTitle(title: string): boolean {
 function ProfileStat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-lg border border-stone-300/60 dark:border-stone-700/60 bg-stone-100/40 dark:bg-stone-950/40 px-3 py-1.5">
-      <span className="text-[10px] font-bold uppercase tracking-wide text-stone-500">{label}</span>{" "}
+      <span className="text-xs font-bold uppercase tracking-wide text-stone-500">{label}</span>{" "}
       <span className="text-xs font-semibold text-stone-800 dark:text-stone-100">{value}</span>
     </div>
   );
@@ -158,7 +158,7 @@ function CompetitorProfileHeader({
             <h1 className="text-2xl font-extrabold tracking-tight text-stone-900 dark:text-stone-50 sm:text-3xl">
               {info.ringName}
             </h1>
-            <span className="rounded-full border border-stone-300/70 dark:border-stone-600/70 bg-stone-100/50 dark:bg-stone-950/50 px-2.5 py-0.5 text-[11px] font-bold text-stone-600 dark:text-stone-300">
+            <span className="rounded-full border border-stone-300/70 dark:border-stone-600/70 bg-stone-100/50 dark:bg-stone-950/50 px-2.5 py-0.5 text-xs font-bold text-stone-600 dark:text-stone-300">
               {info.kindLabel}
             </span>
           </div>
@@ -189,7 +189,7 @@ function NameChip({ name, highlight }: { name: string; highlight?: boolean }) {
   return (
     <span
       className={cn(
-        "inline-flex rounded-lg border px-2 py-0.5 text-[11px] font-semibold",
+        "inline-flex rounded-lg border px-2 py-0.5 text-xs font-semibold",
         highlight
           ? "border-brand-600/50 bg-brand-950/30 text-brand-100"
           : "border-stone-300/70 dark:border-stone-700/70 bg-stone-100/40 dark:bg-stone-950/40 text-stone-700 dark:text-stone-200",
@@ -221,16 +221,16 @@ function MatchRecordCard({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md border border-stone-200/60 dark:border-stone-700/60 bg-stone-100/50 dark:bg-stone-900/50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
+            <span className="rounded-md border border-stone-200/60 dark:border-stone-700/60 bg-stone-100/50 dark:bg-stone-900/50 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
               {match.format}
             </span>
             {isTitle ? (
-              <span className="rounded-md border border-brand-700/60 bg-brand-950/30 px-2 py-0.5 text-[10px] font-extrabold text-brand-200">
+              <span className="rounded-md border border-brand-700/60 bg-brand-950/30 px-2 py-0.5 text-xs font-extrabold text-brand-200">
                 타이틀
               </span>
             ) : null}
             {match.wasChampion ? (
-              <span className="rounded-md border border-brand-700/50 bg-brand-950/30 px-2 py-0.5 text-[10px] font-extrabold text-brand-200">
+              <span className="rounded-md border border-brand-700/50 bg-brand-950/30 px-2 py-0.5 text-xs font-extrabold text-brand-200">
                 챔피언
               </span>
             ) : null}
@@ -242,7 +242,7 @@ function MatchRecordCard({
 
           {opponents.length > 0 ? (
             <div>
-              <p className="mb-1.5 text-[11px] font-bold text-stone-500">상대</p>
+              <p className="mb-1.5 text-xs font-bold text-stone-500">상대</p>
               <div className="flex flex-wrap gap-1.5">
                 {opponents.map((name) => (
                   <NameChip key={name} name={name} />
@@ -253,7 +253,7 @@ function MatchRecordCard({
 
           {showParticipants ? (
             <div>
-              <p className="mb-1.5 text-[11px] font-bold text-stone-500">참가자</p>
+              <p className="mb-1.5 text-xs font-bold text-stone-500">참가자</p>
               <div className="flex flex-wrap gap-1.5">
                 {(match.participants ?? []).map((name) => (
                   <NameChip
@@ -423,7 +423,7 @@ export function CompetitorRecordView({
                     className="inline-flex items-center gap-2 rounded-lg border border-brand-800/40 bg-brand-950/20 px-2.5 py-1 text-xs font-semibold text-brand-100"
                   >
                     <span className="text-brand-100">{belt}</span>
-                    <span className="rounded-md bg-brand-900/30 px-1.5 py-0.5 text-[11px] font-extrabold text-brand-200">
+                    <span className="rounded-md bg-brand-900/30 px-1.5 py-0.5 text-xs font-extrabold text-brand-200">
                       {count}
                     </span>
                   </span>
@@ -459,7 +459,7 @@ export function CompetitorRecordView({
                     <div key={group.year} className="flex gap-3">
                       <div className="w-12 shrink-0 pt-0.5 text-right">
                         <span className="text-xs font-extrabold text-brand-200">{group.year}</span>
-                        <span className="mt-0.5 block text-[11px] font-semibold text-stone-500">
+                        <span className="mt-0.5 block text-xs font-semibold text-stone-500">
                           {group.items.length}회
                         </span>
                       </div>
@@ -478,7 +478,7 @@ export function CompetitorRecordView({
                               <span className="flex min-w-0 items-center gap-1.5">
                                 <span
                                   className={cn(
-                                    "shrink-0 rounded px-1.5 py-0.5 text-[10px] font-extrabold",
+                                    "shrink-0 rounded px-1.5 py-0.5 text-xs font-extrabold",
                                     e.kind === "title"
                                       ? "bg-brand-900/40 text-brand-200"
                                       : "bg-stone-200/60 text-stone-600 dark:bg-stone-800/60 dark:text-stone-300",
@@ -497,7 +497,7 @@ export function CompetitorRecordView({
                               </span>
                             </div>
                             {e.on ? (
-                              <div className="mt-0.5 text-[11px] font-medium text-stone-500">
+                              <div className="mt-0.5 text-xs font-medium text-stone-500">
                                 {e.on}
                               </div>
                             ) : null}
@@ -532,31 +532,31 @@ export function CompetitorRecordView({
 
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-6">
           <div className="rounded-xl border border-stone-200/70 dark:border-stone-700/70 bg-stone-100/30 dark:bg-stone-950/30 px-3 py-2">
-            <div className="text-[11px] font-bold text-muted-foreground">총</div>
+            <div className="text-xs font-bold text-muted-foreground">총</div>
             <div className="text-sm font-extrabold text-stone-800 dark:text-stone-50">
               {profile.summary.total}
             </div>
           </div>
           <div className="rounded-xl border border-emerald-700/60 bg-emerald-950/20 px-3 py-2">
-            <div className="text-[11px] font-bold text-emerald-200/80">승</div>
+            <div className="text-xs font-bold text-emerald-200/80">승</div>
             <div className="text-sm font-extrabold text-emerald-200">{profile.summary.wins}</div>
           </div>
           <div className="rounded-xl border border-rose-700/60 bg-rose-950/20 px-3 py-2">
-            <div className="text-[11px] font-bold text-rose-200/80">패</div>
+            <div className="text-xs font-bold text-rose-200/80">패</div>
             <div className="text-sm font-extrabold text-rose-200">{profile.summary.losses}</div>
           </div>
           <div className="rounded-xl border border-brand-700/60 bg-brand-950/20 px-3 py-2">
-            <div className="text-[11px] font-bold text-brand-200/80">무효</div>
+            <div className="text-xs font-bold text-brand-200/80">무효</div>
             <div className="text-sm font-extrabold text-brand-200">{profile.summary.noContest}</div>
           </div>
           <div className="rounded-xl border border-stone-200/70 dark:border-stone-700/70 bg-stone-100/30 dark:bg-stone-950/30 px-3 py-2">
-            <div className="text-[11px] font-bold text-muted-foreground">대기</div>
+            <div className="text-xs font-bold text-muted-foreground">대기</div>
             <div className="text-sm font-extrabold text-stone-800 dark:text-stone-50">
               {profile.summary.pending}
             </div>
           </div>
           <div className="rounded-xl border border-stone-200/70 dark:border-stone-700/70 bg-stone-100/30 dark:bg-stone-950/30 px-3 py-2">
-            <div className="text-[11px] font-bold text-muted-foreground">챔피언 출전</div>
+            <div className="text-xs font-bold text-muted-foreground">챔피언 출전</div>
             <div className="text-sm font-extrabold text-stone-800 dark:text-stone-50">
               {profile.summary.championAppearances}
             </div>
@@ -565,7 +565,7 @@ export function CompetitorRecordView({
 
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <div className="rounded-xl border border-stone-200/70 dark:border-stone-700/70 bg-stone-100/30 dark:bg-stone-950/30 px-3 py-2">
-            <div className="text-[11px] font-bold text-muted-foreground">Singles</div>
+            <div className="text-xs font-bold text-muted-foreground">Singles</div>
             <div className="text-sm font-extrabold text-stone-800 dark:text-stone-50">
               {profile.summary.singlesTotal}{" "}
               <span className="text-xs font-semibold text-muted-foreground">
@@ -574,7 +574,7 @@ export function CompetitorRecordView({
             </div>
           </div>
           <div className="rounded-xl border border-stone-200/70 dark:border-stone-700/70 bg-stone-100/30 dark:bg-stone-950/30 px-3 py-2">
-            <div className="text-[11px] font-bold text-muted-foreground">Multi</div>
+            <div className="text-xs font-bold text-muted-foreground">Multi</div>
             <div className="text-sm font-extrabold text-stone-800 dark:text-stone-50">
               {profile.summary.multiTotal}{" "}
               <span className="text-xs font-semibold text-muted-foreground">
@@ -647,7 +647,7 @@ export function CompetitorRecordView({
                   <span className="text-sm font-extrabold text-stone-800 dark:text-stone-100">
                     {g.pleLabel}
                   </span>
-                  <span className="rounded-md border border-stone-200/60 dark:border-stone-700/60 bg-stone-100/50 dark:bg-stone-900/50 px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
+                  <span className="rounded-md border border-stone-200/60 dark:border-stone-700/60 bg-stone-100/50 dark:bg-stone-900/50 px-2 py-0.5 text-xs font-bold text-muted-foreground">
                     {g.slug}
                   </span>
                   <span className="text-xs font-medium text-stone-500">{g.items.length}경기</span>

@@ -151,7 +151,7 @@ export default function CareerPage() {
                     }`}
                   >
                     <span className="block font-bold">{s}</span>
-                    <span className="block text-[11px]">{STYLE_NOTE[s]}</span>
+                    <span className="block text-xs">{STYLE_NOTE[s]}</span>
                   </button>
                 ))}
               </div>
@@ -249,7 +249,7 @@ export default function CareerPage() {
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-border bg-card px-3 py-2">
-      <div className="text-[11px] font-bold text-muted-foreground">{label}</div>
+      <div className="text-xs font-bold text-muted-foreground">{label}</div>
       <div className="mt-0.5 text-sm font-semibold tabular-nums text-foreground">{value}</div>
     </div>
   );

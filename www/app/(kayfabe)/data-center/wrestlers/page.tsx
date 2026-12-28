@@ -163,7 +163,7 @@ export default function DataCenterWrestlersPage() {
                       {row.name}
                     </span>
                     {row.brand && (
-                      <span className="shrink-0 rounded-md border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">
+                      <span className="shrink-0 rounded-md border border-border px-1.5 py-0.5 text-xs text-muted-foreground">
                         {row.brand}
                       </span>
                     )}

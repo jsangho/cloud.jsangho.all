@@ -32,11 +32,11 @@ export function MatchRowCard({ match, className }: { match: DataCenterMatch; cla
           {match.month ? `.${String(match.month).padStart(2, "0")}` : ""}
         </span>
         {match.isTitleMatch && (
-          <span className="rounded-md border border-brand-400/40 px-1.5 py-0.5 text-[11px] font-semibold text-brand-link">
+          <span className="rounded-md border border-brand-400/40 px-1.5 py-0.5 text-xs font-semibold text-brand-link">
             타이틀전
           </span>
         )}
-        <span className="rounded-md border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">
+        <span className="rounded-md border border-border px-1.5 py-0.5 text-xs text-muted-foreground">
           {match.format === "multi" ? "다인전" : "싱글"}
         </span>
         <span

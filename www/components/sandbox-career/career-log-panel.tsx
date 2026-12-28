@@ -135,7 +135,7 @@ export function CareerLogPanel({
               {rows.map(({ entry, key }) => (
                 <li key={key} className="flex gap-2">
                   <WeekTag season={entry.season} week={entry.week} />
-                  <span className="shrink-0 rounded-md border border-white/10 px-1.5 text-[11px] text-stone-400">
+                  <span className="shrink-0 rounded-md border border-white/10 px-1.5 text-xs text-stone-400">
                     {labelOf(LOG_KIND_LABEL, entry.kind)}
                   </span>
                   <span className="min-w-0 text-stone-100">
@@ -148,7 +148,7 @@ export function CareerLogPanel({
         </div>
 
         {exhausted ? (
-          <p className="mt-3 text-[11px] text-stone-400">
+          <p className="mt-3 text-xs text-stone-400">
             기록을 끝까지 읽었습니다 — 필터는 전체 기록에서 돕니다.
           </p>
         ) : (
@@ -161,7 +161,7 @@ export function CareerLogPanel({
             >
               {logLoading ? "불러오는 중…" : "기록 더 보기"}
             </button>
-            <p className="mt-2 text-[11px] text-stone-400">
+            <p className="mt-2 text-xs text-stone-400">
               아직 끝까지 읽지 않았습니다 — 위 필터는{" "}
               <strong className="text-stone-100">읽어 온 줄</strong> 안에서만 돕니다.
             </p>
@@ -212,7 +212,7 @@ export function CareerLogPanel({
                     </p>
                   ) : null}
                   {season.riskBand ? (
-                    <p className="mt-1 text-[11px] text-stone-400">
+                    <p className="mt-1 text-xs text-stone-400">
                       시즌 종료 당시 은퇴 위험 단계 {season.riskBand}
                     </p>
                   ) : null}
@@ -245,8 +245,8 @@ export function CareerLogPanel({
                     <span
                       className={
                         goal.done
-                          ? "rounded-sm bg-brand-400 px-1.5 text-[10px] font-bold text-primary-foreground"
-                          : "rounded-sm border border-white/15 px-1.5 text-[10px] font-bold text-stone-400"
+                          ? "rounded-sm bg-brand-400 px-1.5 text-xs font-bold text-primary-foreground"
+                          : "rounded-sm border border-white/15 px-1.5 text-xs font-bold text-stone-400"
                       }
                     >
                       {goal.done ? "달성" : "진행 중"}
@@ -260,7 +260,7 @@ export function CareerLogPanel({
                       {Math.min(goal.current, goal.target)} / {goal.target}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-[11px] text-stone-500">
+                  <p className="mt-1.5 text-xs text-stone-500">
                     {goal.rewarded
                       ? `보상 받음 · 인기도 +${goal.rewardPopularity}`
                       : `보상 인기도 +${goal.rewardPopularity} — 달성 다음 주차 진행에서`}

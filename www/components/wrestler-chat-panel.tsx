@@ -146,7 +146,7 @@ export function WrestlerChatPanel({ className }: { className?: string }) {
               <KayfabeMark className="h-8 w-8" />
             </div>
             <div>
-              <h2 className="font-sport text-2xl text-head-of-table sm:text-3xl">고릴라 포지션</h2>
+              <h1 className="font-sport text-2xl text-head-of-table sm:text-3xl">고릴라 포지션</h1>
               <p className="mt-1.5 text-sm text-stone-500 dark:text-stone-400">
                 선수 정보라면 뭐든 물어보세요
               </p>
@@ -205,7 +205,7 @@ export function WrestlerChatPanel({ className }: { className?: string }) {
             <button
               type="button"
               onClick={handleRetry}
-              className="inline-flex items-center gap-1 rounded-lg border border-red-300 dark:border-red-700 bg-white dark:bg-stone-900 px-3 py-1.5 text-xs font-medium text-red-700 dark:text-red-400 transition-colors hover:bg-red-50 dark:hover:bg-red-900/30"
+              className="inline-flex items-center gap-1 rounded-lg border border-red-300 dark:border-red-700 bg-card px-3 py-1.5 text-xs font-medium text-red-700 dark:text-red-400 transition-colors hover:bg-red-50 dark:hover:bg-red-900/30"
             >
               <RefreshCw size={14} />
               재시도
@@ -215,7 +215,7 @@ export function WrestlerChatPanel({ className }: { className?: string }) {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-2">
-        <div className="flex items-center gap-2 rounded-full border border-stone-300/70 dark:border-stone-600/70 bg-stone-100/50 dark:bg-stone-900/60 px-2 py-1.5 backdrop-blur-sm">
+        <div className="flex items-center gap-2 rounded-full border border-stone-300/70 dark:border-stone-600/70 bg-stone-100/50 dark:bg-stone-900/60 px-2 py-1.5 backdrop-blur-sm focus-within:ring-2 focus-within:ring-ring">
           <label htmlFor="wrestler-chat-input" className="sr-only">
             선수 정보 물어보기
           </label>
@@ -244,7 +244,7 @@ export function WrestlerChatPanel({ className }: { className?: string }) {
             )}
           </button>
         </div>
-        <p className="text-center text-[11px] leading-relaxed text-stone-400 dark:text-stone-500">
+        <p className="text-center text-xs leading-relaxed text-stone-400 dark:text-stone-500">
           AI가 생성한 답변이라 부정확할 수 있어요 · Enter로 전송
         </p>
       </form>

@@ -66,9 +66,7 @@ function WalletStrip({ wallet }: { wallet: Wallet }) {
     <div className="rankings-panel mb-6 grid grid-cols-3 gap-2 rounded-2xl px-4 py-4 sm:rounded-2xl sm:px-6">
       {cells.map((cell) => (
         <div key={cell.label} className="text-center">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
-            {cell.label}
-          </p>
+          <p className="text-xs font-bold uppercase tracking-wider text-stone-500">{cell.label}</p>
           <p
             className={cn(
               "mt-1 text-lg font-bold tabular-nums sm:text-xl",
@@ -103,7 +101,7 @@ function ItemCard({
     <li className="rankings-panel flex flex-col gap-3 rounded-2xl px-4 py-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+          <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
             {categoryLabel(item.category)}
           </p>
           <h3 className="mt-1 truncate text-base font-bold text-stone-900 dark:text-stone-50">

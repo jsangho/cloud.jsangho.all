@@ -100,7 +100,11 @@ export function Choropleth({
               stroke={isSelected ? "var(--foreground)" : "var(--background)"}
               strokeWidth={isSelected ? 2.4 : 0.6}
               strokeLinejoin="round"
-              className={count ? "cursor-pointer outline-none" : undefined}
+              className={
+                count
+                  ? "cursor-pointer outline-none focus-visible:[stroke-width:2.4] focus-visible:[stroke:var(--foreground)]"
+                  : undefined
+              }
               tabIndex={count ? 0 : undefined}
               role={count ? "button" : undefined}
               aria-label={count ? `${shape.name} ${count}${unit}` : undefined}
@@ -155,7 +159,7 @@ export function Choropleth({
               {hoverNames.length > PREVIEW_LIMIT && ` 외 ${hoverNames.length - PREVIEW_LIMIT}명`}
             </p>
           )}
-          <p className="mt-1 text-[11px] text-muted-foreground">누르면 전체 명단</p>
+          <p className="mt-1 text-xs text-muted-foreground">누르면 전체 명단</p>
         </div>
       )}
 

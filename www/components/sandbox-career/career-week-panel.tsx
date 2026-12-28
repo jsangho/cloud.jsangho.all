@@ -92,7 +92,7 @@ export function CareerWeekPanel({
     <div className="grid items-start gap-6 xl:grid-cols-2">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:col-span-2">
         <div className="col-span-2 rounded-lg border border-white/10 bg-black/30 px-3 py-2">
-          <div className="text-[11px] font-bold text-stone-400">진행</div>
+          <div className="text-xs font-bold text-stone-400">진행</div>
           <div className="mt-0.5 text-sm font-semibold tabular-nums text-stone-100">
             시즌 {view.season} · {view.week} / {view.seasonWeeks}주
           </div>
@@ -107,13 +107,13 @@ export function CareerWeekPanel({
           </div>
         </div>
         <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
-          <div className="text-[11px] font-bold text-stone-400">행동 포인트</div>
+          <div className="text-xs font-bold text-stone-400">행동 포인트</div>
           <div className="mt-0.5 text-sm font-semibold tabular-nums text-stone-100">
             {view.actionPoints} / {view.maxActionPoints}
           </div>
         </div>
         <div className="rounded-lg border border-white/10 bg-black/30 px-3 py-2">
-          <div className="text-[11px] font-bold text-stone-400">단계</div>
+          <div className="text-xs font-bold text-stone-400">단계</div>
           <div className="mt-0.5 text-sm font-semibold text-stone-100">
             {labelOf(PHASE_LABEL, view.phase)}
           </div>
@@ -189,7 +189,7 @@ export function CareerWeekPanel({
                   <span className="block text-sm font-bold text-stone-100">
                     {busy === `action:${action}` ? "적용 중…" : action}
                   </span>
-                  <span className="block text-[11px] text-stone-400">
+                  <span className="block text-xs text-stone-400">
                     {/* 왜 못 누르는지 버튼 안에 적는다 — 비활성만 걸어 두면 이유를 알 수 없다. */}
                     {missing
                       ? "상대를 먼저 고르세요"
