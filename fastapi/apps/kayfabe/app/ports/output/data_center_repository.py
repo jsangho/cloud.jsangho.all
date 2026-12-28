@@ -14,6 +14,7 @@ from abc import ABC, abstractmethod
 
 from kayfabe.app.services.data_center_stats import (
     MatchRow,
+    OverviewCounts,
     StaffRow,
     TitleRow,
     WrestlerRow,
@@ -44,11 +45,9 @@ class DataCenterRepository(ABC):
         ...
 
     @abstractmethod
-    async def count_events(self) -> tuple[int, int]:
-        """(전체 대회 수, 종료된 대회 수)."""
-        ...
+    async def count_overview(self) -> OverviewCounts:
+        """개요 카드의 개수 다섯 — 선수·획득 이력·대회(전체·종료)·현 보드 벨트.
 
-    @abstractmethod
-    async def count_championship_belts(self) -> int:
-        """현 챔피언 보드에 올라 있는 벨트 수 (`championship_titles`)."""
+        **한 번에** 돌려준다. 개요 응답 시간은 행 수가 아니라 DB 왕복 수가 정한다.
+        """
         ...

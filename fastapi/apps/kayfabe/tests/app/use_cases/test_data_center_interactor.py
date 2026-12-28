@@ -17,6 +17,7 @@ from kayfabe.app.ports.output.data_center_repository import DataCenterRepository
 from kayfabe.app.services.belt_lineage import current_belt_names
 from kayfabe.app.services.data_center_stats import (
     MatchRow,
+    OverviewCounts,
     StaffRow,
     TitleRow,
     WrestlerRow,
@@ -84,11 +85,15 @@ class FakeRepository(DataCenterRepository):
     async def list_title_acquisitions(self) -> list[TitleRow]:
         return list(self._titles)
 
-    async def count_events(self) -> tuple[int, int]:
-        return self._events
-
-    async def count_championship_belts(self) -> int:
-        return self._belts
+    async def count_overview(self) -> OverviewCounts:
+        # 개수는 **같은 가짜 행에서** 센다 — 운영의 COUNT와 같은 답이어야 한다.
+        return OverviewCounts(
+            wrestlers=len(self._wrestlers),
+            title_acquisitions=len(self._titles),
+            events=self._events[0],
+            finished_events=self._events[1],
+            championship_belts=self._belts,
+        )
 
 
 WRESTLERS = [

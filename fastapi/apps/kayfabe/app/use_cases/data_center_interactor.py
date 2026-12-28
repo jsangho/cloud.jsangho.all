@@ -95,11 +95,10 @@ class DataCenterInteractor(DataCenterUseCase):
 
     async def get_overview(self) -> DataCenterOverviewResponse:
         logger.info("[DataCenterInteractor] get_overview -> Repository")
-        wrestlers = await self._repo.list_wrestlers()
+        # 개수는 한 번에 받는다 — 선수·이력 행을 통째로 읽을 이유가 없다. 경기만은
+        # 행이 필요하다(종료 판정과 최근 경기 목록이 행에서 나온다).
+        counts = await self._repo.count_overview()
         matches = await self._repo.list_matches()
-        titles = await self._repo.list_title_acquisitions()
-        events_total, events_finished = await self._repo.count_events()
-        belts = await self._repo.count_championship_belts()
 
         facts = stats.to_facts(matches)
         finished = [f for f in facts if f.is_finished]
@@ -109,19 +108,19 @@ class DataCenterInteractor(DataCenterUseCase):
 
         logger.info(
             "[DataCenterInteractor] get_overview <- wrestlers=%d matches=%d titles=%d",
-            len(wrestlers),
+            counts.wrestlers,
             len(matches),
-            len(titles),
+            counts.title_acquisitions,
         )
         return DataCenterOverviewResponse(
             counts=DataCenterCountsResponse(
-                wrestlers=len(wrestlers),
+                wrestlers=counts.wrestlers,
                 matches=len(matches),
                 finished_matches=len(finished),
-                events=events_total,
-                finished_events=events_finished,
-                championship_belts=belts,
-                title_acquisitions=len(titles),
+                events=counts.events,
+                finished_events=counts.finished_events,
+                championship_belts=counts.championship_belts,
+                title_acquisitions=counts.title_acquisitions,
             ),
             recent_matches=[_to_match_row(f) for f in recent],
         )
