@@ -57,7 +57,7 @@ const OUTCOME_LABEL: Record<Outcome["kind"], string> = {
 
 const OUTCOME_CLASS: Record<Outcome["kind"], string> = {
   generated: "text-data",
-  skipped: "text-stone-400",
+  skipped: "text-muted-foreground",
   failed: "text-live",
   absent: "text-live",
 };
@@ -86,7 +86,7 @@ export function AiPredictionGeneratePanel() {
 
   const load = useCallback(async (slug: PleSlug) => {
     patch({ loading: true, outcomes: {}, done: 0 });
-    const result = await fetchAiPredictions(slug);
+    const result = await fetchAiPredictions(slug, { fresh: true });
     const predictions = result.status === "ready" ? result.byMatch : null;
     // 예측이 없는 경기를 기본 선택으로 둔다 — 비용이 드는 쪽을 기본으로 켜지 않는다.
     const selected: Record<string, boolean> = {};
@@ -131,7 +131,7 @@ export function AiPredictionGeneratePanel() {
 
     patch({ running: false });
     // 방금 만든 것이 화면에 남은 "없음"을 덮어야 한다.
-    const result = await fetchAiPredictions(state.slug);
+    const result = await fetchAiPredictions(state.slug, { fresh: true });
     if (result.status === "ready") patch({ predictions: result.byMatch });
   };
 
@@ -218,7 +218,7 @@ export function AiPredictionGeneratePanel() {
           </ul>
 
           <div className="mt-5 flex flex-col gap-3 border-t border-stone-800 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-[11px] text-stone-400">
+            <div className="text-[11px] text-muted-foreground">
               <p>
                 선택{" "}
                 <span className="font-semibold tabular-nums text-stone-200">
@@ -237,7 +237,7 @@ export function AiPredictionGeneratePanel() {
             </div>
 
             <div className="flex shrink-0 items-center gap-3">
-              <label className="flex items-center gap-1.5 text-[11px] text-stone-400">
+              <label className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                 <input
                   type="checkbox"
                   checked={state.force}

@@ -1,4 +1,5 @@
 import { pleEventsBaseUrl, pleMatchesBaseUrl, requestTimeoutMs } from "@/lib/api";
+import { shareInFlight } from "@/lib/share-in-flight";
 
 /**
  * PLE 이벤트 목록과 KPI — **서버가 아는 것만 읽는다** (KAYFABE 2.0 §12).
@@ -20,7 +21,12 @@ export type PleEventRow = {
   matchCount: number;
 };
 
-export async function fetchPleEvents(): Promise<PleEventRow[]> {
+/** 홈의 두 카드가 동시에 부른다 — 진행 중인 요청 하나를 나눠 쓴다. */
+export function fetchPleEvents(): Promise<PleEventRow[]> {
+  return sharedFetchPleEvents(undefined);
+}
+
+const sharedFetchPleEvents = shareInFlight(async (_: undefined): Promise<PleEventRow[]> => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), requestTimeoutMs);
   try {
@@ -33,7 +39,7 @@ export async function fetchPleEvents(): Promise<PleEventRow[]> {
   } finally {
     clearTimeout(timer);
   }
-}
+});
 
 /** 명부에 이름이 오른 선수 수. `/competitors`가 돌려주는 목록의 크기다. */
 export async function fetchCompetitorCount(): Promise<number | null> {
