@@ -2,6 +2,9 @@ from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from core.matrix.grid_oracle_database_manager import get_db
+from kayfabe.adapter.outbound.pg.riser_evidence_pg_repository import (
+    RiserEvidencePgRepository,
+)
 from kayfabe.adapter.outbound.pg.wiki_pageview_pg_repository import (
     WikiPageviewPgRepository,
 )
@@ -20,5 +23,8 @@ def get_wiki_pageviews_repository(
 
 def get_wiki_pageviews(
     repository: WikiPageviewReadRepository = Depends(get_wiki_pageviews_repository),
+    db: AsyncSession = Depends(get_db),
 ) -> WikiPageviewsUseCase:
-    return WikiPageviewsInteractor(repository=repository)
+    return WikiPageviewsInteractor(
+        repository=repository, evidence=RiserEvidencePgRepository(db=db)
+    )

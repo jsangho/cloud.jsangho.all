@@ -403,6 +403,15 @@ export function getPleStatusBadge(ple: PleEvent): PleStatusBadge {
   return { label: "예측 가능", variant: "open" };
 }
 
+/** 대회 첫날 `YYYY-MM-DD` — 날짜 미정이면 `null`. */
+export function getPleStartIso(ple: PleEvent): string | null {
+  const date = parsePleStartDate(ple);
+  if (!date) return null;
+  const mm = String(date.getMonth() + 1).padStart(2, "0");
+  const dd = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${mm}-${dd}`;
+}
+
 /** 이벤트까지 남은 일수 (오늘 0, 지났으면 음수, 날짜 미정이면 null) */
 export function getPleCountdownDays(ple: PleEvent): number | null {
   const eventDate = parsePleStartDate(ple);

@@ -16,6 +16,8 @@ from kayfabe.adapter.inbound.api.schemas.wiki_pageviews_schema import (
     PageviewPointSchema,
     PageviewRiserSchema,
     PageviewRisersSchema,
+    RiserHeadlineSchema,
+    RiserTagSchema,
     WrestlerPageviewsSchema,
 )
 from kayfabe.app.dtos.wiki_pageviews_dto import (
@@ -97,6 +99,21 @@ def risers_to_schema(dto: PageviewRisersResponse) -> PageviewRisersSchema:
                 current_views=r.current_views,
                 previous_views=r.previous_views,
                 ratio=r.ratio,
+                tags=[
+                    RiserTagSchema(kind=t.kind, label=t.label, on=t.on) for t in r.tags
+                ],
+                headlines=[
+                    RiserHeadlineSchema(
+                        source=h.source,
+                        title=h.title,
+                        url=h.url,
+                        published_at=h.published_at,
+                        title_ko=h.title_ko,
+                        category=h.category,
+                        show=h.show,
+                    )
+                    for h in r.headlines
+                ],
             )
             for r in dto.risers
         ],

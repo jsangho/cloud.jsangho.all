@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -25,11 +25,43 @@ class WrestlerPageviewsResponse:
 
 
 @dataclass(frozen=True)
+class RiserTagResponse:
+    #: `title_won` · `title_lost` · `ple_win` · `ple_match`
+    kind: str
+    label: str
+    on: str
+
+
+@dataclass(frozen=True)
+class RiserHeadlineResponse:
+    source: str
+    title: str
+    url: str
+    published_at: str
+    #: 기계 번역 — 없으면 화면이 원문을 낸다.
+    title_ko: str | None = None
+    #: `weekly` · `ple` · `news`
+    category: str | None = None
+    show: str | None = None
+
+
+@dataclass(frozen=True)
+class HeadlinePageResponse:
+    items: list[RiserHeadlineResponse]
+    #: 조건에 맞는 전체 수 — 「더 보기」의 분모.
+    total: int
+
+
+@dataclass(frozen=True)
 class PageviewRiserResponse:
     wrestler_name: str
     current_views: int
     previous_views: int
     ratio: float
+    #: 그 주에 DB에 남은 일 — 없으면 빈 목록이다(지어내지 않는다).
+    tags: list[RiserTagResponse] = field(default_factory=list)
+    #: 그 주 허용 매체 헤드라인 중 제목에 이름이 있는 것(최신순, 최대 셋).
+    headlines: list[RiserHeadlineResponse] = field(default_factory=list)
 
 
 @dataclass(frozen=True)

@@ -26,12 +26,42 @@ class WrestlerPageviewsSchema(_Camel):
     """`weekTotal`을 센 날 수 — 7보다 작으면 빠진 날이 있다."""
 
 
+class RiserTagSchema(_Camel):
+    kind: str
+    """`title_won` · `title_lost` · `ple_win` · `ple_match`"""
+    label: str
+    on: str
+
+
+class RiserHeadlineSchema(_Camel):
+    source: str
+    title: str
+    """원문 제목(영어)."""
+    url: str
+    published_at: str = Field(alias="publishedAt")
+    title_ko: str | None = Field(default=None, alias="titleKo")
+    """기계 번역. 없으면 원문을 보여 준다."""
+    category: str | None = None
+    """`weekly`(위클리 리포트) · `ple`(PLE 리포트) · `news`"""
+    show: str | None = None
+    """위클리면 쇼 이름, PLE면 대회 이름."""
+
+
+class HeadlinePageSchema(_Camel):
+    items: list[RiserHeadlineSchema]
+    total: int
+
+
 class PageviewRiserSchema(_Camel):
     wrestler_name: str = Field(alias="wrestlerName")
     current_views: int = Field(alias="currentViews")
     previous_views: int = Field(alias="previousViews")
     ratio: float
     """`currentViews / previousViews` — 2.0이면 두 배."""
+    tags: list[RiserTagSchema] = Field(default_factory=list)
+    """그 주에 DB에 남은 일(타이틀 변동·PLE). 없으면 빈 목록."""
+    headlines: list[RiserHeadlineSchema] = Field(default_factory=list)
+    """그 주 허용 매체 헤드라인 중 제목에 이름이 있는 것 — 최신순 최대 셋."""
 
 
 class PageviewRisersSchema(_Camel):

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { CompetitorRecordView } from "@/components/records/competitor-record-view";
+import { RelatedHeadlines } from "@/components/news/related-headlines";
 import { WikiPageviewsChart } from "@/components/records/wiki-pageviews-chart";
 import { WweArenaShell } from "@/components/wwe-arena-shell";
 import { fetchCompetitorProfile, type CompetitorProfile } from "@/lib/records-api";
@@ -101,6 +102,11 @@ export default function RecordDetailPage() {
           <div className="flex flex-col gap-6">
             <CompetitorRecordView profile={state.profile} titleHistory={state.titleHistory} />
             <WikiPageviewsChart name={state.profile.name} />
+            <RelatedHeadlines
+              heading="최근 기사"
+              name={state.profile.name}
+              moreHref={`/news?name=${encodeURIComponent(state.profile.name)}`}
+            />
           </div>
         )}
       </div>

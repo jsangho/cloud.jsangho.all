@@ -402,12 +402,65 @@ export function fetchWrestlerPageviews(name: string): Promise<WrestlerPageviews 
   return getJson<WrestlerPageviews>(`/wrestlers/${encodeURIComponent(name)}/pageviews`);
 }
 
+/** 그 주에 우리 DB에 남은 일 — 타이틀 변동·PLE. 없는 주가 많고 그게 정상이다. */
+export type RiserTag = {
+  kind: "title_won" | "title_lost" | "ple_win" | "ple_match";
+  label: string;
+  /** ISO 날짜 */
+  on: string;
+};
+
+/** 그 주 허용 매체 RSS 헤드라인 중 제목에 선수 이름이 있는 것. */
+export type RiserHeadline = {
+  /** 매체 도메인(`www.fightful.com`) */
+  source: string;
+  title: string;
+  url: string;
+  /** ISO 시각(UTC) */
+  publishedAt: string;
+};
+
+/** 위클리 리포트 · PLE 리포트 · 뉴스 — 서버 `headline_classifier`가 제목으로 가른다. */
+export type HeadlineCategory = "weekly" | "ple" | "news";
+
+/** 허용 매체 RSS에서 모은 헤드라인 한 줄. 본문은 없다 — 누르면 매체 원문으로 간다. */
+export type Headline = RiserHeadline & {
+  /** 기계 번역. 없으면 원문을 보여 준다. */
+  titleKo?: string | null;
+  category?: HeadlineCategory | null;
+  /** 위클리면 쇼 이름, PLE면 대회 이름. */
+  show?: string | null;
+};
+
+export type HeadlinePage = { items: Headline[]; total: number };
+
+export function fetchHeadlines(options: {
+  category?: HeadlineCategory;
+  /** 제목에 이 이름이 온전한 낱말로 있는 것만. */
+  name?: string;
+  /** 발행일(UTC) 양 끝 포함 · `YYYY-MM-DD` */
+  start?: string;
+  end?: string;
+  limit?: number;
+  offset?: number;
+}): Promise<HeadlinePage | null> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(options)) {
+    if (value !== undefined && value !== "") params.set(key, String(value));
+  }
+  return getJson<HeadlinePage>(`/headlines?${params.toString()}`);
+}
+
 export type PageviewRiser = {
   wrestlerName: string;
   currentViews: number;
   previousViews: number;
   /** `currentViews / previousViews` — 2.0이면 두 배. */
   ratio: number;
+  /** 옛 서버는 안 준다 — 없으면 빈 목록으로 읽는다. */
+  tags?: RiserTag[];
+  /** 최신순 최대 셋. */
+  headlines?: Headline[];
 };
 
 export type PageviewRisers = {

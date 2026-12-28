@@ -8,6 +8,7 @@ from kayfabe.adapter.outbound.orm.ple_orm import (
 from kayfabe.adapter.outbound.orm.title_history_orm import TitleAcquisitionModel
 from kayfabe.adapter.outbound.orm.title_reign_orm import TitleReignModel
 from kayfabe.adapter.outbound.orm.wiki_pageview_orm import WikiPageviewModel
+from kayfabe.adapter.outbound.orm.wrestling_headline_orm import WrestlingHeadlineModel
 
 __all__ = [
     "PleEventModel",
@@ -18,4 +19,5 @@ __all__ = [
     "TitleAcquisitionModel",
     "TitleReignModel",
     "WikiPageviewModel",
+    "WrestlingHeadlineModel",
 ]
