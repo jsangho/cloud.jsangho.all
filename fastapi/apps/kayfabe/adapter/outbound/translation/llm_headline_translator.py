@@ -22,7 +22,10 @@ import re
 from collections.abc import Awaitable, Callable
 
 from kayfabe.app.ports.output.headline_translator import HeadlineTranslator
-from kayfabe.domain.services.headline_glossary import koreanize_dates
+from kayfabe.domain.services.headline_glossary import (
+    enforce_glossary,
+    koreanize_dates,
+)
 from ontology.app.dtos.gemini_generation_dto import GeminiGenerationCommand
 from ontology.app.ports.input.gemini_generation_use_case import GeminiGenerationUseCase
 
@@ -98,7 +101,9 @@ class LlmHeadlineTranslator(HeadlineTranslator):
                 await self._sleep(_RETRY_SECONDS)
         parsed = parse_translations("".join(chunks), expected=len(titles))
         return [
-            koreanize_dates(ko) if ko is not None and keeps_numbers(src, ko) else None
+            koreanize_dates(enforce_glossary(ko, glossary or {}))
+            if ko is not None and keeps_numbers(src, ko)
+            else None
             for src, ko in zip(titles, parsed, strict=True)
         ]
 

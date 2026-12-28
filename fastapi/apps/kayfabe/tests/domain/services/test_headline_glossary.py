@@ -27,3 +27,23 @@ def test_us_dates_become_korean() -> None:
 def test_non_dates_untouched() -> None:
     for text in ("24/7 챔피언십", "50/50 확률", "10/10 만점이 아니다 13/40"):
         assert koreanize_dates(text) == text
+
+
+def test_enforce_glossary_replaces_leftover_english() -> None:
+    from kayfabe.domain.services.headline_glossary import enforce_glossary
+
+    g = {"MSG": "매디슨 스퀘어 가든", "Paige": "페이지(Paige)", "John Cena": "존 시나"}
+    assert (
+        enforce_glossary("리브 모건, MSG서 반응", g)
+        == "리브 모건, 매디슨 스퀘어 가든서 반응"
+    )
+    assert enforce_glossary("오바 페미·John Cena 출연", g) == "오바 페미·존 시나 출연"
+    # 한글 표기에 영어가 든 항목은 건드리지 않는다
+    assert enforce_glossary("페이지(Paige), 복귀", g) == "페이지(Paige), 복귀"
+    # 다른 낱말 안의 글자는 건드리지 않는다
+    assert enforce_glossary("MSGX 이벤트", g) == "MSGX 이벤트"
+
+
+def test_legends_join_glossary_but_roster_wins() -> None:
+    g = glossary_for(["John Cena and Kane return"], {"Kane": "케인 (명부)"})
+    assert g == {"John Cena": "존 시나", "Kane": "케인 (명부)"}

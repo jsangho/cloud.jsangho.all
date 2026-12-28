@@ -9,6 +9,7 @@
 
 import re
 
+from kayfabe.domain.services.legend_names import LEGEND_NAMES_KO
 from kayfabe.domain.services.place_names import PLACE_NAMES_KO
 from kayfabe.domain.services.riser_reasons import mentions
 
@@ -19,11 +20,27 @@ AMBIGUOUS_KO_NAMES: frozenset[str] = frozenset({"Paige", "Michin"})
 def glossary_for(titles: list[str], known: dict[str, str | None]) -> dict[str, str]:
     """제목 묶음에 나오는 이름·지명 → 한글 표기. 명부 이름이 지명보다 우선한다."""
     glossary: dict[str, str] = {}
-    for en, ko in {**PLACE_NAMES_KO, **known}.items():
+    for en, ko in {**PLACE_NAMES_KO, **LEGEND_NAMES_KO, **known}.items():
         if not ko or not any(mentions(en, t) for t in titles):
             continue
         glossary[en] = f"{ko}({en})" if en in AMBIGUOUS_KO_NAMES else ko
     return glossary
+
+
+def enforce_glossary(text: str, glossary: dict[str, str]) -> str:
+    """번역에 영어로 남은 용어집 이름을 한글 표기로 바꾼다.
+
+    모델이 용어집을 받고도 약칭·이름을 영어로 둘 때가 있다(2026-12-28 실측: 「MSG서」).
+    긴 이름부터 바꾸고(`New York City`가 `New York`보다 먼저), 한글 표기 안에 영어가
+    들어 있는 항목(「페이지(Paige)」)은 건너뛴다 — 바꾸면 괄호가 겹친다.
+    """
+    for en in sorted(glossary, key=len, reverse=True):
+        ko = glossary[en]
+        if en == ko or en in ko:
+            continue
+        # 경계는 영문·숫자만 본다 — 한국어 조사(「MSG서」)는 붙어 있어도 경계다.
+        text = re.sub(rf"(?<![A-Za-z0-9]){re.escape(en)}(?![A-Za-z0-9])", ko, text)
+    return text
 
 
 # `월/일/연`은 어디서나, 연도 없는 `월/일`은 괄호로 싸였을 때만 날짜로 본다 —
