@@ -1,9 +1,15 @@
-/** 2026 WWE PLE. month가 null이면 일정 추후 공개(TBD). */
+/**
+ * WWE PLE. month가 null이면 일정 추후 공개(TBD).
+ *
+ * **2026 회차는 연도 없는 slug를 쓴다**(`royal-rumble`). 처음에 한 해만 다뤘기
+ * 때문이고, 그 slug에 예측·결과가 이미 붙어 있어 바꾸지 않는다. **2027부터는 slug에
+ * 연도(또는 회차)를 붙인다**(`royal-rumble-2027` · `wrestlemania-43`).
+ */
 export const WWE_PLE_YEAR = 2026 as const;
 
 export type PleEvent = {
   month: number | null;
-  year: typeof WWE_PLE_YEAR;
+  year: number;
   slug: string;
   label: string;
   dateLabel: string | null;
@@ -227,6 +233,47 @@ export const WWE_PLE_MONTHLY_ORDER: readonly PleEvent[] = [
     // 추후 열리면 이 한 줄을 지우면 된다.
     unlisted: true,
   },
+  // ── 2027 ──────────────────────────────────────────────────────────────
+  // 2026-12-28 기준 **발표된 것만** 넣었다(위키 「List of WWE pay-per-view and
+  // livestreaming supercards」 2027 표). 나머지는 발표되면 더한다 — 날짜를 지어내지 않는다.
+  {
+    month: 2,
+    year: 2027,
+    slug: "royal-rumble-2027",
+    label: "Royal Rumble 2027",
+    dateLabel: "2.6",
+    venue: "애리조나 글렌데일",
+    highlight: "WrestleMania 43 출전권 걸림",
+  },
+  {
+    month: 2,
+    year: 2027,
+    slug: "elimination-chamber-2027",
+    label: "Elimination Chamber 2027",
+    dateLabel: "2.27",
+    venue: "뉴저지 뉴어크",
+    highlight: "레슬매니아로 가는 마지막 관문",
+  },
+  {
+    month: 4,
+    year: 2027,
+    slug: "stand-and-deliver-2027",
+    label: "Stand & Deliver 2027",
+    // 「4월」까지만 발표됐다. `dateLabel`에 점이 없으면 D-day를 세지 않는다.
+    dateLabel: "4월",
+    venue: "뉴욕 매디슨 스퀘어 가든",
+    highlight: "레슬매니아 주간 NXT 대회",
+    brand: "nxt",
+  },
+  {
+    month: 4,
+    year: 2027,
+    slug: "wrestlemania-43",
+    label: "WrestleMania 43",
+    dateLabel: "4.10–11",
+    venue: "사우디 리야드",
+    highlight: "이틀짜리 대회 · 경기장 미정",
+  },
 ] as const;
 
 export type PleSlug = (typeof WWE_PLE_MONTHLY_ORDER)[number]["slug"];
@@ -305,6 +352,10 @@ export const PLE_THEME_CLASS: Record<string, string> = {
   "night-of-champions": "ple-card--champions",
   summerslam: "ple-card--summerslam",
   "money-in-the-bank": "ple-card--mitb",
+  "royal-rumble-2027": "ple-card--royal-rumble",
+  "elimination-chamber-2027": "ple-card--elimination-chamber",
+  "stand-and-deliver-2027": "ple-card--nxt",
+  "wrestlemania-43": "ple-card--wrestlemania",
 };
 
 export type PleStatusVariant = "deadline" | "done" | "ended" | "open" | "tbd";
@@ -357,6 +408,29 @@ export function getPleCountdownDays(ple: PleEvent): number | null {
   const eventDate = parsePleStartDate(ple);
   if (!eventDate) return null;
   return daysUntil(eventDate);
+}
+
+/**
+ * 대회 고유색 — `globals.css`의 PLE 이벤트 팔레트(DESIGN.md §2 「PLE Event Palette」)를
+ * 가리키는 **RGB 트리플릿 변수 이름**. 목록 카드의 왼쪽 띠가 쓴다.
+ *
+ * 팔레트가 정의된 대회만 적는다. 없는 대회는 띠를 그리지 않는다 — 색을 새로 만들지
+ * 않는다(§7). 2027 회차는 같은 대회의 색을 쓴다.
+ */
+const PLE_ACCENT_VAR: Record<string, string> = {
+  "royal-rumble": "--ple-royal-rumble-500",
+  "royal-rumble-2027": "--ple-royal-rumble-500",
+  "elimination-chamber": "--ple-elimination-chamber-600",
+  "elimination-chamber-2027": "--ple-elimination-chamber-600",
+  wrestlemania: "--ple-wrestlemania-500",
+  "wrestlemania-43": "--ple-wrestlemania-500",
+  summerslam: "--ple-summerslam-600",
+  "money-in-the-bank": "--ple-mitb-500",
+  "night-of-champions": "--ple-champions-500",
+};
+
+export function getPleAccentVar(slug: string): string | undefined {
+  return PLE_ACCENT_VAR[slug];
 }
 
 export function getPleThemeClass(slug: string): string | undefined {

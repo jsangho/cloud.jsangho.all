@@ -59,6 +59,11 @@ EVENT_ARTICLE_TITLES: dict[str, str] = {
     "crown-jewel": "Crown Jewel (2026)",
     "survivor-series": "Survivor Series (2026)",
     "wrestlepalooza": "Wrestlepalooza (2026)",
+    # --- 2027 (2026-12-28 추가) — 앱 슬러그에 연도를 붙여 2026 회차와 가른다.
+    "royal-rumble-2027": "Royal Rumble (2027)",
+    "elimination-chamber-2027": "Elimination Chamber (2027)",
+    "stand-and-deliver-2027": "NXT Stand & Deliver (2027)",
+    "wrestlemania-43": "WrestleMania 43",
     # `bad-blood`는 2026 회차가 **없다**(총론 회차 표는 2003·2004·2024 셋뿐).
     # 총론(`WWE Bad Blood`)을 대신 넣지 않는다 — 과거 회차 결과가 적힌 문서라
     # 근거가 아니라 오염이고, 그게 이 관문이 막으려는 바로 그것이다.
