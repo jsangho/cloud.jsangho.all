@@ -111,6 +111,11 @@ _MEMBER_SPLIT = re.compile(r"\s*,\s*|\s+and\s+", re.IGNORECASE)
 #: `Alexa Bliss (pictured) and Tatum Paxley` (개정본 1393208738). 이름이 아니다.
 _PICTURED = re.compile(r"\s*\(pictured\)", re.IGNORECASE)
 
+#: 이름 자체에 쉼표가 든 대회. Notes는 쉼표에서 끊어야 절(`at X, where ...`)이
+#: 떨어지는데, 이 이름들은 거기서 잘린다 — `TLC: Tables`(개정본 1393208738).
+#: 끊기 전에 이 접두사부터 본다. 새 이름이 잘려 나오면 여기에 더한다.
+_EVENTS_WITH_COMMAS = ("TLC: Tables, Ladders & Chairs",)
+
 #: 공석. 사람 이름이 아니므로 챔피언으로 읽지 않는다.
 _VACANT = re.compile(r"^'*vacant'*$", re.IGNORECASE)
 
@@ -290,7 +295,9 @@ def _event_from_notes(cell: str) -> str | None:
     if match is None:
         return None
 
-    name = re.split(r"[.,;]", match.group(1), maxsplit=1)[0]
+    rest = match.group(1)
+    known = next((e for e in _EVENTS_WITH_COMMAS if rest.startswith(e)), None)
+    name = known if known else re.split(r"[.,;]", rest, maxsplit=1)[0]
     name = _WHITESPACE.sub(" ", name).strip()
     without_article = _LEADING_ARTICLE.sub("", name)
     without_tail = _EVENT_TAIL.sub("", without_article).strip()
