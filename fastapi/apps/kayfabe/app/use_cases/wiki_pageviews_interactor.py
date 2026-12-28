@@ -99,11 +99,13 @@ class WikiPageviewsInteractor(WikiPageviewsUseCase):
         # 근거는 **오른 주(current)** 안에서만 찾는다 — 그 앞 주 일은 이번 급등의
         # 원인이라고 말할 수 없다.
         changes, appearances, headlines = [], [], []
+        aliases: dict[str, tuple[str, ...]] = {}
         if self._evidence is not None and risers:
             start, end = windows.current_start, windows.current_end
             changes = await self._evidence.title_changes_between(start, end)
             appearances = await self._evidence.ple_appearances_between(start, end)
             headlines = await self._evidence.headlines_between(start, end)
+            aliases = await self._evidence.name_aliases()
         return PageviewRisersResponse(
             current_start=windows.current_start.isoformat(),
             current_end=windows.current_end.isoformat(),
@@ -125,6 +127,7 @@ class WikiPageviewsInteractor(WikiPageviewsUseCase):
                             r.wrestler_name,
                             title_changes=changes,
                             appearances=appearances,
+                            aliases=aliases.get(r.wrestler_name, ()),
                         )
                     ],
                     headlines=[
@@ -137,7 +140,11 @@ class WikiPageviewsInteractor(WikiPageviewsUseCase):
                             category=h.category,
                             show=h.show,
                         )
-                        for h in headlines_for(r.wrestler_name, headlines)
+                        for h in headlines_for(
+                            r.wrestler_name,
+                            headlines,
+                            aliases=aliases.get(r.wrestler_name, ()),
+                        )
                     ],
                 )
                 for r in risers

@@ -26,6 +26,11 @@ class WrestlerOrm(Base):
     brand: Mapped[str | None] = mapped_column(String(20), nullable=True)
     #: 한글 표기(국내 팬 표기 기준) — 뉴스 제목 번역의 용어집으로 쓴다. 명부 CSV 끝 칸.
     korean_name: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    #: 지금 `name`이 아닌 이름으로 활동하면 그 이름(가면 기믹 등 — Ludwig Kaiser가
+    #: El Grande Americano로 나온다). `name`은 기록·예측·조회수의 열쇠라 바꾸지 않고,
+    #: 뉴스는 두 이름을 다 본다.
+    active_ring_name: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    active_korean_name: Mapped[str | None] = mapped_column(String(150), nullable=True)
     embedding: Mapped[list[float] | None] = mapped_column(
         Vector(EMBEDDING_DIM), nullable=True
     )

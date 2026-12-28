@@ -18,7 +18,7 @@ from kayfabe.app.ports.output.headline_read_repository import (
 from kayfabe.app.ports.output.wrestling_headline_repository import (
     WrestlingHeadlineRepository,
 )
-from kayfabe.domain.services.riser_reasons import Headline, mentions
+from kayfabe.domain.services.riser_reasons import Headline, mentions_any
 
 #: 이름 검색은 SQL `ILIKE`로 넓게 거른 뒤 낱말 경계로 다시 거른다. 넓은 쪽 상한.
 _NAME_SCAN_LIMIT = 1000
@@ -46,10 +46,20 @@ class WrestlingHeadlinePgRepository(
         wrestlers = (
             await self.db.execute(select(WrestlerOrm.name, WrestlerOrm.korean_name))
         ).all()
+        # 지금 활동명(가면 기믹)도 이름이다 — 기사는 그 이름으로 쓴다.
+        active = (
+            await self.db.execute(
+                select(
+                    WrestlerOrm.active_ring_name, WrestlerOrm.active_korean_name
+                ).where(WrestlerOrm.active_ring_name.is_not(None))
+            )
+        ).all()
         staff = (
             await self.db.execute(select(StaffOrm.name, StaffOrm.korean_ring_name))
         ).all()
-        return {name: (ko or None) for name, ko in (*staff, *wrestlers) if name}
+        return {
+            name: (ko or None) for name, ko in (*staff, *wrestlers, *active) if name
+        }
 
     async def add_new(self, headlines: list[Headline]) -> int:
         rows = [
@@ -94,6 +104,15 @@ class WrestlingHeadlinePgRepository(
                 .values(title_ko=title_ko[:500])
             )
 
+    async def _active_names(self, name: str) -> list[str]:
+        """기록 페이지는 `name`(Ludwig Kaiser)으로 묻는데 기사는 활동명으로 쓴다."""
+        rows = await self.db.execute(
+            select(WrestlerOrm.active_ring_name).where(
+                WrestlerOrm.name == name, WrestlerOrm.active_ring_name.is_not(None)
+            )
+        )
+        return [n for (n,) in rows.all() if n]
+
     async def search(self, query: HeadlineQuery) -> tuple[list[Headline], int]:
         conditions = [WrestlingHeadlineModel.category.is_not(None)]
         if query.category:
@@ -113,11 +132,17 @@ class WrestlingHeadlinePgRepository(
         ordered = WrestlingHeadlineModel.published_at.desc()
 
         if query.name:
-            like = f"%{query.name}%"
+            names = [query.name, *await self._active_names(query.name)]
             conditions.append(
                 or_(
-                    WrestlingHeadlineModel.title.ilike(like),
-                    WrestlingHeadlineModel.title_ko.ilike(like),
+                    *(
+                        column.ilike(f"%{n}%")
+                        for n in names
+                        for column in (
+                            WrestlingHeadlineModel.title,
+                            WrestlingHeadlineModel.title_ko,
+                        )
+                    )
                 )
             )
             rows = (
@@ -132,7 +157,7 @@ class WrestlingHeadlinePgRepository(
                 .scalars()
                 .all()
             )
-            hits = [r for r in rows if mentions(query.name, r.title)]
+            hits = [r for r in rows if mentions_any(names, r.title)]
             page = hits[query.offset : query.offset + query.limit]
             return [to_headline(r) for r in page], len(hits)
 

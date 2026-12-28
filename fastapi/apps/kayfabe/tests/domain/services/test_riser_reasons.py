@@ -85,3 +85,30 @@ def test_headlines_newest_first_dedup_and_limit() -> None:
         "Bayley vs. Roxanne Perez added",
         "Bayley news three",
     ]
+
+
+def test_active_ring_name_counts_as_the_wrestler() -> None:
+    """Ludwig Kaiser는 El Grande Americano로 나온다 — 기사·카드는 그 이름으로 쓴다."""
+    item = Headline(
+        "www.fightful.com",
+        "El Grande Americano wins mask match",
+        "https://f/x",
+        datetime(2026, 12, 27, tzinfo=UTC),
+    )
+    assert headlines_for("Ludwig Kaiser", [item]) == []
+    assert headlines_for("Ludwig Kaiser", [item], aliases=("El Grande Americano",)) == [
+        item
+    ]
+    ple = PleAppearance(
+        "Wrestlepalooza",
+        date(2026, 12, 12),
+        "El Grande Americano | Penta",
+        "El Grande Americano",
+    )
+    tags = tags_for(
+        "Ludwig Kaiser",
+        title_changes=[],
+        appearances=[ple],
+        aliases=("El Grande Americano",),
+    )
+    assert [t.kind for t in tags] == ["ple_win"]

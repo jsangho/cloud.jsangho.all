@@ -107,6 +107,9 @@ class _FakeEvidence:
     async def ple_appearances_between(self, start: date, end: date):  # noqa: ANN201
         return []
 
+    async def name_aliases(self):  # noqa: ANN201
+        return {}
+
     async def headlines_between(self, start: date, end: date):  # noqa: ANN201
         from datetime import UTC, datetime
 

@@ -22,6 +22,11 @@ class RiserEvidenceRepository(ABC):
         ...
 
     @abstractmethod
+    async def name_aliases(self) -> dict[str, tuple[str, ...]]:
+        """`name` → 지금 활동명들(가면 기믹 등). 없는 선수는 빠진다."""
+        ...
+
+    @abstractmethod
     async def headlines_between(self, start: date, end: date) -> list[Headline]:
         """발행일(UTC)이 창 안인 헤드라인(양 끝 포함)."""
         ...

@@ -35,6 +35,11 @@ def mentions(name: str, text: str) -> bool:
     return re.search(pattern, _fold(text)) is not None
 
 
+def mentions_any(names: tuple[str, ...] | list[str], text: str) -> bool:
+    """이름 중 하나라도 — 본명과 지금 활동명(가면 기믹)을 함께 볼 때."""
+    return any(mentions(name, text) for name in names)
+
+
 @dataclass(frozen=True)
 class TitleChange:
     belt_name: str
@@ -80,22 +85,27 @@ def tags_for(
     *,
     title_changes: list[TitleChange],
     appearances: list[PleAppearance],
+    aliases: tuple[str, ...] = (),
 ) -> list[RiserTag]:
-    """그 주에 이 선수에게 일어난 일 — 날짜순. 같은 대회는 승리 하나로 접는다."""
+    """그 주에 이 선수에게 일어난 일 — 날짜순. 같은 대회는 승리 하나로 접는다.
+
+    `aliases`는 지금 활동명 — 카드·재위 표에는 그 이름으로 적힌다.
+    """
+    names = (name, *aliases)
     tags: list[RiserTag] = []
     for change in title_changes:
-        if mentions(name, change.champion):
+        if mentions_any(names, change.champion):
             tags.append(
                 RiserTag("title_won", f"{change.belt_name} 획득", change.won_on)
             )
-        elif change.previous_champion and mentions(name, change.previous_champion):
+        elif change.previous_champion and mentions_any(names, change.previous_champion):
             tags.append(
                 RiserTag("title_lost", f"{change.belt_name} 상실", change.won_on)
             )
     for ple in appearances:
-        if not mentions(name, ple.card_text):
+        if not mentions_any(names, ple.card_text):
             continue
-        if ple.winner_name and mentions(name, ple.winner_name):
+        if ple.winner_name and mentions_any(names, ple.winner_name):
             tags.append(RiserTag("ple_win", f"{ple.event_label} 승리", ple.event_date))
         else:
             tags.append(
@@ -113,13 +123,18 @@ def tags_for(
 
 
 def headlines_for(
-    name: str, headlines: list[Headline], *, limit: int = 3
+    name: str,
+    headlines: list[Headline],
+    *,
+    limit: int = 3,
+    aliases: tuple[str, ...] = (),
 ) -> list[Headline]:
-    """제목에 이름이 있는 기사 — 최신순, 같은 제목(여러 매체 전재)은 하나만."""
+    """제목에 이름(또는 지금 활동명)이 있는 기사 — 최신순, 같은 제목은 하나만."""
+    names = (name, *aliases)
     picked: list[Headline] = []
     seen_titles: set[str] = set()
     for headline in sorted(headlines, key=lambda h: h.published_at, reverse=True):
-        if not mentions(name, headline.title):
+        if not mentions_any(names, headline.title):
             continue
         key = _fold(headline.title)
         if key in seen_titles:

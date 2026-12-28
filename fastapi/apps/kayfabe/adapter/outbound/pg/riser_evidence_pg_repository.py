@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from kayfabe.adapter.outbound.orm.ple_orm import PleEventModel, PleMatchModel
 from kayfabe.adapter.outbound.orm.title_reign_orm import TitleReignModel
+from kayfabe.adapter.outbound.orm.wrestler_orm import WrestlerOrm
 from kayfabe.adapter.outbound.orm.wrestling_headline_orm import WrestlingHeadlineModel
 from kayfabe.adapter.outbound.pg.wrestling_headline_pg_repository import to_headline
 from kayfabe.app.ports.output.riser_evidence_repository import RiserEvidenceRepository
@@ -121,6 +122,14 @@ class RiserEvidencePgRepository(RiserEvidenceRepository):
             )
             for label, start_date, card_json, winner_name in rows
         ]
+
+    async def name_aliases(self) -> dict[str, tuple[str, ...]]:
+        rows = await self.db.execute(
+            select(WrestlerOrm.name, WrestlerOrm.active_ring_name).where(
+                WrestlerOrm.active_ring_name.is_not(None)
+            )
+        )
+        return {name: (alias,) for name, alias in rows.all() if alias}
 
     async def headlines_between(self, start: date, end: date) -> list[Headline]:
         lo = datetime.combine(start, time.min, tzinfo=UTC)

@@ -34,6 +34,8 @@ _CSV_HEADER = (
     "trainer",
     "finisher",
     "korean_name",
+    "active_ring_name",
+    "active_korean_name",
 )
 
 _COLUMNS = (
@@ -49,6 +51,8 @@ _COLUMNS = (
     "trainer",
     "finisher",
     "korean_name",
+    "active_ring_name",
+    "active_korean_name",
 )
 
 
