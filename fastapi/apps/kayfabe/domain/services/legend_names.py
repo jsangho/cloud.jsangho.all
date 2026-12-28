@@ -44,6 +44,9 @@ LEGEND_NAMES_KO: dict[str, str] = {
     "Big Cass": "빅 캐스",
     "Jim Ross": "짐 로스",
     "Jerry Lawler": "제리 롤러",
+    "Jeff Jarrett": "제프 재럿",
+    "Titus O'Neil": "타이터스 오닐",
+    "Dwayne Johnson": "드웨인 존슨",
     # WWE 밖에서 활동 중이거나 계약이 끝난 선수
     "Brock Lesnar": "브록 레스너",
     "Goldberg": "골드버그",
@@ -62,10 +65,31 @@ LEGEND_NAMES_KO: dict[str, str] = {
     "Matt Hardy": "맷 하디",
     "Mustafa Ali": "무스타파 알리",
     "MJF": "MJF",
+    # WWE 계열 신인 — NXT·Evolve·LFG에 있지만 명부(메인 로스터 중심)에는 없다
+    "Kendal Grey": "켄달 그레이",
+    "Kendall Gray": "켄달 그레이",
+    "Kidd Bandit": "키드 밴딧",
+    "Tyra Mae Steele": "타이라 메이 스틸",
+    "Harley Riggins": "할리 리긴스",
+    "Sam Holloway": "샘 할로웨이",
+    "Andi Summers": "앤디 서머스",
+    "Kenzie": "켄지",
+    "La Hiedra": "라 이에드라",
+    "Leon Slater": "레온 슬레이터",
+    "Xia Brookside": "시아 브룩사이드",
+    # 매체 철자 오류 — 명부 이름은 Jacy Jayne
+    "Jacey Jayne": "제이시 제인",
     # 경영진
     "Vince McMahon": "빈스 맥마흔",
     "Stephanie McMahon": "스테파니 맥마흔",
     "Shane McMahon": "셰인 맥마흔",
     "Dana White": "데이나 화이트",
     "Ari Emanuel": "아리 이매뉴얼",
+}
+
+
+#: 대소문자까지 맞아야 이름으로 보는 것 — 소문자 낱말과 같다. 「Rock Bottom」은 기술 이름이라
+#: 뺀다(2026-12-28 실측: 「…Rock Appearance」가 「Rock 출연」으로 남았다).
+CASE_SENSITIVE_NAMES_KO: dict[str, tuple[str, str]] = {
+    "Rock": (r"(?<![A-Za-z])Rock(?![A-Za-z])(?! Bottom)", "더 락"),
 }

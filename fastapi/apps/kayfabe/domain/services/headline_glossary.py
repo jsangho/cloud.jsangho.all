@@ -9,7 +9,10 @@
 
 import re
 
-from kayfabe.domain.services.legend_names import LEGEND_NAMES_KO
+from kayfabe.domain.services.legend_names import (
+    CASE_SENSITIVE_NAMES_KO,
+    LEGEND_NAMES_KO,
+)
 from kayfabe.domain.services.place_names import PLACE_NAMES_KO
 from kayfabe.domain.services.riser_reasons import mentions
 
@@ -24,6 +27,9 @@ def glossary_for(titles: list[str], known: dict[str, str | None]) -> dict[str, s
         if not ko or not any(mentions(en, t) for t in titles):
             continue
         glossary[en] = f"{ko}({en})" if en in AMBIGUOUS_KO_NAMES else ko
+    for en, (pattern, ko) in CASE_SENSITIVE_NAMES_KO.items():
+        if en not in glossary and any(re.search(pattern, t) for t in titles):
+            glossary[en] = ko
     return glossary
 
 
@@ -39,7 +45,11 @@ def enforce_glossary(text: str, glossary: dict[str, str]) -> str:
         if en == ko or en in ko:
             continue
         # 경계는 영문·숫자만 본다 — 한국어 조사(「MSG서」)는 붙어 있어도 경계다.
-        text = re.sub(rf"(?<![A-Za-z0-9]){re.escape(en)}(?![A-Za-z0-9])", ko, text)
+        # 둥근 따옴표로 쓴 `D’Angelo`도 같은 이름이다.
+        for variant in {en, en.replace("'", "\u2019")}:
+            text = re.sub(
+                rf"(?<![A-Za-z0-9]){re.escape(variant)}(?![A-Za-z0-9])", ko, text
+            )
     return text
 
 
