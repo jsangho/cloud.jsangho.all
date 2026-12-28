@@ -52,6 +52,7 @@ from core.matrix.grid_oracle_database_manager import (
 from core.matrix.vault_keymaker_secret_manager import get_keymaker
 from heyman.adapter.inbound.api import manager_router
 from kayfabe.adapter.inbound.api import kayfabe_router
+from kayfabe.adapter.inbound.api.public_cache import cache_control_for
 from lion_king.adapter.inbound.api.v1.photo_router import photo_router
 from ontology.adapter.inbound.api import ontology_router
 from ontology.dependencies.spam_classifier_provider import get_spam_classifier_use_case
@@ -146,6 +147,16 @@ async def log_auth_requests(request: Request, call_next):
     if request.url.path == "/api/login" and request.method == "POST":
         logger.info("[API] %s %s", request.method, request.url.path)
     return await call_next(request)
+
+
+@app.middleware("http")
+async def public_cache_headers(request: Request, call_next):
+    """공개 읽기 API에 `Cache-Control`을 붙인다 — 정책은 `public_cache` 한 곳에 있다."""
+    response = await call_next(request)
+    value = cache_control_for(request.method, request.url.path, response.status_code)
+    if value is not None and "cache-control" not in response.headers:
+        response.headers["Cache-Control"] = value
+    return response
 
 
 @app.get("/")
