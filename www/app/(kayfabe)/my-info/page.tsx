@@ -84,7 +84,9 @@ export default function MyInfoPage() {
 
   if (!isReady || !user) {
     return (
-      <main className="mx-auto max-w-lg px-4 py-16 text-center text-stone-400">불러오는 중...</main>
+      <main className="mx-auto max-w-lg px-4 py-16 text-center text-muted-foreground">
+        불러오는 중...
+      </main>
     );
   }
 
@@ -92,7 +94,7 @@ export default function MyInfoPage() {
 
   return (
     <main className="mx-auto max-w-lg px-4 py-10">
-      <div className="rounded-3xl border border-stone-300/70 dark:border-stone-700/70 bg-stone-50/80 dark:bg-stone-950/58 p-6 shadow-2xl shadow-black/35 backdrop-blur-xl sm:p-8">
+      <div className="rounded-2xl border border-stone-300/70 dark:border-stone-700/70 bg-stone-50/80 dark:bg-stone-950/58 p-6 backdrop-blur-xl sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-stone-500">KayFabe</p>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
           내 정보

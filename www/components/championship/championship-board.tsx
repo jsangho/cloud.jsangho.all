@@ -14,32 +14,28 @@ import { formatChampionshipDate, groupTitlesByTier } from "@/lib/wwe-current-cha
 
 const BRAND_ACCENT: Record<
   BrandRoster["accent"],
-  { border: string; glow: string; badge: string; label: string }
+  { border: string; badge: string; label: string }
 > = {
   red: {
     border: "border-red-300/60 dark:border-red-700/45",
-    glow: "from-red-50/60 via-stone-50/30 to-stone-50/50 dark:from-red-950/50 dark:via-stone-950/40 dark:to-stone-950/70",
     badge:
       "border-red-400/50 bg-red-50 text-red-700 dark:border-red-600/50 dark:bg-red-950/40 dark:text-red-200",
     label: "text-red-600 dark:text-red-300/90",
   },
   blue: {
     border: "border-blue-300/60 dark:border-blue-700/45",
-    glow: "from-blue-50/60 via-stone-50/30 to-stone-50/50 dark:from-blue-950/50 dark:via-stone-950/40 dark:to-stone-950/70",
     badge:
       "border-blue-400/50 bg-blue-50 text-blue-700 dark:border-blue-600/50 dark:bg-blue-950/40 dark:text-blue-200",
     label: "text-blue-600 dark:text-blue-300/90",
   },
   gold: {
     border: "border-brand-300/60 dark:border-brand-600/45",
-    glow: "from-brand-50/60 via-stone-50/30 to-stone-50/50 dark:from-brand-950/45 dark:via-stone-950/40 dark:to-stone-950/70",
     badge:
       "border-brand-400/50 bg-brand-50 text-brand-700 dark:border-brand-600/50 dark:bg-brand-950/40 dark:text-brand-200",
     label: "text-brand-600 dark:text-brand-300/90",
   },
   purple: {
     border: "border-violet-300/60 dark:border-violet-700/45",
-    glow: "from-violet-50/60 via-stone-50/30 to-stone-50/50 dark:from-violet-950/45 dark:via-stone-950/40 dark:to-stone-950/70",
     badge:
       "border-violet-400/50 bg-violet-50 text-violet-700 dark:border-violet-600/50 dark:bg-violet-950/40 dark:text-violet-200",
     label: "text-violet-600 dark:text-violet-300/90",
@@ -101,9 +97,8 @@ function TitleCard({
   return (
     <article
       className={cn(
-        "championship-card group relative overflow-hidden rounded-2xl border bg-gradient-to-br p-4 backdrop-blur-sm transition-all duration-300",
+        "championship-card group relative overflow-hidden rounded-2xl border bg-card p-4 transition-colors duration-200",
         styles.border,
-        styles.glow,
         isMain && "championship-card-main sm:p-6",
         isTag && "championship-card-tag",
         isOther && "championship-card-other",
@@ -204,7 +199,7 @@ function BrandSection({ brand }: { brand: BrandRoster }) {
   return (
     <section
       className={cn(
-        "ple-section-glow rounded-2xl border bg-stone-50/55 dark:bg-stone-950/55 p-4 backdrop-blur-sm sm:rounded-3xl sm:p-6",
+        "ple-section-glow rounded-2xl border bg-stone-50/55 dark:bg-stone-950/55 p-4 backdrop-blur-sm sm:rounded-2xl sm:p-6",
         styles.border,
       )}
       aria-labelledby={`brand-${brand.id}`}

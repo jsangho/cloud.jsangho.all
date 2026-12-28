@@ -16,7 +16,7 @@ export function NextPleCountdownCard({ className }: { className?: string }) {
     return (
       <div
         className={cn(
-          "ple-section-glow flex min-h-[11rem] flex-col justify-center rounded-2xl border border-stone-300/50 dark:border-stone-700/50 bg-stone-50/60 dark:bg-stone-950/60 p-5 text-center sm:rounded-3xl sm:p-6",
+          "ple-section-glow flex min-h-[11rem] flex-col justify-center rounded-2xl border border-stone-300/50 dark:border-stone-700/50 bg-stone-50/60 dark:bg-stone-950/60 p-5 text-center sm:rounded-2xl sm:p-6",
           className,
         )}
       >
@@ -32,7 +32,7 @@ export function NextPleCountdownCard({ className }: { className?: string }) {
     <Link
       href={`/ple/${next.slug}`}
       className={cn(
-        "ple-hero-card group relative flex min-h-[11rem] flex-col justify-end rounded-2xl border p-5 text-left sm:rounded-3xl sm:p-6",
+        "ple-hero-card group relative flex min-h-[11rem] flex-col justify-end rounded-2xl border p-5 text-left sm:rounded-2xl sm:p-6",
         "border-stone-300/60 dark:border-stone-700/60 bg-stone-50/60 dark:bg-stone-900/60",
         getPleThemeClass(next.slug),
         className,

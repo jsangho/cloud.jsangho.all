@@ -132,7 +132,7 @@ function EmailComposeCard() {
     <Card className="w-full p-6">
       <div className="mb-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Mail className="h-4 w-4 text-stone-400" />
+          <Mail className="h-4 w-4 text-muted-foreground" />
           <h2 className="text-sm font-semibold text-stone-100">이메일 작성</h2>
         </div>
 
@@ -200,7 +200,7 @@ function EmailComposeCard() {
                     className="flex cursor-pointer flex-col px-3 py-2.5 hover:bg-stone-800"
                   >
                     <span className="text-xs font-medium text-stone-100">{s.name}</span>
-                    <span className="text-[11px] text-stone-400">{s.email}</span>
+                    <span className="text-[11px] text-muted-foreground">{s.email}</span>
                   </li>
                 ))}
               </ul>
@@ -296,7 +296,7 @@ function TelegramComposeCard() {
   return (
     <Card className="w-full p-6">
       <div className="mb-5 flex items-center gap-2">
-        <SendHorizonal className="h-4 w-4 text-stone-400" />
+        <SendHorizonal className="h-4 w-4 text-muted-foreground" />
         <h2 className="text-sm font-semibold text-stone-100">텔레그램 메시지</h2>
       </div>
 
@@ -405,7 +405,7 @@ function ReceiverPanel() {
       <Card className="overflow-hidden">
         <div className="flex items-center justify-between border-b border-stone-700/50 px-4 py-3">
           <div className="flex items-center gap-2">
-            <Inbox className="h-4 w-4 text-stone-400" />
+            <Inbox className="h-4 w-4 text-muted-foreground" />
             <span className="text-sm font-semibold text-stone-100">받은편지함</span>
             {unreadCount > 0 && (
               <span className="rounded-full bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
@@ -444,7 +444,7 @@ function ReceiverPanel() {
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-red-500" />
                       )}
                       <span
-                        className={`truncate text-xs ${email.is_read ? "text-stone-400" : "font-semibold text-stone-100"}`}
+                        className={`truncate text-xs ${email.is_read ? "text-muted-foreground" : "font-semibold text-stone-100"}`}
                       >
                         {email.from_name || email.from_email}
                       </span>
@@ -550,7 +550,7 @@ function AddressBookPanel() {
     <Card className="p-4">
       <div className="mb-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <BookUser className="h-4 w-4 text-stone-400" />
+          <BookUser className="h-4 w-4 text-muted-foreground" />
           <h3 className="text-sm font-semibold text-stone-100">주소록</h3>
           {contacts.length > 0 && (
             <span className="rounded-full bg-stone-700 px-1.5 py-0.5 text-[10px] text-stone-300">
@@ -589,7 +589,9 @@ function AddressBookPanel() {
           {contacts.map((c) => (
             <li key={c.id} className="flex flex-col gap-0.5 py-2.5">
               <span className="text-[12px] font-medium text-stone-100">{c.name}</span>
-              {c.org_name && <span className="text-[10px] text-stone-400">{c.org_name}</span>}
+              {c.org_name && (
+                <span className="text-[10px] text-muted-foreground">{c.org_name}</span>
+              )}
               {c.email && <span className="text-[10px] text-stone-500">{c.email}</span>}
               {c.phone && <span className="text-[10px] text-stone-500">{c.phone}</span>}
             </li>
@@ -689,7 +691,7 @@ export default function AdminDashboard() {
                     className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                       emailSubTab === t
                         ? "border border-stone-400 bg-stone-600 text-stone-50"
-                        : "border border-transparent text-stone-400 hover:bg-stone-800/60 hover:text-stone-200"
+                        : "border border-transparent text-muted-foreground hover:bg-stone-800/60 hover:text-stone-200"
                     }`}
                   >
                     {t === "이메일" ? (

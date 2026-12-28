@@ -192,17 +192,17 @@ export default function RankingsPage() {
         </header>
 
         {!isReady || state.loading ? (
-          <div className="flex items-center justify-center gap-2 py-16 text-sm text-stone-400">
+          <div className="flex items-center justify-center gap-2 py-16 text-sm text-muted-foreground">
             <Loader2 className="h-4 w-4 animate-spin text-brand-400/80" />
             불러오는 중…
           </div>
         ) : state.unavailable ? (
-          <div className="rankings-panel rounded-2xl px-4 py-8 text-center text-sm text-stone-400 sm:rounded-3xl">
+          <div className="rankings-panel rounded-2xl px-4 py-8 text-center text-sm text-muted-foreground sm:rounded-2xl">
             순위를 불러오지 못했습니다. 백엔드가 실행 중인지 확인해 주세요.
           </div>
         ) : (
           <>
-            <section className="rankings-panel ple-section-glow rounded-2xl p-4 sm:rounded-3xl sm:p-6">
+            <section className="rankings-panel ple-section-glow rounded-2xl p-4 sm:rounded-2xl sm:p-6">
               <div className="mb-4 text-center sm:mb-5">
                 <p className="font-sport text-sm font-semibold tracking-[-0.04em] text-stone-500 dark:text-stone-400">
                   <span className="text-stone-900 dark:text-white">TOP</span> 20
@@ -218,7 +218,7 @@ export default function RankingsPage() {
               )}
             </section>
 
-            <section className="rankings-panel mt-5 rounded-2xl p-4 sm:mt-6 sm:rounded-3xl sm:p-6">
+            <section className="rankings-panel mt-5 rounded-2xl p-4 sm:mt-6 sm:rounded-2xl sm:p-6">
               <div className="mb-4">
                 <h2 className="font-sport text-sm font-semibold tracking-[-0.04em] text-stone-600 dark:text-stone-300">
                   내 순위
@@ -232,11 +232,11 @@ export default function RankingsPage() {
 
               {!user ? (
                 <div className="ple-login-callout rounded-xl px-5 py-6 text-center">
-                  <p className="text-sm font-medium text-stone-400">로그인이 필요합니다.</p>
+                  <p className="text-sm font-medium text-muted-foreground">로그인이 필요합니다.</p>
                 </div>
               ) : myRow == null ? (
                 <div className="ple-login-callout rounded-xl px-5 py-6 text-center">
-                  <p className="text-sm font-medium leading-relaxed text-stone-400">
+                  <p className="text-sm font-medium leading-relaxed text-muted-foreground">
                     아직 채점된 예측이 없습니다.
                     <br />
                     PLE 페이지에서 예측하고 결과가 나오면 순위에 반영됩니다.

@@ -156,7 +156,7 @@ export function SnsLoginButtons() {
     <div className="mt-6">
       <div className="flex items-center gap-3">
         <span className="h-px flex-1 bg-stone-300/70 dark:bg-stone-700/70" />
-        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
           SNS 로그인
         </span>
         <span className="h-px flex-1 bg-stone-300/70 dark:bg-stone-700/70" />
@@ -169,7 +169,7 @@ export function SnsLoginButtons() {
             type="button"
             aria-label={label}
             onClick={functionalHandlers[key] ?? (() => onClick?.(key))}
-            className="flex size-14 items-center justify-center overflow-hidden rounded-full border border-stone-300/80 dark:border-stone-700/80 shadow-md shadow-black/10 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
+            className="flex size-14 items-center justify-center overflow-hidden rounded-full border border-stone-300/80 dark:border-stone-700/80 transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400"
           >
             <Icon />
           </button>

@@ -164,7 +164,7 @@ function CompetitorProfileHeader({
           </div>
 
           {members.length > 1 ? (
-            <p className="mt-1.5 text-xs font-medium leading-relaxed text-stone-400">
+            <p className="mt-1.5 text-xs font-medium leading-relaxed text-muted-foreground">
               멤버 {members.join(" · ")}
             </p>
           ) : null}
@@ -221,7 +221,7 @@ function MatchRecordCard({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md border border-stone-200/60 dark:border-stone-700/60 bg-stone-100/50 dark:bg-stone-900/50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-stone-400">
+            <span className="rounded-md border border-stone-200/60 dark:border-stone-700/60 bg-stone-100/50 dark:bg-stone-900/50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
               {match.format}
             </span>
             {isTitle ? (
@@ -267,7 +267,7 @@ function MatchRecordCard({
           ) : null}
 
           {match.winnerName ? (
-            <p className="text-xs font-medium text-stone-400">
+            <p className="text-xs font-medium text-muted-foreground">
               승자 <span className="font-semibold text-emerald-200">{match.winnerName}</span>
             </p>
           ) : null}
@@ -401,7 +401,7 @@ export function CompetitorRecordView({
             <h2 className="text-sm font-extrabold text-stone-900 dark:text-stone-50">
               역대 벨트 획득
             </h2>
-            <p className="mt-0.5 text-xs font-medium text-stone-400">
+            <p className="mt-0.5 text-xs font-medium text-muted-foreground">
               벨트 {titleHistory.length}회 · 경기 {profile.matches.length}건
               {titleSpan ? ` · ${titleSpan}` : ""}
             </p>
@@ -415,7 +415,7 @@ export function CompetitorRecordView({
         ) : (
           <div className="mt-4 space-y-4">
             <div className="rounded-xl border border-brand-800/40 bg-stone-950/20 p-3">
-              <p className="text-xs font-bold text-stone-400">벨트별 획득</p>
+              <p className="text-xs font-bold text-muted-foreground">벨트별 획득</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {titleBeltCounts.map(([belt, count]) => (
                   <span
@@ -439,7 +439,7 @@ export function CompetitorRecordView({
                 aria-controls="title-acquisition-history"
                 className="flex w-full items-center justify-between gap-2 rounded-lg text-left transition-colors hover:bg-stone-950/30"
               >
-                <span className="text-xs font-bold text-stone-400">
+                <span className="text-xs font-bold text-muted-foreground">
                   커리어 연대표
                   <span className="ml-1.5 font-semibold text-stone-500">
                     ({titleHistory.length})
@@ -492,7 +492,9 @@ export function CompetitorRecordView({
                                   {e.label}
                                 </span>
                               </span>
-                              <span className="text-xs font-medium text-stone-400">{e.at}</span>
+                              <span className="text-xs font-medium text-muted-foreground">
+                                {e.at}
+                              </span>
                             </div>
                             {e.on ? (
                               <div className="mt-0.5 text-[11px] font-medium text-stone-500">
@@ -515,7 +517,7 @@ export function CompetitorRecordView({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             <h2 className="text-sm font-extrabold text-stone-900 dark:text-stone-50">요약</h2>
-            <p className="mt-0.5 text-xs font-medium text-stone-400">
+            <p className="mt-0.5 text-xs font-medium text-muted-foreground">
               승률은 (승 / (승+패)) 기준입니다. (무효/대기는 제외)
             </p>
           </div>
@@ -530,7 +532,7 @@ export function CompetitorRecordView({
 
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-6">
           <div className="rounded-xl border border-stone-200/70 dark:border-stone-700/70 bg-stone-100/30 dark:bg-stone-950/30 px-3 py-2">
-            <div className="text-[11px] font-bold text-stone-400">총</div>
+            <div className="text-[11px] font-bold text-muted-foreground">총</div>
             <div className="text-sm font-extrabold text-stone-800 dark:text-stone-50">
               {profile.summary.total}
             </div>
@@ -548,13 +550,13 @@ export function CompetitorRecordView({
             <div className="text-sm font-extrabold text-brand-200">{profile.summary.noContest}</div>
           </div>
           <div className="rounded-xl border border-stone-200/70 dark:border-stone-700/70 bg-stone-100/30 dark:bg-stone-950/30 px-3 py-2">
-            <div className="text-[11px] font-bold text-stone-400">대기</div>
+            <div className="text-[11px] font-bold text-muted-foreground">대기</div>
             <div className="text-sm font-extrabold text-stone-800 dark:text-stone-50">
               {profile.summary.pending}
             </div>
           </div>
           <div className="rounded-xl border border-stone-200/70 dark:border-stone-700/70 bg-stone-100/30 dark:bg-stone-950/30 px-3 py-2">
-            <div className="text-[11px] font-bold text-stone-400">챔피언 출전</div>
+            <div className="text-[11px] font-bold text-muted-foreground">챔피언 출전</div>
             <div className="text-sm font-extrabold text-stone-800 dark:text-stone-50">
               {profile.summary.championAppearances}
             </div>
@@ -563,19 +565,19 @@ export function CompetitorRecordView({
 
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <div className="rounded-xl border border-stone-200/70 dark:border-stone-700/70 bg-stone-100/30 dark:bg-stone-950/30 px-3 py-2">
-            <div className="text-[11px] font-bold text-stone-400">Singles</div>
+            <div className="text-[11px] font-bold text-muted-foreground">Singles</div>
             <div className="text-sm font-extrabold text-stone-800 dark:text-stone-50">
               {profile.summary.singlesTotal}{" "}
-              <span className="text-xs font-semibold text-stone-400">
+              <span className="text-xs font-semibold text-muted-foreground">
                 (필터 결과: {singles.length})
               </span>
             </div>
           </div>
           <div className="rounded-xl border border-stone-200/70 dark:border-stone-700/70 bg-stone-100/30 dark:bg-stone-950/30 px-3 py-2">
-            <div className="text-[11px] font-bold text-stone-400">Multi</div>
+            <div className="text-[11px] font-bold text-muted-foreground">Multi</div>
             <div className="text-sm font-extrabold text-stone-800 dark:text-stone-50">
               {profile.summary.multiTotal}{" "}
-              <span className="text-xs font-semibold text-stone-400">
+              <span className="text-xs font-semibold text-muted-foreground">
                 (필터 결과: {multi.length})
               </span>
             </div>
@@ -628,7 +630,9 @@ export function CompetitorRecordView({
       <section className="rounded-2xl border border-stone-200/70 dark:border-stone-700/70 bg-stone-50/40 dark:bg-stone-950/40 p-4">
         <div className="mb-4">
           <h2 className="text-sm font-extrabold text-stone-50">경기 기록</h2>
-          <p className="mt-0.5 text-xs font-medium text-stone-400">필터 결과 {filtered.length}건</p>
+          <p className="mt-0.5 text-xs font-medium text-muted-foreground">
+            필터 결과 {filtered.length}건
+          </p>
         </div>
 
         {filtered.length === 0 ? (
@@ -643,7 +647,7 @@ export function CompetitorRecordView({
                   <span className="text-sm font-extrabold text-stone-800 dark:text-stone-100">
                     {g.pleLabel}
                   </span>
-                  <span className="rounded-md border border-stone-200/60 dark:border-stone-700/60 bg-stone-100/50 dark:bg-stone-900/50 px-2 py-0.5 text-[10px] font-bold text-stone-400">
+                  <span className="rounded-md border border-stone-200/60 dark:border-stone-700/60 bg-stone-100/50 dark:bg-stone-900/50 px-2 py-0.5 text-[10px] font-bold text-muted-foreground">
                     {g.slug}
                   </span>
                   <span className="text-xs font-medium text-stone-500">{g.items.length}경기</span>

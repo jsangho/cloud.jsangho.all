@@ -44,7 +44,7 @@ function AgentRow({
           {agentLabel(report.agent)}
         </span>
         {hasOpinion ? (
-          <span className="text-sm font-medium text-violet-700 dark:text-violet-200">
+          <span className="text-sm font-medium text-data">
             {resolvePickName(slug, matchKey, report.pick ?? "")}
           </span>
         ) : (
@@ -112,9 +112,7 @@ export function AiReportDialog({ slug, matchTitle, prediction }: AiReportDialogP
         </DialogHeader>
 
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-stone-300/60 dark:border-stone-700/60 bg-stone-100/60 dark:bg-stone-800/40 px-4 py-3">
-          <span className="text-base font-bold text-violet-700 dark:text-violet-200">
-            {prediction.pickName}
-          </span>
+          <span className="text-base font-bold text-data">{prediction.pickName}</span>
           <span className="text-sm tabular-nums text-stone-600 dark:text-stone-300">
             승률 {toPercent(prediction.winProbability)}%
           </span>

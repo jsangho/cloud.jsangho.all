@@ -81,7 +81,7 @@ export function WeatherWidget({ className }: { className?: string }) {
   if (weather.status === "loading") {
     return (
       <div
-        className={cn(pillClass, "text-stone-400", className)}
+        className={cn(pillClass, "text-muted-foreground", className)}
         aria-label="서울 날씨 불러오는 중"
       >
         <span aria-hidden>🌡️</span>

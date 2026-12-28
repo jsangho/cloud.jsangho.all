@@ -76,7 +76,7 @@ export default function HomePage() {
                     loop
                     muted
                     playsInline
-                    preload="auto"
+                    preload="metadata"
                     aria-label="KAYFABE · WWE PLE 예측 게임 인트로 영상"
                   />
                 </div>

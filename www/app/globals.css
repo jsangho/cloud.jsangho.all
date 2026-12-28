@@ -569,19 +569,6 @@
     transform: translateY(-1px);
   }
 
-  .wwe-ticker-track {
-    animation: wwe-ticker-scroll 42s linear infinite;
-  }
-
-  @keyframes wwe-ticker-scroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
   .ple-month-badge {
     display: inline-flex;
     align-items: center;
@@ -611,6 +598,15 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     line-height: 1.2;
+  }
+
+  /* 맥박 둘(마감 임박 · LIVE)도 모션 줄이기에서는 멈춘다 — DESIGN §15. 색과 글자가
+     상태를 이미 말하므로 멈춰도 정보는 남는다. */
+  @media (prefers-reduced-motion: reduce) {
+    .ple-status-badge--deadline,
+    .wwe-live-badge::before {
+      animation: none !important;
+    }
   }
 
   .ple-status-badge--deadline {
@@ -1387,16 +1383,9 @@
     box-shadow: inset 2px 0 0 rgba(251, 191, 36, 0.45);
   }
 
-  .championship-card {
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
-  }
-
+  /* 그림자·들림 없음(DESIGN §6) — 호버는 경계색 하나로 말한다. */
   .championship-card:hover {
-    transform: translateY(-3px);
     border-color: rgba(251, 191, 36, 0.35);
-    box-shadow:
-      0 12px 36px -10px rgba(0, 0, 0, 0.55),
-      0 0 24px rgba(251, 191, 36, 0.12);
   }
 
   .championship-card-main {

@@ -29,7 +29,7 @@ const VERDICT_LABEL: Record<string, string> = {
 const VERDICT_CLASS: Record<string, string> = {
   needs_close: "text-stone-100 font-semibold",
   already_finished: "text-stone-500",
-  upcoming: "text-stone-400",
+  upcoming: "text-muted-foreground",
   unknown_date: "text-stone-500",
 };
 
@@ -100,7 +100,7 @@ export function EventStatusPanel() {
     <div className="rounded-xl border border-stone-300/50 dark:border-stone-700/50 bg-stone-50/70 dark:bg-stone-950/70 p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <CalendarCheck className="h-4 w-4 text-stone-400" />
+          <CalendarCheck className="h-4 w-4 text-muted-foreground" />
           <h2 className="text-sm font-semibold text-stone-100">대회 상태 점검</h2>
         </div>
         <button
@@ -113,9 +113,10 @@ export function EventStatusPanel() {
       </div>
 
       <p className="mb-4 text-[11px] text-stone-500">
-        날짜가 지났는데 <code className="text-stone-400">status</code>가 아직 닫히지 않은 대회를
-        찾습니다. 경기와 <code className="text-stone-400">finished_at</code>은 건드리지 않고
-        <code className="text-stone-400"> status</code> 한 칸만 바꿉니다.
+        날짜가 지났는데 <code className="text-muted-foreground">status</code>가 아직 닫히지 않은
+        대회를 찾습니다. 경기와 <code className="text-muted-foreground">finished_at</code>은
+        건드리지 않고
+        <code className="text-muted-foreground"> status</code> 한 칸만 바꿉니다.
       </p>
 
       {state.error && (
@@ -152,7 +153,7 @@ export function EventStatusPanel() {
                 <span
                   className={cn(
                     "w-32 shrink-0 text-right text-[10px]",
-                    VERDICT_CLASS[item.verdict] ?? "text-stone-400",
+                    VERDICT_CLASS[item.verdict] ?? "text-muted-foreground",
                   )}
                 >
                   {VERDICT_LABEL[item.verdict] ?? item.verdict}
@@ -162,7 +163,7 @@ export function EventStatusPanel() {
           </ul>
 
           <div className="mt-5 flex flex-col gap-3 border-t border-stone-800 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-[11px] text-stone-400">
+            <div className="text-[11px] text-muted-foreground">
               <p>
                 기준일(UTC) <span className="tabular-nums text-stone-200">{state.drift.today}</span>{" "}
                 · 대회{" "}

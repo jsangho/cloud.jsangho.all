@@ -52,7 +52,7 @@ export function LeaderboardPreview({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "rankings-panel ple-section-glow rounded-2xl p-5 sm:rounded-3xl sm:p-6",
+        "rankings-panel ple-section-glow rounded-2xl p-5 sm:rounded-2xl sm:p-6",
         className,
       )}
     >
@@ -73,14 +73,16 @@ export function LeaderboardPreview({ className }: { className?: string }) {
       </div>
 
       {!isReady || state.loading ? (
-        <div className="flex items-center justify-center gap-2 py-8 text-sm text-stone-400">
+        <div className="flex items-center justify-center gap-2 py-8 text-sm text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin text-brand-400/80" />
           불러오는 중…
         </div>
       ) : state.unavailable ? (
-        <p className="py-8 text-center text-sm text-stone-400">순위를 불러오지 못했습니다.</p>
+        <p className="py-8 text-center text-sm text-muted-foreground">
+          순위를 불러오지 못했습니다.
+        </p>
       ) : state.rows.length === 0 ? (
-        <p className="py-8 text-center text-sm text-stone-400">
+        <p className="py-8 text-center text-sm text-muted-foreground">
           아직 순위에 올라온 유저가 없습니다.
         </p>
       ) : (

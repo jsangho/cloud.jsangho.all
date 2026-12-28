@@ -222,7 +222,7 @@ function MatchResultRow({
       )}
 
       {canEdit && pick && (
-        <p className="mt-2 text-xs text-stone-400">
+        <p className="mt-2 text-xs text-muted-foreground">
           선택: <span className="text-stone-800 dark:text-stone-200">{pick.name}</span>
         </p>
       )}
@@ -393,7 +393,7 @@ export function PleResultsBoard({ slug }: PleResultsBoardProps) {
       {!loading && (
         <>
           {canEdit && (
-            <p className="text-sm text-stone-400">
+            <p className="text-sm text-muted-foreground">
               모든 경기의 승자를 고른 뒤 맨 아래 「결과 일괄 등록」을 눌러 주세요. 확정 전까지
               언제든지 변경할 수 있습니다.
             </p>
@@ -420,7 +420,7 @@ export function PleResultsBoard({ slug }: PleResultsBoardProps) {
           {canEdit && (
             <div className="sticky bottom-0 z-20 border-t border-stone-200/80 dark:border-stone-700/80 bg-white/95 dark:bg-stone-900/95 py-4 backdrop-blur-md">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-center text-sm text-stone-400 sm:text-left">
+                <p className="text-center text-sm text-muted-foreground sm:text-left">
                   선택{" "}
                   <span className="font-semibold tabular-nums text-stone-700 dark:text-stone-200">
                     {draftCount}/{matches.length}

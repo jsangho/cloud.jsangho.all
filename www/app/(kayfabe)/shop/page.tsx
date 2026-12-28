@@ -63,7 +63,7 @@ function WalletStrip({ wallet }: { wallet: Wallet }) {
   ];
 
   return (
-    <div className="rankings-panel mb-6 grid grid-cols-3 gap-2 rounded-2xl px-4 py-4 sm:rounded-3xl sm:px-6">
+    <div className="rankings-panel mb-6 grid grid-cols-3 gap-2 rounded-2xl px-4 py-4 sm:rounded-2xl sm:px-6">
       {cells.map((cell) => (
         <div key={cell.label} className="text-center">
           <p className="text-[11px] font-bold uppercase tracking-wider text-stone-500">
@@ -128,7 +128,7 @@ function ItemCard({
         className={cn(
           "mt-auto inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-semibold transition",
           owned || disabled
-            ? "cursor-not-allowed border border-stone-300/70 dark:border-stone-700/70 text-stone-400"
+            ? "cursor-not-allowed border border-stone-300/70 dark:border-stone-700/70 text-muted-foreground"
             : "bg-brand-500 text-stone-950 hover:bg-brand-400",
         )}
       >
@@ -290,7 +290,7 @@ export default function ShopPage() {
           <h1 className="font-kr-hero relative z-10 text-2xl text-stone-900 dark:text-white sm:text-3xl md:text-4xl">
             상점
           </h1>
-          <p className="relative z-10 mx-auto mt-3 max-w-lg text-sm font-medium leading-relaxed text-stone-400 sm:text-base">
+          <p className="relative z-10 mx-auto mt-3 max-w-lg text-sm font-medium leading-relaxed text-muted-foreground sm:text-base">
             예측으로 모은{" "}
             <span className="font-semibold text-stone-700 dark:text-stone-200">포인트</span>를
             아이템으로 교환하세요.
@@ -314,18 +314,18 @@ export default function ShopPage() {
         )}
 
         {!isReady || loading ? (
-          <div className="rankings-panel flex items-center justify-center gap-2 rounded-2xl px-4 py-16 text-sm text-stone-400 sm:rounded-3xl">
+          <div className="rankings-panel flex items-center justify-center gap-2 rounded-2xl px-4 py-16 text-sm text-muted-foreground sm:rounded-2xl">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
             불러오는 중…
           </div>
         ) : unavailable ? (
-          <div className="rankings-panel rounded-2xl px-4 py-16 text-center text-sm text-stone-400 sm:rounded-3xl">
+          <div className="rankings-panel rounded-2xl px-4 py-16 text-center text-sm text-muted-foreground sm:rounded-2xl">
             상점 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.
           </div>
         ) : items.length === 0 ? (
-          <div className="rankings-panel ple-section-glow flex flex-col items-center gap-3 rounded-2xl px-4 py-16 text-center sm:rounded-3xl">
+          <div className="rankings-panel ple-section-glow flex flex-col items-center gap-3 rounded-2xl px-4 py-16 text-center sm:rounded-2xl">
             <ShoppingBag className="h-8 w-8 text-brand-400/80" aria-hidden />
-            <p className="text-sm font-medium text-stone-400">
+            <p className="text-sm font-medium text-muted-foreground">
               판매 중인 상품이 아직 없습니다. 준비되면 이곳에 표시됩니다.
             </p>
           </div>
@@ -354,7 +354,7 @@ export default function ShopPage() {
             <h2 className="mb-2 text-sm font-bold tracking-tight text-stone-700 dark:text-stone-200">
               보유 아이템
             </h2>
-            <ul className="rankings-panel rounded-2xl px-4 py-1 sm:rounded-3xl sm:px-6">
+            <ul className="rankings-panel rounded-2xl px-4 py-1 sm:rounded-2xl sm:px-6">
               {inventory.map((entry) => (
                 <InventoryRow
                   key={entry.id}

@@ -134,9 +134,9 @@ export function ResultVerificationPanel() {
       </div>
 
       <p className="mb-4 text-[11px] leading-relaxed text-stone-500">
-        끝난 대회(<code className="text-stone-400">finished</code>)의 승자 미기록 경기를 위키에서
-        찾습니다. <strong className="text-stone-300">모델에게 쓰기 권한은 없습니다</strong> — 읽고
-        주장만 하고, 쓸지는 서버가 인용을 대조해 판정합니다. 보류는 실패가 아닙니다.
+        끝난 대회(<code className="text-muted-foreground">finished</code>)의 승자 미기록 경기를
+        위키에서 찾습니다. <strong className="text-stone-300">모델에게 쓰기 권한은 없습니다</strong>{" "}
+        — 읽고 주장만 하고, 쓸지는 서버가 인용을 대조해 판정합니다. 보류는 실패가 아닙니다.
         <br />
         대상이 안 보이면 「대회 상태」 탭에서 지난 대회를 먼저 닫아야 할 수 있습니다.
       </p>
@@ -196,7 +196,7 @@ export function ResultVerificationPanel() {
                           </p>
                         )}
                         {outcome.value.quote && (
-                          <p className="mt-1 text-[10px] leading-relaxed text-stone-400">
+                          <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">
                             “{outcome.value.quote}”
                             {outcome.value.sourceTitle && (
                               <span className="text-stone-600"> — {outcome.value.sourceTitle}</span>
@@ -220,7 +220,7 @@ export function ResultVerificationPanel() {
           </ul>
 
           <div className="mt-5 flex flex-col gap-3 border-t border-stone-800 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-[11px] text-stone-400">
+            <div className="text-[11px] text-muted-foreground">
               <p>
                 선택{" "}
                 <span className="font-semibold tabular-nums text-stone-200">
@@ -235,7 +235,7 @@ export function ResultVerificationPanel() {
             </div>
 
             <div className="flex shrink-0 items-center gap-3">
-              <label className="flex items-center gap-1.5 text-[11px] text-stone-400">
+              <label className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
                 <input
                   type="checkbox"
                   checked={state.apply}

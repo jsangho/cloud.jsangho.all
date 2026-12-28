@@ -182,7 +182,7 @@ export function LoginForm() {
     <main className="relative min-h-[calc(100dvh-5.5rem)] w-full min-w-0 overflow-x-hidden bg-stone-50 dark:bg-stone-900 text-stone-900 dark:text-stone-100">
       <LoginBackdrop />
       <section className="relative z-10 flex min-h-[calc(100dvh-5.5rem)] items-center justify-center px-4 py-10">
-        <div className="w-full max-w-[460px] rounded-3xl border border-stone-300/70 dark:border-stone-700/70 bg-stone-50/80 dark:bg-stone-950/58 p-6 shadow-2xl shadow-black/35 backdrop-blur-xl sm:p-8">
+        <div className="w-full max-w-[460px] rounded-2xl border border-stone-300/70 dark:border-stone-700/70 bg-stone-50/80 dark:bg-stone-950/58 p-6 backdrop-blur-xl sm:p-8">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-stone-500">
               KayFabe
@@ -190,7 +190,7 @@ export function LoginForm() {
             <h1 className="mt-3 text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
               {isSignup ? "회원가입" : "로그인"}
             </h1>
-            <p className="mt-2 text-sm text-stone-400">
+            <p className="mt-2 text-sm text-muted-foreground">
               {isSignup
                 ? "계정을 만들고 WWE PLE 예측에 참여하세요."
                 : "계정으로 접속해 예측 기록을 이어가세요."}
@@ -287,7 +287,7 @@ export function LoginForm() {
             <button
               type="submit"
               disabled={state.isSubmitting}
-              className="mt-2 h-12 w-full rounded-2xl border border-stone-500/40 bg-stone-200 text-sm font-bold text-stone-950 shadow-lg shadow-black/20 transition-colors hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950"
+              className="mt-2 h-12 w-full rounded-2xl border border-stone-500/40 bg-stone-200 text-sm font-bold text-stone-950 transition-colors hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950"
             >
               {state.isSubmitting ? "전송 중..." : isSignup ? "회원가입" : "로그인"}
             </button>

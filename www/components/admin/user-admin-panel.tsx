@@ -85,7 +85,7 @@ export function UserAdminPanel() {
     <div className="rounded-xl border border-stone-300/50 dark:border-stone-700/50 bg-stone-50/70 dark:bg-stone-950/70 p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Users className="h-4 w-4 text-stone-400" />
+          <Users className="h-4 w-4 text-muted-foreground" />
           <h2 className="text-sm font-semibold text-stone-100">사용자</h2>
           <span className="rounded-full bg-stone-700 px-1.5 py-0.5 text-[10px] text-stone-300">
             관리자 {state.admins}

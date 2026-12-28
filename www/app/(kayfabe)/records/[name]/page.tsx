@@ -75,7 +75,7 @@ export default function RecordDetailPage() {
         <header className="mb-6">
           <Link
             href="/records"
-            className="text-sm font-semibold text-stone-400 transition-colors hover:text-brand-200/90"
+            className="text-sm font-semibold text-muted-foreground transition-colors hover:text-brand-200/90"
           >
             ← 선수 목록
           </Link>
