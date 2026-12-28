@@ -43,6 +43,37 @@ def enforce_glossary(text: str, glossary: dict[str, str]) -> str:
     return text
 
 
+#: 번역에서 철자 그대로 남아야 하는 단체·쇼 약칭. 2026-12-28 실측: `AEW` → 「AEK」.
+PROTECTED_ACRONYMS: tuple[str, ...] = (
+    "WWE",
+    "AEW",
+    "NXT",
+    "TNA",
+    "ROH",
+    "NJPW",
+    "AAA",
+    "CMLL",
+    "TKO",
+    "ECW",
+    "WCW",
+    "PLE",
+)
+
+_ACRONYM = re.compile(
+    r"(?<![A-Za-z0-9])(" + "|".join(PROTECTED_ACRONYMS) + r")(?![A-Za-z0-9])"
+)
+
+
+def keeps_acronyms(source: str, translated: str) -> bool:
+    """원문의 단체·쇼 약칭이 번역에 **같은 횟수 이상** 그대로 있는가."""
+    found = _ACRONYM.findall(translated)
+    for acronym in _ACRONYM.findall(source):
+        if acronym not in found:
+            return False
+        found.remove(acronym)
+    return True
+
+
 # `월/일/연`은 어디서나, 연도 없는 `월/일`은 괄호로 싸였을 때만 날짜로 본다 —
 # 리포트 제목은 `(12/25)`로 쓰고, 괄호 밖의 `10/10`은 점수일 때가 많다.
 # `24/7`·`50/50`은 월 범위에서 걸러진다.
