@@ -107,6 +107,10 @@ _MONTHS = {
 _MEMBERS_IN_PARENS = re.compile(r"^\((.*)\)$")
 _MEMBER_SPLIT = re.compile(r"\s*,\s*|\s+and\s+", re.IGNORECASE)
 
+#: 사진 설명 꼬리. 두 사람 중 한 명만 사진이 있으면 위키가 이름 뒤에 붙인다 —
+#: `Alexa Bliss (pictured) and Tatum Paxley` (개정본 1393208738). 이름이 아니다.
+_PICTURED = re.compile(r"\s*\(pictured\)", re.IGNORECASE)
+
 #: 공석. 사람 이름이 아니므로 챔피언으로 읽지 않는다.
 _VACANT = re.compile(r"^'*vacant'*$", re.IGNORECASE)
 
@@ -222,6 +226,7 @@ def _clean(text: str) -> str:
     """
     text = _SMALL.sub(r"\1", text)
     text = _TEMPLATE.sub("", text)
+    text = _PICTURED.sub("", text)
     text = _BR.sub("\n", text)
     text = _TAG.sub("", text)
     return "\n".join(
