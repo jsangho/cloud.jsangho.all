@@ -275,3 +275,37 @@ class TestEdges:
         """`vs.`가 없으면 대진이 아니다. 한 칸짜리 카드를 만들지 않는다."""
         text = "{{Pro wrestling results table\n|match1 = Battle royal\n}}"
         assert parse_results_tables(text)[0].matches[0].is_card is False
+
+
+class TestDuration:
+    """`timeN` → 초. 결과 표의 경기 시간 칸이다."""
+
+    def test_minutes_and_hours(self) -> None:
+        from kayfabe.domain.services.ple_card_parser import parse_duration
+
+        assert parse_duration("13:35") == 815
+        assert parse_duration("1:07:00") == 4020
+        assert parse_duration("7:30<ref>x</ref>") == 450
+
+    def test_not_a_clock_is_none(self) -> None:
+        from kayfabe.domain.services.ple_card_parser import parse_duration
+
+        assert parse_duration("") is None
+        assert parse_duration("—") is None
+        assert parse_duration("N/A") is None
+        assert parse_duration("5:75") is None
+
+    def test_results_table_carries_time(self) -> None:
+        from kayfabe.domain.services.ple_card_parser import parse_results_tables
+
+        text = (
+            "{{Pro wrestling results table\n"
+            "|match1 = Liv Morgan (c) defeated Iyo Sky by pinfall\n"
+            "|stip1 = Singles match\n"
+            "|time1 = 13:35\n"
+            "|match2 = Gunther defeated Nick Aldis by submission\n"
+            "|stip2 = Singles match\n"
+            "}}"
+        )
+        (table,) = parse_results_tables(text)
+        assert [m.duration_seconds for m in table.matches] == [815, None]
