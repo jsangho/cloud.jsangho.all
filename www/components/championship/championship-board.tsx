@@ -54,6 +54,11 @@ function ChampionNameLink({ name }: { name: string }) {
 }
 
 function ChampionNames({ reign, tier }: { reign: TitleReign; tier: ChampionshipTier }) {
+  // 공석은 챔피언 없는 재위다 — 서버가 빈 목록으로 준다. "—"는 데이터가 빠진 것처럼 읽힌다.
+  if (reign.champions.length === 0) {
+    return <span className="block text-muted-foreground">공석</span>;
+  }
+
   const isTag = tier === "tag" && reign.champions.length > 1;
 
   if (isTag) {
@@ -75,7 +80,7 @@ function ChampionNames({ reign, tier }: { reign: TitleReign; tier: ChampionshipT
 
   return (
     <span className="block">
-      <ChampionNameLink name={reign.champions[0] ?? "—"} />
+      <ChampionNameLink name={reign.champions[0]} />
     </span>
   );
 }
@@ -152,6 +157,7 @@ function TitleCard({
 
         <p className="mt-2 text-[11px] font-medium text-stone-500 sm:text-xs">
           {formatChampionshipDate(reign.wonAt)}
+          {reign.champions.length === 0 ? "부터 공석" : null}
           {reign.wonEvent ? <span className="text-stone-600"> · {reign.wonEvent}</span> : null}
         </p>
       </div>

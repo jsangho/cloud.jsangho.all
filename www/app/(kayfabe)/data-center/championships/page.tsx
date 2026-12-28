@@ -93,6 +93,9 @@ export default function DataCenterChampionshipsPage() {
                             {title.beltName}
                           </span>
                           <span className="text-sm text-brand-link">
+                            {title.champions.length === 0 && (
+                              <span className="text-muted-foreground">공석</span>
+                            )}
                             {title.champions.map((name, index) => (
                               <span key={name}>
                                 {index > 0 && " & "}

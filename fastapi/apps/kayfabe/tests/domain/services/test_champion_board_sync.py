@@ -161,6 +161,83 @@ class TestUpdates:
         assert plan.updated[0].after.won_event is None
 
 
+class TestBlanksAndVacancy:
+    """빈 대회 칸 채우기 · 공석."""
+
+    def test_blank_won_event_is_filled_on_the_same_reign(self) -> None:
+        baseline = (
+            TitleReign(
+                belt_name="WWE ID Championship",
+                champions=("Max Abrams",),
+                team_name=None,
+                won_at="2026-06-26",
+                won_event=None,
+            ),
+        )
+        wiki = (
+            WikiChampionRow(
+                belt_name="WWE ID Championship",
+                champions=("Max Abrams",),
+                team_name=None,
+                won_at="2026-06-26",
+                won_event="The ID Showcase (Nightmare Factory)",
+            ),
+        )
+        plan = _plan(baseline=baseline, wiki=wiki)
+
+        assert plan.updated[0].after.won_event == "The ID Showcase (Nightmare Factory)"
+        assert plan.updated[0].after.champions == ("Max Abrams",)
+
+    def test_existing_won_event_is_not_overwritten_on_the_same_reign(self) -> None:
+        baseline = (
+            TitleReign(
+                belt_name="WWE ID Championship",
+                champions=("Max Abrams",),
+                team_name=None,
+                won_at="2026-06-26",
+                won_event="The ID Showcase",
+            ),
+        )
+        wiki = (
+            WikiChampionRow(
+                belt_name="WWE ID Championship",
+                champions=("Max Abrams",),
+                team_name=None,
+                won_at="2026-06-26",
+                won_event="Something Else",
+            ),
+        )
+        plan = _plan(baseline=baseline, wiki=wiki)
+
+        assert plan.updated == ()
+        assert plan.reigns[0].won_event == "The ID Showcase"
+
+    def test_vacancy_replaces_the_old_champion(self) -> None:
+        baseline = (
+            TitleReign(
+                belt_name="Women's Intercontinental Championship",
+                champions=("Raquel Rodriguez",),
+                team_name=None,
+                won_at="2026-07-27",
+                won_event="Raw",
+            ),
+        )
+        wiki = (
+            WikiChampionRow(
+                belt_name="WWE Women's Intercontinental Championship",
+                champions=(),
+                team_name=None,
+                won_at="2026-12-21",
+            ),
+        )
+        plan = _plan(baseline=baseline, wiki=wiki)
+
+        (update,) = plan.updated
+        assert update.after.champions == ()
+        assert update.after.won_at == "2026-12-21"
+        assert update.after.won_event is None
+
+
 class TestGates:
     """고치지 않고 알리기만 하는 경우."""
 

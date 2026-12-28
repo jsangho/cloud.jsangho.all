@@ -16,6 +16,8 @@ PLE는 `apply_results`의 기준일 관문이 건너뛴다 — 위키가 이미 
   줄을 갈아 끼우면 보드 순서와 `won_event`가 이유 없이 흔들린다.
 - **바뀐 줄의 `won_event`는 위키가 준 것으로 덮는다**(못 뽑았으면 비운다). 옛 대회명을
   남기면 보드가 `Chad Gable · 8/02 · Raw`처럼 **두 사실을 섞은 거짓**을 말한다.
+- **같은 재위라도 비어 있던 `won_event`는 채운다.** 덮어쓰지는 않는다 — 빈 칸만.
+- **공석은 챔피언이 없는 재위다**(`champions=()`). 획득일 자리에 공석이 된 날이 온다.
 - **위키에 없는 벨트는 지우지 않는다.** 폐지인지 문서 누락인지 표가 말해 주지 않으므로
   `missing_on_wiki`로 알리고 사람이 정한다 — Speed 벨트 둘이 그렇게 걸려 폐지로 확인돼
   카탈로그에서 지워졌다(2026-09-29).
@@ -110,6 +112,21 @@ def plan_wiki_sync(
             continue
 
         if _same_reign(reign, row):
+            if reign.won_event is None and row.won_event is not None:
+                # 같은 재위인데 대회 칸만 비어 있었다 — **빈 칸만 채운다.** 이미 있는
+                # 값을 위키 문장에서 뽑은 값으로 갈아 끼우지는 않는다(위 독스트링).
+                after = TitleReign(
+                    belt_name=reign.belt_name,
+                    champions=reign.champions,
+                    team_name=reign.team_name,
+                    won_at=reign.won_at,
+                    won_event=row.won_event,
+                )
+                reigns.append(after)
+                updated.append(
+                    BoardUpdate(belt_name=reign.belt_name, before=reign, after=after)
+                )
+                continue
             unchanged.append(reign.belt_name)
             reigns.append(reign)
             continue

@@ -17,7 +17,8 @@
 3. 획득일은 **처음 만난 날짜 칸** — Evolve의 `Days rec.`가 다른 날짜를 들고 뒤에 온다
 4. Notes에서 대회명을 뽑되 `Night 2` 같은 꼬리를 뗀다
 5. `a ... event`는 설명이라 꼬리를 떼지만 `Sunday Night's Main Event`는 이름이다
-6. 주최자 소유격(`The Nightmare Factory's event, ...`)은 대회명으로 적지 않는다
+6. 주최자 소유격(`The Nightmare Factory's event, X`)은 대회명이 아니다 — 쉼표 뒤 `X`를
+   대회로, 주최자를 괄호로 적는다(인디 단체 대회라는 것이 정보다)
 7. 헤더·범례·테두리는 행이 되지 않는다
 
 실행:
@@ -232,12 +233,12 @@ class TestWonEvent:
             _row(_EVOLVE_TABLE, "WWE Evolve Men's Championship").won_event == "Evolve"
         )
 
-    def test_organizer_possessive_is_not_an_event(self) -> None:
+    def test_organizer_possessive_points_to_the_event_after_the_comma(self) -> None:
         """정작 대회명(`The ID Showcase`)은 쉼표 뒤에 있다. 앞을 집으면 주최자를 적는다."""
         row = _row(_ID_TABLE, "WWE ID Championship")
 
         assert row.champions == ("Max Abrams",)
-        assert row.won_event is None
+        assert row.won_event == "The ID Showcase (Nightmare Factory)"
 
 
 class TestUnreadableRows:
@@ -252,7 +253,7 @@ class TestUnreadableRows:
             "World Tag Team Championship",
         ]
 
-    def test_vacant_is_not_a_champion(self) -> None:
+    def test_vacant_without_a_date_is_not_a_row(self) -> None:
         vacant = """
     {| class=wikitable
     |-
@@ -317,3 +318,23 @@ class TestUnreadableRows:
     """
         (parsed,) = parse_champion_table(row)
         assert parsed.won_event == "TLC: Tables, Ladders & Chairs"
+
+    def test_vacant_with_a_date_is_a_row_without_champions(self) -> None:
+        # 개정본 1393208738의 실제 행 — Iyo Sky 반납 뒤 공석.
+        vacant = """
+    {| class=wikitable
+    |-
+    | WWE Women's Intercontinental Championship
+    | 
+    | Vacant
+    | —
+    | December 21, 2026
+    | —
+    | Washington, D.C.
+    | align=left | Iyo Sky relinquished the title on Raw as she was ruled out of action.
+    |}
+    """
+        (row,) = parse_champion_table(vacant)
+        assert row.champions == ()
+        assert row.won_at == "2026-12-21"
+        assert row.won_event is None

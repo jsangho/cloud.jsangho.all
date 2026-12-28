@@ -122,6 +122,9 @@ export default function BeltDetailPage() {
             ) : (
               <div className="rounded-xl border border-border bg-card p-4">
                 <p className="text-lg text-brand-link">
+                  {current.reign.champions.length === 0 && (
+                    <span className="text-muted-foreground">공석</span>
+                  )}
                   {current.reign.champions.map((name, index) => (
                     <span key={name}>
                       {index > 0 && " & "}
@@ -139,6 +142,7 @@ export default function BeltDetailPage() {
                 )}
                 <p className="mt-2 text-xs tabular-nums text-muted-foreground">
                   {formatChampionshipDate(current.reign.wonAt)}
+                  {current.reign.champions.length === 0 && "부터 공석"}
                   {current.reign.wonEvent && ` · ${current.reign.wonEvent}`}
                 </p>
               </div>
