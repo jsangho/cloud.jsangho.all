@@ -1,0 +1,34 @@
+"""레슬링 매체 RSS 헤드라인 — 주목도 급상승 옆에 「왜 떴나」를 보여 주는 재료.
+
+**제목·출처·링크·발행 시각만** 둔다. 본문은 받지도 저장하지도 않는다 — 화면은 제목을
+보여 주고 원문으로 보낼 뿐이다. 예측 코퍼스(`prediction_knowledge_*`)와는 별개 표다:
+여기 들어온 것은 근거 문서가 아니라 링크 목록이다.
+
+`url`이 유일하다 — 같은 기사를 다시 받으면 건너뛴다.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime
+
+from sqlalchemy import DateTime, String, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+from core.matrix.grid_oracle_database_manager import Base
+
+
+class WrestlingHeadlineModel(Base):
+    __tablename__ = "wrestling_headlines"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    #: 매체 도메인(`www.fightful.com`).
+    source: Mapped[str] = mapped_column(String(80), nullable=False)
+    title: Mapped[str] = mapped_column(String(500), nullable=False)
+    url: Mapped[str] = mapped_column(String(1000), nullable=False, unique=True)
+    #: 피드가 밝힌 발행 시각(UTC). 화면의 「그 주」는 이 값으로 자른다.
+    published_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, index=True
+    )
+    collected_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )

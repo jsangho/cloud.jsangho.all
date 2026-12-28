@@ -402,12 +402,34 @@ export function fetchWrestlerPageviews(name: string): Promise<WrestlerPageviews 
   return getJson<WrestlerPageviews>(`/wrestlers/${encodeURIComponent(name)}/pageviews`);
 }
 
+/** 그 주에 우리 DB에 남은 일 — 타이틀 변동·PLE. 없는 주가 많고 그게 정상이다. */
+export type RiserTag = {
+  kind: "title_won" | "title_lost" | "ple_win" | "ple_match";
+  label: string;
+  /** ISO 날짜 */
+  on: string;
+};
+
+/** 그 주 허용 매체 RSS 헤드라인 중 제목에 선수 이름이 있는 것. */
+export type RiserHeadline = {
+  /** 매체 도메인(`www.fightful.com`) */
+  source: string;
+  title: string;
+  url: string;
+  /** ISO 시각(UTC) */
+  publishedAt: string;
+};
+
 export type PageviewRiser = {
   wrestlerName: string;
   currentViews: number;
   previousViews: number;
   /** `currentViews / previousViews` — 2.0이면 두 배. */
   ratio: number;
+  /** 옛 서버는 안 준다 — 없으면 빈 목록으로 읽는다. */
+  tags?: RiserTag[];
+  /** 최신순 최대 셋. */
+  headlines?: RiserHeadline[];
 };
 
 export type PageviewRisers = {

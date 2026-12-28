@@ -9,13 +9,17 @@ from kayfabe.app.dtos.wiki_pageviews_dto import (
     PageviewPointResponse,
     PageviewRiserResponse,
     PageviewRisersResponse,
+    RiserHeadlineResponse,
+    RiserTagResponse,
     WrestlerPageviewsResponse,
 )
 from kayfabe.app.ports.input.wiki_pageviews_use_case import WikiPageviewsUseCase
+from kayfabe.app.ports.output.riser_evidence_repository import RiserEvidenceRepository
 from kayfabe.app.ports.output.wiki_pageview_read_repository import (
     WikiPageviewReadRepository,
 )
 from kayfabe.domain.services.pageview_trend import WEEK_DAYS, rank_risers, week_windows
+from kayfabe.domain.services.riser_reasons import headlines_for, tags_for
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -29,9 +33,12 @@ class WikiPageviewsInteractor(WikiPageviewsUseCase):
         self,
         *,
         repository: WikiPageviewReadRepository,
+        evidence: RiserEvidenceRepository | None = None,
         min_baseline: int = MIN_BASELINE_WEEKLY_VIEWS,
     ) -> None:
         self._repository = repository
+        #: 없으면 급상승에 근거를 붙이지 않는다(꼬리표·헤드라인 빈 목록).
+        self._evidence = evidence
         self._min_baseline = min_baseline
 
     async def get_wrestler_pageviews(
@@ -89,6 +96,14 @@ class WikiPageviewsInteractor(WikiPageviewsUseCase):
         risers, compared = rank_risers(
             current, previous, min_baseline=self._min_baseline, limit=limit
         )
+        # 근거는 **오른 주(current)** 안에서만 찾는다 — 그 앞 주 일은 이번 급등의
+        # 원인이라고 말할 수 없다.
+        changes, appearances, headlines = [], [], []
+        if self._evidence is not None and risers:
+            start, end = windows.current_start, windows.current_end
+            changes = await self._evidence.title_changes_between(start, end)
+            appearances = await self._evidence.ple_appearances_between(start, end)
+            headlines = await self._evidence.headlines_between(start, end)
         return PageviewRisersResponse(
             current_start=windows.current_start.isoformat(),
             current_end=windows.current_end.isoformat(),
@@ -102,6 +117,25 @@ class WikiPageviewsInteractor(WikiPageviewsUseCase):
                     current_views=r.current_views,
                     previous_views=r.previous_views,
                     ratio=round(r.ratio, 3),
+                    tags=[
+                        RiserTagResponse(
+                            kind=t.kind, label=t.label, on=t.on.isoformat()
+                        )
+                        for t in tags_for(
+                            r.wrestler_name,
+                            title_changes=changes,
+                            appearances=appearances,
+                        )
+                    ],
+                    headlines=[
+                        RiserHeadlineResponse(
+                            source=h.source,
+                            title=h.title,
+                            url=h.url,
+                            published_at=h.published_at.isoformat(),
+                        )
+                        for h in headlines_for(r.wrestler_name, headlines)
+                    ],
                 )
                 for r in risers
             ],

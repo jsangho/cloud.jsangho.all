@@ -86,3 +86,62 @@ async def test_risers_on_empty_table() -> None:
     assert result.risers == []
     assert result.current_end is None
     assert result.compared == 0
+
+
+class _FakeEvidence:
+    """근거 포트 가짜 — 받은 창을 기록해 「오른 주만 본다」를 확인한다."""
+
+    def __init__(self) -> None:
+        self.windows: list[tuple[date, date]] = []
+
+    async def title_changes_between(self, start: date, end: date):  # noqa: ANN201
+        from kayfabe.domain.services.riser_reasons import TitleChange
+
+        self.windows.append((start, end))
+        return [
+            TitleChange(
+                "WWE Women's Championship", "Bayley", LATEST, "Tiffany Stratton"
+            )
+        ]
+
+    async def ple_appearances_between(self, start: date, end: date):  # noqa: ANN201
+        return []
+
+    async def headlines_between(self, start: date, end: date):  # noqa: ANN201
+        from datetime import UTC, datetime
+
+        from kayfabe.domain.services.riser_reasons import Headline
+
+        return [
+            Headline(
+                "www.fightful.com",
+                "Bayley wins gold",
+                "https://f/1",
+                datetime(2026, 12, 27, tzinfo=UTC),
+            ),
+            Headline(
+                "www.fightful.com",
+                "Someone else news",
+                "https://f/2",
+                datetime(2026, 12, 26, tzinfo=UTC),
+            ),
+        ]
+
+
+@pytest.mark.asyncio
+async def test_risers_carry_tags_and_headlines_from_current_week() -> None:
+    from kayfabe.domain.services.pageview_trend import week_windows
+
+    evidence = _FakeEvidence()
+    repo = _FakeRepo({"Bayley": _series(200, 800), "Quiet": _series(200, 300)})
+    result = await WikiPageviewsInteractor(
+        repository=repo, evidence=evidence
+    ).list_risers(limit=5)
+
+    windows = week_windows(LATEST)
+    assert evidence.windows == [(windows.current_start, windows.current_end)]
+    bayley = next(r for r in result.risers if r.wrestler_name == "Bayley")
+    assert [t.kind for t in bayley.tags] == ["title_won"]
+    assert [h.title for h in bayley.headlines] == ["Bayley wins gold"]
+    quiet = next(r for r in result.risers if r.wrestler_name == "Quiet")
+    assert quiet.tags == [] and quiet.headlines == []
