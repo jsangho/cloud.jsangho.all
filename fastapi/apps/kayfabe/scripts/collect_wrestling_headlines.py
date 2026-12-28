@@ -40,7 +40,7 @@ from kayfabe.adapter.outbound.translation.llm_headline_translator import (  # no
     LlmHeadlineTranslator,
 )
 from kayfabe.domain.services.headline_classifier import classify  # noqa: E402
-from kayfabe.domain.services.riser_reasons import mentions  # noqa: E402
+from kayfabe.domain.services.headline_glossary import glossary_for  # noqa: E402
 from ontology.dependencies.groq_generation_provider import (  # noqa: E402
     get_groq_generation_use_case,
 )
@@ -97,12 +97,8 @@ async def main(*, apply: bool) -> int:
             for i in range(0, len(pending), BATCH):
                 batch = pending[i : i + BATCH]
                 titles = [title for _, title in batch]
-                # 그 묶음 제목에 나오는 이름만 용어집에 넣는다 — 230명을 다 싣지 않는다.
-                glossary = {
-                    en: ko
-                    for en, ko in known.items()
-                    if ko and any(mentions(en, t) for t in titles)
-                }
+                # 그 묶음 제목에 나오는 이름·지명만 넣는다 — 230명을 다 싣지 않는다.
+                glossary = glossary_for(titles, known)
                 result = await translator.translate(titles, glossary=glossary)
                 saved = {
                     hid: ko for (hid, _), ko in zip(batch, result, strict=True) if ko

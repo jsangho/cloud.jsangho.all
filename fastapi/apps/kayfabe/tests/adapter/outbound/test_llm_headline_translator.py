@@ -91,3 +91,12 @@ def test_number_changes_are_rejected() -> None:
     )
     assert keeps_numbers("Paige names Rhea Ripley", "페이지, 리아 리플리 지명")
     assert not keeps_numbers("Top 10 moments of 2026", "2026년 명장면")
+
+
+def test_korean_dates_still_pass_number_check() -> None:
+    from kayfabe.adapter.outbound.translation.llm_headline_translator import (
+        keeps_numbers,
+    )
+
+    assert keeps_numbers("Results 12/25/26", "결과 2026년 12월 25일")
+    assert not keeps_numbers("Results 12/25/26", "결과 2027년 12월 26일")
