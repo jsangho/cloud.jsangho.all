@@ -9,6 +9,12 @@
 - **뉴스**: 그 밖에 WWE·NXT나 명부 이름(선수·비선수)을 언급하는 제목.
 - `None`: 위 어디에도 안 걸리는 것(다른 단체, 팟캐스트 광고 등).
 
+**다른 단체가 나오면 WWE 쇼·대회 이름이 같이 있을 때만 남긴다**(2026-12-28 사용자 —
+"WWE 관련 뉴스만"). 명부 이름이나 「WWE」 한 마디로는 부족하다: 「Paige On Winning AEW
+Women's World Title」·「Former WWE Superstar Makes ROH Debut」는 WWE 소식이 아니다.
+「TNA stars to enter WWE Royal Rumble」처럼 무대가 WWE인 것만 남는다. AAA는 WWE 소유라
+다른 단체로 치지 않는다.
+
 제목만 보고 가른다 — 본문을 받지 않으므로 그게 가진 전부다.
 """
 
@@ -35,7 +41,8 @@ PLE_NAMES: tuple[tuple[str, str], ...] = (
     (r"wrestlepalooza", "Wrestlepalooza"),
     (r"bad blood", "Bad Blood"),
     (r"king (?:and|&) queen of the ring", "King & Queen of the Ring"),
-    (r"evolution", "Evolution"),
+    # 경계가 없으면 「AEW Revolution」에 걸린다.
+    (r"\bevolution\b", "Evolution"),
     (r"stand (?:and|&) deliver", "Stand & Deliver"),
     (r"vengeance day", "Vengeance Day"),
     (r"halloween havoc", "Halloween Havoc"),
@@ -59,10 +66,20 @@ _NOISE = re.compile(
     r"\b(podcast|dailycast|livecast|newsletter|back issue|post-show)\b", re.I
 )
 _OTHER_PROMOTION = re.compile(
-    r"\b(aew|tna|roh|njpw|stardom|cmll|gcw|mlw|dynamite|collision|impact|honorclub)\b",
+    # `impact` 한 낱말은 「Discusses Impact Of…」에도 걸려서 단체 이름으로만 본다.
+    r"\b(aew|all elite|tna|roh|njpw|stardom|cmll|gcw|mlw|dynamite|collision|impact wrestling"
+    r"|honorclub)\b",
     re.I,
 )
 _WWE = re.compile(r"\b(wwe|nxt)\b", re.I)
+#: 다른 단체가 함께 나와도 「무대가 WWE」라고 볼 이름 — 흔한 낱말인 PLE 이름
+#: (Backlash·Deadline·No Mercy·Bad Blood)은 뺐다.
+_WWE_STAGE = re.compile(
+    r"\b(raw|smackdown|nxt|evolve|saturday night'?s main event|snme|royal rumble"
+    r"|wrestlemania|summerslam|survivor series|money in the bank|elimination chamber"
+    r"|crown jewel|wrestlepalooza|night of champions)\b",
+    re.I,
+)
 
 WEEKLY = "weekly"
 PLE = "ple"
@@ -80,12 +97,10 @@ class HeadlineClass:
 def classify(title: str, roster_names: Iterable[str]) -> HeadlineClass | None:
     if _NOISE.search(title):
         return None
-    is_wwe = bool(_WWE.search(title))
-    # 명부 이름이 있으면 다른 단체 이름이 같이 있어도 남긴다 — 「…Chelsea Green has
-    # surgery」처럼 여러 소식을 한 줄에 묶은 제목이 있다.
-    names_hit = any(mentions(name, title) for name in roster_names)
-    if _OTHER_PROMOTION.search(title) and not (is_wwe or names_hit):
+    if _OTHER_PROMOTION.search(title) and not _WWE_STAGE.search(title):
         return None
+    is_wwe = bool(_WWE.search(title))
+    names_hit = any(mentions(name, title) for name in roster_names)
     if _REPORT.search(title):
         for pattern, name in PLE_NAMES:
             if re.search(pattern, title, re.I):
