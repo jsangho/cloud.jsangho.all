@@ -635,7 +635,7 @@ function CareersView() {
                     </button>
                   ))}
                 </div>
-                <span className="mt-1 block text-[11px] text-muted-foreground">
+                <span className="mt-1 block text-xs text-muted-foreground">
                   세계에는 이 디비전의 실제 WWE 현역이 들어옵니다. 능력치·인기도는 실제 타이틀
                   이력과 나이로 낸 게임용 추정치이고, 전적은 모두 0승 0패에서 시작합니다.
                 </span>
@@ -656,7 +656,7 @@ function CareersView() {
                       }`}
                     >
                       <span className="block font-bold">{s}</span>
-                      <span className="block text-[11px]">{STYLE_NOTE[s]}</span>
+                      <span className="block text-xs">{STYLE_NOTE[s]}</span>
                     </button>
                   ))}
                 </div>
@@ -674,7 +674,7 @@ function CareersView() {
                   onChange={(e) => setAge(Number(e.target.value))}
                   className="w-full rounded-lg border border-border bg-card px-3 py-2 text-sm tabular-nums text-foreground sm:w-32"
                 />
-                <span className="mt-1 block text-[11px] text-muted-foreground">
+                <span className="mt-1 block text-xs text-muted-foreground">
                   데뷔 나이는 이후 바뀌지 않습니다. 나이는 시즌 결산에서만 한 살 오릅니다.
                 </span>
               </label>

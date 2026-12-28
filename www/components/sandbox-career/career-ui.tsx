@@ -33,9 +33,7 @@ export function Stat({
 }) {
   return (
     <div className="arena-panel px-3 py-2.5">
-      <div className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
-        {label}
-      </div>
+      <div className="text-xs font-semibold uppercase tracking-wider text-stone-400">{label}</div>
       <div
         className={cn(
           "mt-1 text-lg font-bold leading-tight tabular-nums",
@@ -44,7 +42,7 @@ export function Stat({
       >
         {value}
       </div>
-      {sub ? <div className="mt-0.5 text-[11px] text-stone-400">{sub}</div> : null}
+      {sub ? <div className="mt-0.5 text-xs text-stone-400">{sub}</div> : null}
     </div>
   );
 }
@@ -72,7 +70,7 @@ export function Panel({
         {action}
       </div>
       <div className="mt-3">{children}</div>
-      {hint ? <p className="mt-3 text-[11px] leading-relaxed text-stone-400">{hint}</p> : null}
+      {hint ? <p className="mt-3 text-xs leading-relaxed text-stone-400">{hint}</p> : null}
     </section>
   );
 }
@@ -92,7 +90,7 @@ export function PanelLink({ children, onClick }: { children: ReactNode; onClick:
     <button
       type="button"
       onClick={onClick}
-      className="text-[11px] font-semibold uppercase tracking-wider text-brand-link transition-colors hover:text-brand-300"
+      className="text-xs font-semibold uppercase tracking-wider text-brand-link transition-colors hover:text-brand-300"
     >
       {children} →
     </button>
@@ -213,9 +211,7 @@ export function RingGauge({
           {value}
         </text>
       </svg>
-      <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">
-        {label}
-      </span>
+      <span className="text-xs font-semibold uppercase tracking-wider text-stone-400">{label}</span>
     </div>
   );
 }
@@ -303,7 +299,7 @@ export function FilterChips<T extends string>({
 /** 시즌·주차 머리표. 기록 줄 왼쪽에 자릿수를 맞춰 세운다. */
 export function WeekTag({ season, week }: { season: number; week: number }) {
   return (
-    <span className="shrink-0 font-mono text-[11px] tabular-nums text-stone-500">
+    <span className="shrink-0 font-mono text-xs tabular-nums text-stone-500">
       S{season}·W{String(week).padStart(2, "0")}
     </span>
   );

@@ -161,13 +161,13 @@ export function AiPredictionGeneratePanel() {
           <Loader2 className="h-5 w-5 animate-spin text-stone-500" />
         </div>
       ) : cards.length === 0 ? (
-        <p className="py-10 text-center text-[11px] text-stone-600">
+        <p className="py-10 text-center text-xs text-stone-600">
           이 대회의 경기 카드가 아직 없습니다.
         </p>
       ) : (
         <>
           {state.predictions === null && (
-            <p className="mb-3 rounded-lg border border-live/50 px-3 py-2 text-[11px] text-live">
+            <p className="mb-3 rounded-lg border border-live/50 px-3 py-2 text-xs text-live">
               현재 예측을 불러오지 못했습니다 — 아래 목록의 &ldquo;없음&rdquo;은 사실이 아닐 수
               있습니다.
             </p>
@@ -192,7 +192,7 @@ export function AiPredictionGeneratePanel() {
                   />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[12px] text-stone-100">{card.title}</p>
-                    <p className="mt-0.5 text-[10px] text-stone-500">
+                    <p className="mt-0.5 text-xs text-stone-500">
                       {prediction ? (
                         <>
                           {prediction.pickName} · {toPercent(prediction.winProbability)}%
@@ -206,7 +206,7 @@ export function AiPredictionGeneratePanel() {
                   </div>
                   {outcome && (
                     <span
-                      className={cn("shrink-0 text-[10px]", OUTCOME_CLASS[outcome.kind])}
+                      className={cn("shrink-0 text-xs", OUTCOME_CLASS[outcome.kind])}
                       title={outcome.kind === "failed" ? outcome.message : undefined}
                     >
                       {OUTCOME_LABEL[outcome.kind]}
@@ -218,7 +218,7 @@ export function AiPredictionGeneratePanel() {
           </ul>
 
           <div className="mt-5 flex flex-col gap-3 border-t border-stone-800 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-[11px] text-muted-foreground">
+            <div className="text-xs text-muted-foreground">
               <p>
                 선택{" "}
                 <span className="font-semibold tabular-nums text-stone-200">
@@ -237,7 +237,7 @@ export function AiPredictionGeneratePanel() {
             </div>
 
             <div className="flex shrink-0 items-center gap-3">
-              <label className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+              <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <input
                   type="checkbox"
                   checked={state.force}

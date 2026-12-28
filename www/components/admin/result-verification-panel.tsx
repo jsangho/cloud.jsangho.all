@@ -127,13 +127,13 @@ export function ResultVerificationPanel() {
         <button
           onClick={() => void load()}
           disabled={state.loading || state.running}
-          className="text-[11px] text-stone-500 transition-colors hover:text-stone-300 disabled:opacity-50"
+          className="text-xs text-stone-500 transition-colors hover:text-stone-300 disabled:opacity-50"
         >
           새로고침
         </button>
       </div>
 
-      <p className="mb-4 text-[11px] leading-relaxed text-stone-500">
+      <p className="mb-4 text-xs leading-relaxed text-stone-500">
         끝난 대회(<code className="text-muted-foreground">finished</code>)의 승자 미기록 경기를
         위키에서 찾습니다. <strong className="text-stone-300">모델에게 쓰기 권한은 없습니다</strong>{" "}
         — 읽고 주장만 하고, 쓸지는 서버가 인용을 대조해 판정합니다. 보류는 실패가 아닙니다.
@@ -143,7 +143,7 @@ export function ResultVerificationPanel() {
 
       {state.error && (
         <p
-          className="mb-3 rounded-lg border border-live/50 px-3 py-2 text-[11px] text-live"
+          className="mb-3 rounded-lg border border-live/50 px-3 py-2 text-xs text-live"
           role="alert"
         >
           {state.error}
@@ -155,7 +155,7 @@ export function ResultVerificationPanel() {
           <Loader2 className="h-5 w-5 animate-spin text-stone-500" />
         </div>
       ) : state.pending.length === 0 ? (
-        <p className="py-10 text-center text-[11px] text-stone-600">승자 미기록 경기가 없습니다.</p>
+        <p className="py-10 text-center text-xs text-stone-600">승자 미기록 경기가 없습니다.</p>
       ) : (
         <>
           <ul className="divide-y divide-stone-800">
@@ -176,17 +176,17 @@ export function ResultVerificationPanel() {
                   />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[12px] text-stone-100">{match.title}</p>
-                    <p className="mt-0.5 truncate text-[10px] text-stone-500">
+                    <p className="mt-0.5 truncate text-xs text-stone-500">
                       {match.eventLabel} · {match.options.join(" vs ")}
                     </p>
                     {outcome?.kind === "result" && (
                       <div className="mt-1.5 rounded-lg border border-stone-700/60 bg-stone-900/40 px-2.5 py-2">
                         {outcome.value.hold ? (
-                          <p className="text-[10px] text-live">
+                          <p className="text-xs text-live">
                             보류 — {HOLD_LABEL[outcome.value.hold] ?? outcome.value.hold}
                           </p>
                         ) : (
-                          <p className="text-[10px] text-stone-200">
+                          <p className="text-xs text-stone-200">
                             승자 <span className="font-semibold">{outcome.value.winnerName}</span>
                             {outcome.value.written ? (
                               <span className="ml-1 text-data">· 기록됨</span>
@@ -196,20 +196,20 @@ export function ResultVerificationPanel() {
                           </p>
                         )}
                         {outcome.value.quote && (
-                          <p className="mt-1 text-[10px] leading-relaxed text-muted-foreground">
+                          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                             “{outcome.value.quote}”
                             {outcome.value.sourceTitle && (
                               <span className="text-stone-600"> — {outcome.value.sourceTitle}</span>
                             )}
                           </p>
                         )}
-                        <p className="mt-1 text-[10px] text-stone-600">
+                        <p className="mt-1 text-xs text-stone-600">
                           도구 호출 {outcome.value.toolCalls}회
                         </p>
                       </div>
                     )}
                     {outcome?.kind === "unknown" && (
-                      <p className="mt-1.5 text-[10px] text-live">
+                      <p className="mt-1.5 text-xs text-live">
                         확인 불가 — {outcome.message} 쓰였는지는 목록을 새로고침해 판단하세요.
                       </p>
                     )}
@@ -220,7 +220,7 @@ export function ResultVerificationPanel() {
           </ul>
 
           <div className="mt-5 flex flex-col gap-3 border-t border-stone-800 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-[11px] text-muted-foreground">
+            <div className="text-xs text-muted-foreground">
               <p>
                 선택{" "}
                 <span className="font-semibold tabular-nums text-stone-200">
@@ -235,7 +235,7 @@ export function ResultVerificationPanel() {
             </div>
 
             <div className="flex shrink-0 items-center gap-3">
-              <label className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+              <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <input
                   type="checkbox"
                   checked={state.apply}

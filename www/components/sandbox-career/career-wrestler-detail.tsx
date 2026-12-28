@@ -151,11 +151,11 @@ export function CareerWrestlerDetail({
               : "없음"}
           </p>
           {honours == null ? (
-            <p className="mt-2 text-[11px] text-stone-400">
+            <p className="mt-2 text-xs text-stone-400">
               방어 기록은 커리어 기록을 읽은 뒤에 나옵니다.
             </p>
           ) : (
-            <p className="mt-2 text-[11px] text-stone-400">
+            <p className="mt-2 text-xs text-stone-400">
               읽어 온 기록에서 센 방어 {honours.defenses.length}회 · 획득 {honours.titleWins.length}
               회 · 공석 {honours.vacated.length}회 — 서버 집계가 아니라 기록 줄을 센 수입니다.
             </p>
@@ -182,7 +182,7 @@ export function CareerWrestlerDetail({
                       {relation.history.length > 0 ? ` (${relation.history.join(" → ")})` : ""}
                     </span>
                     {relation.feud ? (
-                      <span className="ml-1 rounded-md border border-live/50 px-1 text-[10px] font-bold text-live">
+                      <span className="ml-1 rounded-md border border-live/50 px-1 text-xs font-bold text-live">
                         격화
                       </span>
                     ) : null}
@@ -249,7 +249,7 @@ export function CareerWrestlerDetail({
         ) : null}
 
         {retired ? (
-          <p className="text-[11px] text-stone-400">
+          <p className="text-xs text-stone-400">
             은퇴 선수도 세계관에 남습니다 — 기록이 지워지지 않고, 새 대진에만 들어가지 않습니다.
           </p>
         ) : null}

@@ -159,7 +159,7 @@ export function Choropleth({
               {hoverNames.length > PREVIEW_LIMIT && ` 외 ${hoverNames.length - PREVIEW_LIMIT}명`}
             </p>
           )}
-          <p className="mt-1 text-[11px] text-muted-foreground">누르면 전체 명단</p>
+          <p className="mt-1 text-xs text-muted-foreground">누르면 전체 명단</p>
         </div>
       )}
 

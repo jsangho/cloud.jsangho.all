@@ -108,7 +108,7 @@ export default function DataCenterStaffPage() {
                           {m.name}
                         </span>
                         {m.formerWrestler && (
-                          <span className="shrink-0 rounded-md bg-brand-500/15 px-1.5 py-0.5 text-[11px] font-semibold text-brand-600 dark:text-brand-300/90">
+                          <span className="shrink-0 rounded-md bg-brand-500/15 px-1.5 py-0.5 text-xs font-semibold text-brand-600 dark:text-brand-300/90">
                             전직 선수
                           </span>
                         )}

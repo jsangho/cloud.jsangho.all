@@ -97,7 +97,7 @@ function AiMatchRow({ row, prediction }: { row: PleAiRecord; prediction?: AiPred
         )}
         <span
           className={cn(
-            "rounded-full px-2 py-0.5 text-[11px] font-bold",
+            "rounded-full px-2 py-0.5 text-xs font-bold",
             row.correct
               ? "bg-emerald-100 dark:bg-emerald-900/70 text-emerald-700 dark:text-emerald-300"
               : "bg-red-100 dark:bg-red-900/60 text-red-700 dark:text-red-300",

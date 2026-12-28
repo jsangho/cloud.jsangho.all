@@ -87,7 +87,7 @@ export function UserAdminPanel() {
         <div className="flex items-center gap-2">
           <Users className="h-4 w-4 text-muted-foreground" />
           <h2 className="text-sm font-semibold text-stone-100">사용자</h2>
-          <span className="rounded-full bg-stone-700 px-1.5 py-0.5 text-[10px] text-stone-300">
+          <span className="rounded-full bg-stone-700 px-1.5 py-0.5 text-xs text-stone-300">
             관리자 {state.admins}
           </span>
         </div>
@@ -108,7 +108,7 @@ export function UserAdminPanel() {
           <button
             type="submit"
             disabled={state.loading}
-            className="rounded-lg border border-stone-600/70 bg-stone-800/45 px-2.5 py-1.5 text-[11px] text-stone-200 transition-colors hover:bg-stone-700/65 disabled:opacity-50"
+            className="rounded-lg border border-stone-600/70 bg-stone-800/45 px-2.5 py-1.5 text-xs text-stone-200 transition-colors hover:bg-stone-700/65 disabled:opacity-50"
           >
             찾기
           </button>
@@ -117,7 +117,7 @@ export function UserAdminPanel() {
 
       {state.error && (
         <p
-          className="mb-3 rounded-lg border border-live/50 px-3 py-2 text-[11px] text-live"
+          className="mb-3 rounded-lg border border-live/50 px-3 py-2 text-xs text-live"
           role="alert"
         >
           {state.error}
@@ -129,7 +129,7 @@ export function UserAdminPanel() {
           <Loader2 className="h-5 w-5 animate-spin text-stone-500" />
         </div>
       ) : state.users.length === 0 ? (
-        <p className="py-10 text-center text-[11px] text-stone-600">사용자가 없습니다.</p>
+        <p className="py-10 text-center text-xs text-stone-600">사용자가 없습니다.</p>
       ) : (
         <ul className="divide-y divide-stone-800">
           {state.users.map((target) => {
@@ -141,10 +141,10 @@ export function UserAdminPanel() {
                   <p className="truncate text-[12px] text-stone-100">
                     {target.nickname}
                     {user?.id === target.userId && (
-                      <span className="ml-1 text-[10px] text-stone-500">(나)</span>
+                      <span className="ml-1 text-xs text-stone-500">(나)</span>
                     )}
                   </p>
-                  <p className="truncate text-[10px] text-stone-500">
+                  <p className="truncate text-xs text-stone-500">
                     #{target.userId} · {target.loginId}
                     {target.email && ` · ${target.email}`}
                     {target.oauthProvider && ` · ${target.oauthProvider}`}
@@ -152,7 +152,7 @@ export function UserAdminPanel() {
                 </div>
                 <span
                   className={cn(
-                    "w-12 shrink-0 text-right text-[10px]",
+                    "w-12 shrink-0 text-right text-xs",
                     isAdmin ? "font-semibold text-stone-100" : "text-stone-500",
                   )}
                 >
@@ -163,7 +163,7 @@ export function UserAdminPanel() {
                   onClick={() => void toggle(target)}
                   disabled={state.busyId !== null || blocked !== null}
                   title={blocked ?? undefined}
-                  className="flex w-24 shrink-0 items-center justify-center gap-1 rounded-lg border border-stone-600/70 bg-stone-800/45 px-2.5 py-1 text-[11px] text-stone-200 transition-colors hover:bg-stone-700/65 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex w-24 shrink-0 items-center justify-center gap-1 rounded-lg border border-stone-600/70 bg-stone-800/45 px-2.5 py-1 text-xs text-stone-200 transition-colors hover:bg-stone-700/65 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {state.busyId === target.userId ? (
                     <Loader2 className="h-3 w-3 animate-spin" />

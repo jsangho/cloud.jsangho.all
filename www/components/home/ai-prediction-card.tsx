@@ -164,7 +164,7 @@ export function AiPredictionCard({ className }: { className?: string }) {
             {eventLabel} · {matchTitle}
           </p>
         </div>
-        <span className="shrink-0 rounded-md border border-data-500/40 bg-data-surface px-2 py-1 text-[11px] font-semibold text-data">
+        <span className="shrink-0 rounded-md border border-data-500/40 bg-data-surface px-2 py-1 text-xs font-semibold text-data">
           {fallback ? "배당 기반" : "멀티 에이전트"}
         </span>
       </div>

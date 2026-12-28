@@ -165,7 +165,7 @@ function TrainerRow({
         <span className="min-w-0 flex-1 truncate text-foreground">
           {row.name}
           {isInstitution && (
-            <span className="ml-2 rounded-md border border-border px-1.5 py-0.5 text-[11px] text-muted-foreground">
+            <span className="ml-2 rounded-md border border-border px-1.5 py-0.5 text-xs text-muted-foreground">
               학교·센터
             </span>
           )}

@@ -108,7 +108,7 @@ export function CareerDashboard({
                   <PanelLink onClick={() => onGoTo("week")}>주간 진행</PanelLink>
                 </div>
               ) : null}
-              <p className="text-[11px] text-stone-400">처리하지 않아도 주차는 진행됩니다.</p>
+              <p className="text-xs text-stone-400">처리하지 않아도 주차는 진행됩니다.</p>
             </>
           ) : (
             <Panel title="다음 이벤트">
@@ -327,12 +327,12 @@ function HeroStat({
 }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[11px] font-semibold uppercase tracking-wider text-stone-400">{label}</dt>
+      <dt className="text-xs font-semibold uppercase tracking-wider text-stone-400">{label}</dt>
       <dd className="mt-1">
         <span className="text-2xl font-bold tabular-nums text-stone-50">{value}</span>
         {unit ? <span className="ml-1 text-xs text-stone-400">{unit}</span> : null}
         {children ? <div className="mt-2">{children}</div> : null}
-        {sub ? <div className="mt-1 text-[11px] text-stone-400">{sub}</div> : null}
+        {sub ? <div className="mt-1 text-xs text-stone-400">{sub}</div> : null}
       </dd>
     </div>
   );
@@ -370,7 +370,7 @@ function NextCardStrip({ view, onGoTo }: { view: CareerView; onGoTo: (tab: Caree
           </div>
         </div>
       )}
-      {card.note ? <p className="mt-2 text-[11px] text-stone-500">{card.note}</p> : null}
+      {card.note ? <p className="mt-2 text-xs text-stone-500">{card.note}</p> : null}
     </div>
   );
 }
@@ -464,7 +464,7 @@ function AbilityPanel({ me, className }: { me: CareerWrestler; className?: strin
                 {delta != null && delta !== 0 ? (
                   <span
                     className={cn(
-                      "ml-1 text-[10px] font-semibold",
+                      "ml-1 text-xs font-semibold",
                       delta > 0 ? "text-chart-win" : "text-live",
                     )}
                   >
@@ -477,7 +477,7 @@ function AbilityPanel({ me, className }: { me: CareerWrestler; className?: strin
         })}
       </dl>
       {me.trend ? (
-        <p className="mt-2 text-[11px] text-stone-500">최근 시즌 변화 {deltaText(me.trend)}</p>
+        <p className="mt-2 text-xs text-stone-500">최근 시즌 변화 {deltaText(me.trend)}</p>
       ) : null}
 
       <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/10 pt-4">
@@ -569,7 +569,7 @@ function GoalsPanel({
                       {Math.min(goal.current, goal.target)} / {goal.target}
                     </span>
                   </div>
-                  <p className="mt-1 text-[11px] text-stone-500">
+                  <p className="mt-1 text-xs text-stone-500">
                     {goal.rewarded
                       ? `보상 받음 · 인기도 +${goal.rewardPopularity}`
                       : goal.done
@@ -635,18 +635,18 @@ function RecentMatchesPanel({
                 <p className="flex items-center gap-1.5 truncate text-sm font-semibold text-stone-100">
                   {row.opponent ?? "상대 미상"}
                   {row.title ? (
-                    <span className="rounded-sm border border-brand-400/40 px-1 text-[10px] font-bold text-brand-200">
+                    <span className="rounded-sm border border-brand-400/40 px-1 text-xs font-bold text-brand-200">
                       TITLE
                     </span>
                   ) : null}
                   {row.rival ? (
-                    <span className="rounded-sm border border-live/50 px-1 text-[10px] font-bold text-red-200">
+                    <span className="rounded-sm border border-live/50 px-1 text-xs font-bold text-red-200">
                       RIVAL
                     </span>
                   ) : null}
                 </p>
                 {/* 결과 방식과 경기 평가가 서버 문장에 들어 있다 — 파싱하지 않는다. */}
-                <p className="truncate text-[11px] text-stone-400">{row.summary}</p>
+                <p className="truncate text-xs text-stone-400">{row.summary}</p>
               </div>
               <WeekTag season={row.season} week={row.week} />
             </li>
@@ -732,12 +732,12 @@ function RivalPanel({
                   <p className="flex items-center gap-1.5 truncate text-sm font-semibold text-stone-50">
                     {foe}
                     {relation.feud ? (
-                      <span className="rounded-sm bg-live px-1 text-[10px] font-bold text-stone-50">
+                      <span className="rounded-sm bg-live px-1 text-xs font-bold text-stone-50">
                         격화
                       </span>
                     ) : null}
                   </p>
-                  <p className="text-[11px] text-stone-400">
+                  <p className="text-xs text-stone-400">
                     {labelOf(RELATION_LABEL, relation.kind)} · 상대 전적{" "}
                     <span className="tabular-nums text-stone-200">
                       {w}승 {l}패
@@ -752,7 +752,7 @@ function RivalPanel({
                         label={`${foe} 관계 강도`}
                       />
                     </div>
-                    <span className="text-[10px] tabular-nums text-stone-400">
+                    <span className="text-xs tabular-nums text-stone-400">
                       강도 {relation.heat}
                     </span>
                   </div>
@@ -781,7 +781,7 @@ function RecordPanel({ view, onGoTo }: { view: CareerView; onGoTo: (tab: CareerT
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3">
         {rows.map(([label, value]) => (
           <div key={label} className="min-w-0">
-            <dt className="text-[11px] uppercase tracking-wider text-stone-500">{label}</dt>
+            <dt className="text-xs uppercase tracking-wider text-stone-500">{label}</dt>
             <dd className="mt-0.5 truncate text-sm font-bold tabular-nums text-stone-50">
               {value}
             </dd>
@@ -936,13 +936,13 @@ export function ReportPanel({
         {parts.length > 0 ? parts.join(" · ") : "특별한 일이 없었습니다."}
       </p>
       {report.probability > 0 ? (
-        <p className="mt-1 text-[11px] text-stone-400">
+        <p className="mt-1 text-xs text-stone-400">
           경기 전 승리 확률 {Math.round(report.probability * 100)}% — 확신에 닿지 않게 눌러 둔
           값이라 높은 쪽이 지는 일이 있습니다.
         </p>
       ) : null}
       {report.openedEvents.length > 0 ? (
-        <p className="mt-1 text-[11px] text-stone-400">
+        <p className="mt-1 text-xs text-stone-400">
           새 사건 {report.openedEvents.length}건이 열렸습니다.
         </p>
       ) : null}

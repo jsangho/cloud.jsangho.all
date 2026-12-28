@@ -39,7 +39,7 @@ export function RankingBadgeTag({
     <span
       title={item.name}
       className={cn(
-        "shrink-0 rounded-md border border-stone-300/60 dark:border-stone-600/60 bg-stone-200/40 dark:bg-stone-800/40 px-1.5 py-0.5 text-[10px] font-bold tracking-wide text-stone-600 dark:text-stone-300",
+        "shrink-0 rounded-md border border-stone-300/60 dark:border-stone-600/60 bg-stone-200/40 dark:bg-stone-800/40 px-1.5 py-0.5 text-xs font-bold tracking-wide text-stone-600 dark:text-stone-300",
         className,
       )}
     >

@@ -133,13 +133,13 @@ export default function DataCenterPlePage() {
                         <dd className="text-lg font-bold tabular-nums text-foreground">
                           {event.matches}
                         </dd>
-                        <dt className="text-[11px] text-muted-foreground">경기</dt>
+                        <dt className="text-xs text-muted-foreground">경기</dt>
                       </div>
                       <div>
                         <dd className="text-lg font-bold tabular-nums text-foreground">
                           {event.finished}
                         </dd>
-                        <dt className="text-[11px] text-muted-foreground">종료</dt>
+                        <dt className="text-xs text-muted-foreground">종료</dt>
                       </div>
                       <div>
                         <dd
@@ -148,7 +148,7 @@ export default function DataCenterPlePage() {
                         >
                           {event.titleMatches}
                         </dd>
-                        <dt className="text-[11px] text-muted-foreground">타이틀전</dt>
+                        <dt className="text-xs text-muted-foreground">타이틀전</dt>
                       </div>
                     </dl>
                     <div className="mt-auto flex flex-wrap gap-x-3 text-xs">

@@ -301,7 +301,7 @@ export function GeminiChatPanel({ className }: { className?: string }) {
                     </option>
                   ))}
                 </select>
-                <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-stone-500 text-[10px]">
+                <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-stone-500 text-xs">
                   ▼
                 </span>
               </div>
@@ -333,7 +333,7 @@ export function GeminiChatPanel({ className }: { className?: string }) {
         </div>
       </form>
 
-      <p className="text-center text-[11px] leading-relaxed text-stone-400 dark:text-stone-500">
+      <p className="text-center text-xs leading-relaxed text-stone-400 dark:text-stone-500">
         Gemini는 AI이며 인물 등에 관한 정보 제공 시 실수를 할 수 있습니다.{" "}
         <a
           href="https://policies.google.com/privacy"

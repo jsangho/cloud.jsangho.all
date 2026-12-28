@@ -92,7 +92,7 @@ export function AiReportDialog({ slug, matchTitle, prediction }: AiReportDialogP
       <DialogTrigger asChild>
         <button
           type="button"
-          className="rounded-md border border-stone-300/70 dark:border-stone-600/70 px-2 py-0.5 text-[11px] font-medium text-stone-600 dark:text-stone-300 transition-colors hover:bg-stone-200/70 dark:hover:bg-stone-800"
+          className="rounded-md border border-stone-300/70 dark:border-stone-600/70 px-2 py-0.5 text-xs font-medium text-stone-600 dark:text-stone-300 transition-colors hover:bg-stone-200/70 dark:hover:bg-stone-800"
           aria-expanded={open}
         >
           근거

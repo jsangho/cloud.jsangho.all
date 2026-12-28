@@ -28,8 +28,8 @@ export function CareerEventCard({
       <div className="flex items-start gap-3">
         <Emblem name={event.other ?? event.subject} tone="live" size={48} />
         <div className="min-w-0 flex-1">
-          <p className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-red-200/80">
-            <span className="rounded-sm bg-live px-1.5 py-0.5 text-[10px] font-bold text-stone-50">
+          <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-200/80">
+            <span className="rounded-sm bg-live px-1.5 py-0.5 text-xs font-bold text-stone-50">
               STORY
             </span>
             {labelOf(EVENT_KIND_LABEL, event.kind)} · 시즌 {event.season} · {event.week}주차
@@ -59,7 +59,7 @@ export function CareerEventCard({
               </span>
               {/* 못 고르는 선택지도 남겨 둔다 — 이유를 읽을 수 있어야 한다. */}
               {choice.note ? (
-                <span className="mt-0.5 block text-[11px] leading-snug text-stone-400">
+                <span className="mt-0.5 block text-xs leading-snug text-stone-400">
                   {choice.note}
                 </span>
               ) : null}

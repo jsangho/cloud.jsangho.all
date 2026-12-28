@@ -120,7 +120,7 @@ export function CareerMatchesPanel({
         >
           경기 로그
         </SectionTitle>
-        <p className="mt-1 text-[11px] text-stone-400">
+        <p className="mt-1 text-xs text-stone-400">
           커리어 기록의 경기 줄입니다. 상세 기록이 없는 오래된 경기도 여기에는 남아 있습니다.
         </p>
 
@@ -160,8 +160,8 @@ export function CareerMatchesPanel({
                       <span
                         className={
                           row.won
-                            ? "rounded-md border border-chart-win/50 bg-chart-win/10 px-1.5 text-[11px] font-bold text-chart-win"
-                            : "rounded-md border border-live/50 bg-live/10 px-1.5 text-[11px] font-bold text-live"
+                            ? "rounded-md border border-chart-win/50 bg-chart-win/10 px-1.5 text-xs font-bold text-chart-win"
+                            : "rounded-md border border-live/50 bg-live/10 px-1.5 text-xs font-bold text-live"
                         }
                       >
                         {/* 색만으로 말하지 않는다 — 글자가 함께 선다 (DESIGN.md §2). */}
@@ -173,12 +173,12 @@ export function CareerMatchesPanel({
                       {row.opponent ? ` vs ${row.opponent}` : ""}
                     </span>
                     {row.title ? (
-                      <span className="rounded-md border border-brand-400/60 px-1.5 text-[11px] font-bold text-brand-600 dark:text-brand-300">
+                      <span className="rounded-md border border-brand-400/60 px-1.5 text-xs font-bold text-brand-600 dark:text-brand-300">
                         {row.title}
                       </span>
                     ) : null}
                     {row.rival ? (
-                      <span className="rounded-md border border-white/10 px-1.5 text-[11px] text-stone-400">
+                      <span className="rounded-md border border-white/10 px-1.5 text-xs text-stone-400">
                         라이벌
                       </span>
                     ) : null}
@@ -191,7 +191,7 @@ export function CareerMatchesPanel({
           )}
         </div>
 
-        <p className="mt-3 text-[11px] text-stone-400">
+        <p className="mt-3 text-xs text-stone-400">
           「라이벌전」은 서버가 <strong className="text-stone-100">격화됐다고 판정한</strong> 관계의
           상대와 치른 경기입니다 — 라이벌 표시 자체는 경기마다 붙으므로 그것만으로는 세지 않습니다.
           또한 서버는 관계의 <strong className="text-stone-100">현재</strong> 상태만 보내므로, 이
@@ -396,18 +396,18 @@ function MatchRecordRow({
         <span
           className={
             won
-              ? "rounded-md border border-chart-win/50 bg-chart-win/10 px-1.5 text-[11px] font-bold text-chart-win"
-              : "rounded-md border border-live/50 bg-live/10 px-1.5 text-[11px] font-bold text-live"
+              ? "rounded-md border border-chart-win/50 bg-chart-win/10 px-1.5 text-xs font-bold text-chart-win"
+              : "rounded-md border border-live/50 bg-live/10 px-1.5 text-xs font-bold text-live"
           }
         >
           {/* 색만으로 말하지 않는다 — 글자가 함께 선다 (DESIGN.md §2). */}
           {won ? "승" : "패"}
         </span>
-        <span className="text-[11px] text-stone-400">
+        <span className="text-xs text-stone-400">
           {row.brand} · {labelOf(CARD_KIND_LABEL, row.kind)} · {row.reason}
         </span>
         {row.title ? (
-          <span className="rounded-md border border-brand-400/60 px-1.5 text-[11px] font-bold text-brand-600 dark:text-brand-300">
+          <span className="rounded-md border border-brand-400/60 px-1.5 text-xs font-bold text-brand-600 dark:text-brand-300">
             {row.title}
             {row.titleChanged ? " · 이동" : ""}
           </span>

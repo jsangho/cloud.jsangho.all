@@ -244,7 +244,7 @@ export function WrestlerChatPanel({ className }: { className?: string }) {
             )}
           </button>
         </div>
-        <p className="text-center text-[11px] leading-relaxed text-stone-400 dark:text-stone-500">
+        <p className="text-center text-xs leading-relaxed text-stone-400 dark:text-stone-500">
           AI가 생성한 답변이라 부정확할 수 있어요 · Enter로 전송
         </p>
       </form>
