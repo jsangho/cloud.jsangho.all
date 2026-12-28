@@ -5,7 +5,8 @@
 필요하다.
 
 **여자부만 적는다** — 여기 없는 현역은 남자부다. 이름은 운영 명부의 표기를 그대로
-쓴다(오타 `Stepahnie Vaquer` 도 명부 표기다 — 고치면 매칭이 끊긴다).
+쓴다 — **한쪽만 고치면 매칭이 끊긴다.** 명부 이름을 고칠 때는 여기도 함께 고친다
+(2026-12-28에 `Stepahnie Vaquer` → `Stephanie Vaquer`를 셋이 함께 고쳤다).
 
 **사람이 검토하는 명단이다.** 명부에 선수가 들어오면 여기도 함께 본다 —
 `tests/app/services/test_career_roster.py` 가 카탈로그 현역과 이 명단의 교집합을
@@ -31,7 +32,7 @@ WOMEN: frozenset[str] = frozenset(
         "Raquel Rodriguez",
         "Roxanne Perez",
         "Sol Ruca",
-        "Stepahnie Vaquer",
+        "Stephanie Vaquer",
         "Alexa Bliss",
         "B-Fab",
         "Bianca Belair",

@@ -206,7 +206,7 @@ WWE_ROSTER: list[RosterEntry] = [
         "birth_date": "1988-05-01",
     },
     {
-        "name": "Julius creed",
+        "name": "Julius Creed",
         "real_name": "Jacob Andrew Kasper",
         "height_cm": 191.0,
         "weight_kg": 104.0,
@@ -395,7 +395,7 @@ WWE_ROSTER: list[RosterEntry] = [
         "birth_date": "1999-08-26",
     },
     {
-        "name": "Stepahnie Vaquer",
+        "name": "Stephanie Vaquer",
         "real_name": "Ana Stephanie Vaquer González",
         "height_cm": 160.0,
         "weight_kg": 50.0,
