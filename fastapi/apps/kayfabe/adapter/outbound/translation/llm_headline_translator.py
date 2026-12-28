@@ -15,9 +15,11 @@ JSON이 아니면 **그 묶음 전부를 `None`**으로 돌린다 — 엇갈린 
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import re
+from collections.abc import Awaitable, Callable
 
 from kayfabe.app.ports.output.headline_translator import HeadlineTranslator
 from ontology.app.dtos.gemini_generation_dto import GeminiGenerationCommand
@@ -42,14 +44,22 @@ Input:
 {payload}"""
 
 _JSON_ARRAY = re.compile(r"\[.*\]", re.S)
+_ATTEMPTS = 3
+#: 분당 토큰 한도가 풀리는 데 충분한 시간.
+_RETRY_SECONDS = 30.0
 
 
 class LlmHeadlineTranslator(HeadlineTranslator):
     def __init__(
-        self, generator: GeminiGenerationUseCase, *, model: str | None = None
+        self,
+        generator: GeminiGenerationUseCase,
+        *,
+        model: str | None = None,
+        sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
     ) -> None:
         self._generator = generator
         self._model = model
+        self._sleep = sleep
 
     async def translate(
         self, titles: list[str], *, glossary: dict[str, str] | None = None
@@ -63,16 +73,27 @@ class LlmHeadlineTranslator(HeadlineTranslator):
             glossary=lines or "(none)",
             payload=json.dumps(titles, ensure_ascii=False),
         )
-        try:
-            chunks = [
-                chunk
-                async for chunk in self._generator.stream_generate(
-                    GeminiGenerationCommand(prompt=prompt, model=self._model)
+        for attempt in range(_ATTEMPTS):
+            try:
+                chunks = [
+                    chunk
+                    async for chunk in self._generator.stream_generate(
+                        GeminiGenerationCommand(prompt=prompt, model=self._model)
+                    )
+                ]
+                break
+            except Exception as exc:  # noqa: BLE001 — 번역 실패는 원문으로 버틴다
+                # Groq 무료 등급은 분당 8,000토큰이다(2026-12-28 실측 · 429). 한도는
+                # 1분 안에 풀리므로 기다렸다 다시 — 그래도 안 되면 원문으로 둔다.
+                logger.warning(
+                    "[LlmHeadlineTranslator] 호출 실패 %d/%d | %s",
+                    attempt + 1,
+                    _ATTEMPTS,
+                    exc,
                 )
-            ]
-        except Exception as exc:  # noqa: BLE001 — 번역 실패는 원문으로 버틴다
-            logger.warning("[LlmHeadlineTranslator] 호출 실패 | %s", exc)
-            return [None] * len(titles)
+                if attempt + 1 == _ATTEMPTS:
+                    return [None] * len(titles)
+                await self._sleep(_RETRY_SECONDS)
         return parse_translations("".join(chunks), expected=len(titles))
 
 

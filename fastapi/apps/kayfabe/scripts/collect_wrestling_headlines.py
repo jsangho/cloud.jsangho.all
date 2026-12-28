@@ -48,9 +48,11 @@ from ontology.dependencies.groq_generation_provider import (  # noqa: E402
 EXIT_NO_DATABASE = 4
 EXIT_ALL_FEEDS_FAILED = 5
 #: 한 번에 옮길 제목 수 — 응답 JSON이 길어지면 길이가 어긋날 확률이 오른다.
-BATCH = 25
+BATCH = 10
 #: 한 번 돌 때 옮길 최대 수(밀린 것이 많아도 호출 수를 묶는다).
-MAX_PER_RUN = 200
+MAX_PER_RUN = 120
+#: 묶음 사이 쉬는 시간 — Groq 무료 등급은 분당 8,000토큰이고 묶음 하나가 2~3천을 쓴다.
+PAUSE_SECONDS = 20.0
 
 
 async def main(*, apply: bool) -> int:
@@ -107,6 +109,8 @@ async def main(*, apply: bool) -> int:
                 }
                 await repository.save_translations(saved)
                 done += len(saved)
+                if i + BATCH < len(pending):
+                    await asyncio.sleep(PAUSE_SECONDS)
             print(f"번역 {done}/{len(pending)}건")
         await session.commit()
     return 0
