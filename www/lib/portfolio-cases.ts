@@ -630,6 +630,9 @@ const KAYFABE: CaseStudy = {
         "ruff",
         "Uvicorn",
         "uv",
+        "Java 21",
+        "Maven",
+        "JUnit 5",
       ],
     },
     {
