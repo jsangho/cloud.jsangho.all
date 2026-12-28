@@ -1,4 +1,5 @@
-import { pleEventsBaseUrl, pleMatchesBaseUrl, requestTimeoutMs } from "@/lib/api";
+import { pleEventsBaseUrl, requestTimeoutMs } from "@/lib/api";
+import { fetchDataCenterOverview } from "@/lib/data-center-api";
 import { shareInFlight } from "@/lib/share-in-flight";
 
 /**
@@ -41,20 +42,16 @@ const sharedFetchPleEvents = shareInFlight(async (_: undefined): Promise<PleEven
   }
 });
 
-/** 명부에 이름이 오른 선수 수. `/competitors`가 돌려주는 목록의 크기다. */
-export async function fetchCompetitorCount(): Promise<number | null> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), requestTimeoutMs);
-  try {
-    const res = await fetch(`${pleMatchesBaseUrl}/competitors`, { signal: controller.signal });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { names?: string[] };
-    return Array.isArray(data.names) ? data.names.length : null;
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
+/**
+ * 명부(`wrestlers` 표)의 선수 수 — 데이터 센터 개요와 **같은 값**이다.
+ *
+ * 예전에는 `/competitors` 목록의 길이를 셌는데, 그 목록은 기록 페이지의 **선택
+ * 목록**이라 Evolve를 빼고 경기가 남은 방출자를 넣는다. 그래서 홈은 162,
+ * 데이터 센터는 167로 같은 "선수 수"가 둘이었다(2026-12-28 발견).
+ */
+async function fetchRosterCount(): Promise<number | null> {
+  const overview = await fetchDataCenterOverview();
+  return overview?.counts.wrestlers ?? null;
 }
 
 export type KayfabeKpi = {
@@ -70,7 +67,7 @@ export type KayfabeKpi = {
  * 없는 값을 추정하거나 예시 숫자로 채우지 않는다 — 못 받으면 그 타일은 안 그린다.
  */
 export async function fetchKayfabeKpi(): Promise<KayfabeKpi | null> {
-  const [events, wrestlers] = await Promise.all([fetchPleEvents(), fetchCompetitorCount()]);
+  const [events, wrestlers] = await Promise.all([fetchPleEvents(), fetchRosterCount()]);
   if (events.length === 0) return null;
   return {
     events: events.length,

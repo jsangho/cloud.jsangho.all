@@ -9,7 +9,7 @@ import {
   LoadingBlock,
   StatTile,
 } from "@/components/data-center/data-center-shell";
-import { MatchRowCard } from "@/components/data-center/match-row-card";
+import { MatchCompactList } from "@/components/data-center/match-compact-list";
 import {
   fetchChampionshipStats,
   fetchDataCenterAnalytics,
@@ -230,13 +230,8 @@ export default function DataCenterPage() {
             {overview.recentMatches.length === 0 ? (
               <p className="text-sm text-muted-foreground">아직 끝난 경기가 없습니다.</p>
             ) : (
-              <ul className="flex flex-col gap-2">
-                {overview.recentMatches.map((match) => (
-                  <li key={`${match.eventSlug}-${match.matchKey}`}>
-                    <MatchRowCard match={match} />
-                  </li>
-                ))}
-              </ul>
+              // 허브에선 한 경기 = 한 줄이다 — 카드 다섯 장이 구역 하나에 화면을 다 썼다.
+              <MatchCompactList matches={overview.recentMatches} />
             )}
           </section>
 

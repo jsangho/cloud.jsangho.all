@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CalendarDays, CheckCircle2, Radio } from "lucide-react";
 import { PleEventGrid } from "@/components/ple-event-grid";
+import { fetchPleAiStats } from "@/lib/ple-ai-stats";
 import { fetchPleEvents, type PleEventRow } from "@/lib/ple-events-api";
 import {
   formatPleSchedule,
+  getPleAccentVar,
   getPleBySlug,
   getPleCountdownDays,
   isNxtPle,
@@ -68,17 +70,33 @@ function StatusChip({ status, days }: { status: Group["key"]; days: number | nul
   );
 }
 
-function EventCard({ row, group }: { row: PleEventRow; group: Group["key"] }) {
+/** 대회별 AI 채점 결과 — 채점된 경기가 있는 대회만 들어 있다. */
+type AiTally = Record<string, { correct: number; total: number }>;
+
+function EventCard({
+  row,
+  group,
+  ai,
+}: {
+  row: PleEventRow;
+  group: Group["key"];
+  ai?: { correct: number; total: number };
+}) {
   const ple = getPleBySlug(row.slug);
   const days = ple ? getPleCountdownDays(ple) : null;
   const predicted = hasPredicted(row.slug);
   const href = group === "finished" ? `/results/${row.slug}` : `/ple/${row.slug}`;
+  // 대회 고유색 띠. 열일곱 장이 같은 모양이라 훑을 때 대회가 안 갈렸다 — 색 정체성이
+  // 있는 대회만 왼쪽에 띠를 세운다(없는 대회에 새 색을 만들지 않는다).
+  const accent = getPleAccentVar(row.slug);
 
   return (
     <Link
       href={href}
+      style={accent ? { borderLeftColor: `rgb(var(${accent}))` } : undefined}
       className={cn(
         "group flex flex-col gap-2 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-card-2",
+        accent && "border-l-4",
         group === "live" && "border-live/50",
       )}
     >
@@ -93,6 +111,13 @@ function EventCard({ row, group }: { row: PleEventRow; group: Group["key"] }) {
 
       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
         <span className="tabular-nums">경기 {row.matchCount}</span>
+        {/* 끝난 대회는 AI가 몇 경기를 맞혔는지 분모와 함께 적는다(§14).
+            채점된 경기가 없으면 아무것도 쓰지 않는다 — 0/0을 세우지 않는다. */}
+        {group === "finished" && ai && ai.total > 0 && (
+          <span className="font-medium tabular-nums text-data">
+            AI 적중 {ai.correct}/{ai.total}
+          </span>
+        )}
         {predicted ? (
           <span className="inline-flex items-center gap-1 font-medium text-brand-link">
             <CheckCircle2 className="size-3" aria-hidden />
@@ -112,13 +137,22 @@ function EventCard({ row, group }: { row: PleEventRow; group: Group["key"] }) {
 
 export function PleStatusBoard() {
   const [rows, setRows] = useState<PleEventRow[] | null>(null);
+  const [aiTally, setAiTally] = useState<AiTally>({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const data = await fetchPleEvents();
+      const [data, stats] = await Promise.all([fetchPleEvents(), fetchPleAiStats()]);
       if (cancelled) return;
+      // AI 성적은 곁들임이다 — 못 받으면 카드에서 그 줄만 빠진다.
+      const tally: AiTally = {};
+      for (const record of stats?.recent ?? []) {
+        const entry = (tally[record.eventSlug] ??= { correct: 0, total: 0 });
+        entry.total += 1;
+        if (record.correct) entry.correct += 1;
+      }
+      setAiTally(tally);
       // 감춘 대회는 DB에 그대로 있다 — 서버가 준 목록에서도 빼야 화면이 정적
       // 목록(`PleEventGrid`)과 어긋나지 않는다.
       setRows(data.filter((row) => isPleListed(row.slug)));
@@ -195,7 +229,7 @@ export function PleStatusBoard() {
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {group.rows.map((row) => (
-                <EventCard key={row.slug} row={row} group={group.key} />
+                <EventCard key={row.slug} row={row} group={group.key} ai={aiTally[row.slug]} />
               ))}
             </div>
           </section>
@@ -215,7 +249,12 @@ export function PleStatusBoard() {
           </div>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {nxtRows.map((row) => (
-              <EventCard key={row.slug} row={row} group={row.status as Group["key"]} />
+              <EventCard
+                key={row.slug}
+                row={row}
+                group={row.status as Group["key"]}
+                ai={aiTally[row.slug]}
+              />
             ))}
           </div>
         </section>
