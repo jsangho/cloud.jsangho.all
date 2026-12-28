@@ -856,8 +856,24 @@ export const PLE_MATCH_CARDS: Record<PleSlug, PleMatchCard[]> = {
       "ss26-usa-mexico",
       "5-on-5 Survivor Series Match",
       "sideA",
-      { name: "Team USA — Cody Rhodes, CM Punk, Je'Von Evans + 미정 2" },
-      { name: "Team Mexico — Rey Mysterio, Penta + 미정 3" },
+      { name: "Team USA — Cody Rhodes, CM Punk, Je'Von Evans, LA Knight, Seth Rollins" },
+      {
+        name: "Team Mexico — Rey Mysterio, Penta, Rey Fénix, Dragon Lee, El Grande Americano",
+      },
+    ),
+    // 대회 뒤(2026-12-28) 위키 Results 절에서 옮겼다 — 참가자만, 승자는 결과 경로가 든다.
+    // id 는 옛 추측 카드의 `ss26-women-wg` 를 피했다(위 주석과 같은 이유).
+    // 대회 전에 없던 경기라 예측이 붙지 않는다(붙이면 그게 곧 누수다).
+    m2(
+      "ss26-women-wargames",
+      "Women's WarGames Match",
+      "sideA",
+      {
+        name: "Charlotte Flair, Stephanie Vaquer, Alexa Bliss, Tatum Paxley, Bayley",
+      },
+      {
+        name: "Fatal Influence (Jacy Jayne, Fallon Henley, Lainey Reid), Jade Cargill, Michin",
+      },
     ),
   ],
 
@@ -1143,16 +1159,45 @@ export const PLE_MATCH_CARDS: Record<PleSlug, PleMatchCard[]> = {
     ),
   ],
 
-  // `Wrestlepalooza: Perth (2026)` · 2026-12-12 퍼스 RAC Arena · **1차 대진 한 경기**.
-  // WWE 공식 프리뷰 페이지(2026-12-04 확인)에 발표된 경기만 옮겼다. 나머지 카드는
-  // 발표 전이라 넣지 않는다 — 언론의 예상 카드는 근거가 아니다.
+  // `Wrestlepalooza: Perth (2026)` · 2026-12-12 퍼스 RAC Arena.
+  // `wp26-ic`는 WWE 공식 프리뷰(2026-12-04)의 1차 대진이다. 나머지 넷은 대회 뒤
+  // (2026-12-28) 위키 `Wrestlepalooza (2026)` Results 절에서 참가자만 옮겼다.
+  // IC 제목은 보드 벨트 이름과 정확 일치해야 `apply_results`가 닿는다(`WWE ` 접두).
   wrestlepalooza: [
     m2(
+      "wp26-undisputed",
+      "Undisputed WWE Championship",
+      "sideA",
+      { name: "Sami Zayn", isChampion: true },
+      { name: "Kevin Owens" },
+    ),
+    m2(
       "wp26-ic",
-      "Intercontinental Championship",
+      "WWE Intercontinental Championship",
       "sideA",
       { name: "Ethan Page", isChampion: true },
       { name: "Chad Gable" },
+    ),
+    m2(
+      "wp26-balor-gunther",
+      "Demon Rules Match",
+      "sideB",
+      { name: '"The Demon" Finn Bálor' },
+      { name: "Gunther" },
+    ),
+    m2(
+      "wp26-women",
+      "WWE Women's Championship",
+      "sideA",
+      { name: "Tiffany Stratton", isChampion: true },
+      { name: "Chelsea Green" },
+    ),
+    m2(
+      "wp26-946-rollins-punk",
+      "Tag Team Match",
+      "sideB",
+      { name: "The 946 — Carmelo Hayes, Cruz Montana" },
+      { name: "Seth Rollins & CM Punk" },
     ),
   ],
 
