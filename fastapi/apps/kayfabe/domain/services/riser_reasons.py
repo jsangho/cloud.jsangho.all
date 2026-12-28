@@ -21,7 +21,11 @@ from datetime import date, datetime
 
 
 def _fold(text: str) -> str:
-    """악센트를 벗기고 소문자로 — 매체마다 `Bálor`/`Balor`를 섞어 쓴다."""
+    """악센트를 벗기고 소문자로 — 매체마다 `Bálor`/`Balor`를 섞어 쓴다.
+
+    둥근 따옴표도 곧은 것으로 편다 — 명부는 `Tony D'Angelo`, 기사는 `D’Angelo`다.
+    """
+    text = text.replace("\u2019", "'").replace("\u2018", "'")
     decomposed = unicodedata.normalize("NFKD", text)
     return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold()
 

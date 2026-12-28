@@ -58,3 +58,29 @@ def test_acronyms_must_survive() -> None:
     assert not keeps_acronyms("WWE and AEW", "WWE와 WWE")
     # 약칭이 조사에 붙어도 찾는다
     assert keeps_acronyms("Ali in AEW", "알리, AEW서 활동")
+
+
+def test_rock_only_as_a_name() -> None:
+    assert glossary_for(["Jeff Jarrett Questions Rock Appearance"], {}) == {
+        "Jeff Jarrett": "제프 재럿",
+        "Rock": "더 락",
+    }
+    assert glossary_for(["Cody hits a Rock Bottom"], {}) == {}
+    assert glossary_for(["rock solid year"], {}) == {}
+
+
+def test_curly_apostrophe_matches_roster() -> None:
+    g = glossary_for(
+        ["Call up imminent for Tony D’Angelo"], {"Tony D'Angelo": "토니 디안젤로"}
+    )
+    assert g == {"Tony D'Angelo": "토니 디안젤로"}
+
+
+def test_enforce_handles_curly_apostrophe() -> None:
+    from kayfabe.domain.services.headline_glossary import enforce_glossary
+
+    g = {"Tony D'Angelo": "토니 디안젤로"}
+    assert (
+        enforce_glossary("Tony D’Angelo, 메인 로스터 호출 임박", g)
+        == "토니 디안젤로, 메인 로스터 호출 임박"
+    )
