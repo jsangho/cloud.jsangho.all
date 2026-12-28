@@ -203,7 +203,7 @@ export function LoginForm() {
                 <span className="mb-2 block text-sm font-medium text-stone-700 dark:text-stone-300">
                   닉네임
                 </span>
-                <span className="flex items-center gap-3 rounded-2xl border border-stone-300/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-4 py-3 text-stone-600 dark:text-stone-300 transition-colors focus-within:border-stone-500 dark:focus-within:border-stone-400 focus-within:bg-stone-100 dark:focus-within:bg-stone-900">
+                <span className="flex items-center gap-3 rounded-2xl border border-stone-300/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-4 py-3 text-stone-600 dark:text-stone-300 transition-colors focus-within:border-stone-500 dark:focus-within:border-stone-400 focus-within:bg-stone-100 dark:focus-within:bg-stone-900 focus-within:ring-2 focus-within:ring-ring">
                   <UserRound className="size-5 text-stone-500" />
                   <input
                     type="text"
@@ -220,7 +220,7 @@ export function LoginForm() {
               <span className="mb-2 block text-sm font-medium text-stone-700 dark:text-stone-300">
                 ID
               </span>
-              <span className="flex items-center gap-3 rounded-2xl border border-stone-300/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-4 py-3 text-stone-600 dark:text-stone-300 transition-colors focus-within:border-stone-500 dark:focus-within:border-stone-400 focus-within:bg-stone-100 dark:focus-within:bg-stone-900">
+              <span className="flex items-center gap-3 rounded-2xl border border-stone-300/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-4 py-3 text-stone-600 dark:text-stone-300 transition-colors focus-within:border-stone-500 dark:focus-within:border-stone-400 focus-within:bg-stone-100 dark:focus-within:bg-stone-900 focus-within:ring-2 focus-within:ring-ring">
                 <IdCard className="size-5 text-stone-500" />
                 <input
                   type="text"
@@ -237,7 +237,7 @@ export function LoginForm() {
                 <span className="mb-2 block text-sm font-medium text-stone-700 dark:text-stone-300">
                   이메일
                 </span>
-                <span className="flex items-center gap-3 rounded-2xl border border-stone-300/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-4 py-3 text-stone-600 dark:text-stone-300 transition-colors focus-within:border-stone-500 dark:focus-within:border-stone-400 focus-within:bg-stone-100 dark:focus-within:bg-stone-900">
+                <span className="flex items-center gap-3 rounded-2xl border border-stone-300/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-4 py-3 text-stone-600 dark:text-stone-300 transition-colors focus-within:border-stone-500 dark:focus-within:border-stone-400 focus-within:bg-stone-100 dark:focus-within:bg-stone-900 focus-within:ring-2 focus-within:ring-ring">
                   <Mail className="size-5 text-stone-500" />
                   <input
                     type="email"
@@ -254,7 +254,7 @@ export function LoginForm() {
               <span className="mb-2 block text-sm font-medium text-stone-700 dark:text-stone-300">
                 비밀번호
               </span>
-              <span className="flex items-center gap-3 rounded-2xl border border-stone-300/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-4 py-3 text-stone-600 dark:text-stone-300 transition-colors focus-within:border-stone-500 dark:focus-within:border-stone-400 focus-within:bg-stone-100 dark:focus-within:bg-stone-900">
+              <span className="flex items-center gap-3 rounded-2xl border border-stone-300/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-4 py-3 text-stone-600 dark:text-stone-300 transition-colors focus-within:border-stone-500 dark:focus-within:border-stone-400 focus-within:bg-stone-100 dark:focus-within:bg-stone-900 focus-within:ring-2 focus-within:ring-ring">
                 <LockKeyhole className="size-5 text-stone-500" />
                 <input
                   type="password"
@@ -271,7 +271,7 @@ export function LoginForm() {
                 <span className="mb-2 block text-sm font-medium text-stone-700 dark:text-stone-300">
                   비밀번호 확인
                 </span>
-                <span className="flex items-center gap-3 rounded-2xl border border-stone-300/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-4 py-3 text-stone-600 dark:text-stone-300 transition-colors focus-within:border-stone-500 dark:focus-within:border-stone-400 focus-within:bg-stone-100 dark:focus-within:bg-stone-900">
+                <span className="flex items-center gap-3 rounded-2xl border border-stone-300/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-4 py-3 text-stone-600 dark:text-stone-300 transition-colors focus-within:border-stone-500 dark:focus-within:border-stone-400 focus-within:bg-stone-100 dark:focus-within:bg-stone-900 focus-within:ring-2 focus-within:ring-ring">
                   <LockKeyhole className="size-5 text-stone-500" />
                   <input
                     type="password"

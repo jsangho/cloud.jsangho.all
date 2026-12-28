@@ -418,7 +418,7 @@ export function PleResultsBoard({ slug }: PleResultsBoardProps) {
             })}
           </ul>
           {canEdit && (
-            <div className="sticky bottom-0 z-20 border-t border-stone-200/80 dark:border-stone-700/80 bg-white/95 dark:bg-stone-900/95 py-4 backdrop-blur-md">
+            <div className="sticky bottom-0 z-20 border-t border-stone-200/80 dark:border-stone-700/80 bg-background/95 py-4 backdrop-blur-md">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-center text-sm text-muted-foreground sm:text-left">
                   선택{" "}

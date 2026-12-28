@@ -100,7 +100,11 @@ export function Choropleth({
               stroke={isSelected ? "var(--foreground)" : "var(--background)"}
               strokeWidth={isSelected ? 2.4 : 0.6}
               strokeLinejoin="round"
-              className={count ? "cursor-pointer outline-none" : undefined}
+              className={
+                count
+                  ? "cursor-pointer outline-none focus-visible:[stroke-width:2.4] focus-visible:[stroke:var(--foreground)]"
+                  : undefined
+              }
               tabIndex={count ? 0 : undefined}
               role={count ? "button" : undefined}
               aria-label={count ? `${shape.name} ${count}${unit}` : undefined}

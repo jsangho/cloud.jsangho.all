@@ -221,16 +221,16 @@ export function GeminiChatPanel({ className }: { className?: string }) {
               <div
                 className={`max-w-[85%] rounded-2xl px-4 py-3 ${
                   msg.role === "user"
-                    ? "bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900"
-                    : "bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100"
+                    ? "bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900"
+                    : "bg-stone-100 dark:bg-stone-800 text-stone-900 dark:text-stone-100"
                 }`}
               >
                 <p className="whitespace-pre-wrap break-words">{msg.text}</p>
                 <p
                   className={`text-xs mt-1 ${
                     msg.role === "user"
-                      ? "text-zinc-300 dark:text-zinc-600"
-                      : "text-zinc-400 dark:text-zinc-500"
+                      ? "text-stone-300 dark:text-stone-600"
+                      : "text-stone-400 dark:text-stone-500"
                   }`}
                 >
                   {formatTime(msg.ts)}
@@ -241,8 +241,8 @@ export function GeminiChatPanel({ className }: { className?: string }) {
 
           {state.isLoading && (
             <div className="flex justify-start">
-              <div className="bg-zinc-100 dark:bg-zinc-800 rounded-2xl px-4 py-3">
-                <Loader2 size={20} className="animate-spin text-zinc-500" />
+              <div className="bg-stone-100 dark:bg-stone-800 rounded-2xl px-4 py-3">
+                <Loader2 size={20} className="animate-spin text-stone-500" />
               </div>
             </div>
           )}
@@ -259,7 +259,7 @@ export function GeminiChatPanel({ className }: { className?: string }) {
               type="button"
               onClick={handleRetry}
               aria-label="재시도"
-              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium border border-red-300 dark:border-red-700 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium border border-red-300 dark:border-red-700 bg-card text-red-700 dark:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors"
             >
               <RefreshCw size={14} />
               재시도
@@ -282,10 +282,10 @@ export function GeminiChatPanel({ className }: { className?: string }) {
             maxLength={8000}
             rows={2}
             disabled={state.isLoading}
-            className="w-full resize-none border-0 bg-transparent px-1 py-1 text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:ring-0 disabled:opacity-50 dark:text-zinc-100 dark:placeholder:text-zinc-500"
+            className="w-full resize-none border-0 bg-transparent px-1 py-1 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:ring-0 disabled:opacity-50 dark:text-stone-100 dark:placeholder:text-stone-500"
           />
 
-          <div className="mt-1 flex items-center justify-end gap-2 border-t border-zinc-100 pt-2 dark:border-zinc-700/80">
+          <div className="mt-1 flex items-center justify-end gap-2 border-t border-stone-100 pt-2 dark:border-stone-700/80">
             <div className="flex items-center gap-1">
               <div className="relative">
                 <select
@@ -293,7 +293,7 @@ export function GeminiChatPanel({ className }: { className?: string }) {
                   defaultValue={MODEL_OPTIONS[0].value}
                   disabled={state.isLoading}
                   aria-label="모델 선택"
-                  className="h-9 appearance-none rounded-full border border-zinc-200 bg-zinc-50 py-0 pl-3 pr-8 text-xs font-medium text-zinc-800 focus:outline-none focus:ring-2 focus:ring-zinc-300 disabled:opacity-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-200 dark:focus:ring-zinc-600"
+                  className="h-9 appearance-none rounded-full border border-stone-200 bg-stone-50 py-0 pl-3 pr-8 text-xs font-medium text-stone-800 focus:outline-none focus:ring-2 focus:ring-stone-300 disabled:opacity-50 dark:border-stone-600 dark:bg-stone-900 dark:text-stone-200 dark:focus:ring-stone-600"
                 >
                   {MODEL_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -301,7 +301,7 @@ export function GeminiChatPanel({ className }: { className?: string }) {
                     </option>
                   ))}
                 </select>
-                <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-zinc-500 text-[10px]">
+                <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-stone-500 text-[10px]">
                   ▼
                 </span>
               </div>
@@ -310,7 +310,7 @@ export function GeminiChatPanel({ className }: { className?: string }) {
                 type="submit"
                 disabled={state.isLoading}
                 aria-label="전송"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 hover:bg-zinc-100 disabled:opacity-40 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-600 hover:bg-stone-100 disabled:opacity-40 dark:text-stone-300 dark:hover:bg-stone-700"
               >
                 {state.isLoading ? (
                   <Loader2 size={18} className="animate-spin" />
@@ -324,7 +324,7 @@ export function GeminiChatPanel({ className }: { className?: string }) {
                 onClick={startVoiceInput}
                 disabled={state.isLoading}
                 aria-label="음성 입력"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 hover:bg-zinc-100 disabled:opacity-40 dark:text-zinc-300 dark:hover:bg-zinc-700"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-stone-600 hover:bg-stone-100 disabled:opacity-40 dark:text-stone-300 dark:hover:bg-stone-700"
               >
                 <Mic size={18} strokeWidth={1.75} />
               </button>
@@ -333,17 +333,17 @@ export function GeminiChatPanel({ className }: { className?: string }) {
         </div>
       </form>
 
-      <p className="text-center text-[11px] leading-relaxed text-zinc-400 dark:text-zinc-500">
+      <p className="text-center text-[11px] leading-relaxed text-stone-400 dark:text-stone-500">
         Gemini는 AI이며 인물 등에 관한 정보 제공 시 실수를 할 수 있습니다.{" "}
         <a
           href="https://policies.google.com/privacy"
           target="_blank"
           rel="noopener noreferrer"
-          className="underline underline-offset-2 hover:text-zinc-600 dark:hover:text-zinc-400"
+          className="underline underline-offset-2 hover:text-stone-600 dark:hover:text-stone-400"
         >
           개인 정보 보호 및 Gemini
         </a>
-        <span className="mx-1 text-zinc-300 dark:text-zinc-600">·</span>
+        <span className="mx-1 text-stone-300 dark:text-stone-600">·</span>
         Enter로 전송, Shift+Enter로 줄바꿈
       </p>
     </div>

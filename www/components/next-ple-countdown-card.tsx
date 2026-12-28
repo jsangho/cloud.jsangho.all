@@ -22,6 +22,13 @@ export function NextPleCountdownCard({ className }: { className?: string }) {
       >
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-stone-500">다음 PLE</p>
         <p className="mt-2 text-sm text-stone-500">예정된 다음 PLE 일정이 아직 없습니다.</p>
+        {/* 막다른 길로 두지 않는다(DESIGN §14 Empty) — 지난 대회 결과로 보낸다. */}
+        <Link
+          href="/results"
+          className="mx-auto mt-4 inline-flex h-8 items-center rounded-full border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:bg-card-2"
+        >
+          지난 대회 결과 보기
+        </Link>
       </div>
     );
   }

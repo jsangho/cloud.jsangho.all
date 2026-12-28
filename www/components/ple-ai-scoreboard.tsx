@@ -192,9 +192,9 @@ export function PleAiScoreboard() {
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-stone-500">
               KayFabe AI
             </p>
-            <h3 className="mt-1 text-lg font-bold text-stone-900 dark:text-stone-50 sm:text-xl">
+            <h2 className="mt-1 text-lg font-bold text-stone-900 dark:text-stone-50 sm:text-xl">
               PLE 승패 예측 기록
-            </h3>
+            </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               서사·오즈·루머 분석을 합쳐 예측 · 경기 결과 확정 시 자동 채점
             </p>
