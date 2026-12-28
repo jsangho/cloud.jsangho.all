@@ -24,6 +24,8 @@ class WrestlerOrm(Base):
     trainer: Mapped[str | None] = mapped_column(Text, nullable=True)
     finisher: Mapped[str | None] = mapped_column(Text, nullable=True)
     brand: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    #: 한글 표기(국내 팬 표기 기준) — 뉴스 제목 번역의 용어집으로 쓴다. 명부 CSV 끝 칸.
+    korean_name: Mapped[str | None] = mapped_column(String(150), nullable=True)
     embedding: Mapped[list[float] | None] = mapped_column(
         Vector(EMBEDDING_DIM), nullable=True
     )

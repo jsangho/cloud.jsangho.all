@@ -3,7 +3,8 @@
 1. 허용 매체 피드를 받는다(`headline_feed_collector.FEEDS`).
 2. 제목을 분류한다 — 위클리 리포트 · PLE 리포트 · 뉴스 · 숨김(`headline_classifier`).
 3. 처음 보는 링크만 넣는다.
-4. 화면에 낼 제목 중 번역이 없는 것을 묶어서 옮긴다(Groq). 실패한 것은 다음 번에 다시.
+4. 화면에 낼 제목 중 번역이 없는 것을 묶어서 옮긴다(Groq). 사람 이름은 명부의 한글
+   표기를 용어집으로 준다. 실패한 것은 다음 번에 다시.
 
 피드가 이틀~닷새치뿐이라 서버 크론이 여섯 시간마다 돌린다. 몇 번 돌려도 같다.
 기본은 드라이런이고 `--apply`여야 쓴다.
@@ -39,6 +40,7 @@ from kayfabe.adapter.outbound.translation.llm_headline_translator import (  # no
     LlmHeadlineTranslator,
 )
 from kayfabe.domain.services.headline_classifier import classify  # noqa: E402
+from kayfabe.domain.services.riser_reasons import mentions  # noqa: E402
 from ontology.dependencies.groq_generation_provider import (  # noqa: E402
     get_groq_generation_use_case,
 )
@@ -66,7 +68,8 @@ async def main(*, apply: bool) -> int:
 
     async with AsyncSessionLocal() as session:
         repository = WrestlingHeadlinePgRepository(session)
-        names = await repository.list_known_names()
+        known = await repository.known_names()
+        names = list(known)
         classified = []
         for h in headlines:
             kind = classify(h.title, names)
@@ -91,7 +94,14 @@ async def main(*, apply: bool) -> int:
             done = 0
             for i in range(0, len(pending), BATCH):
                 batch = pending[i : i + BATCH]
-                result = await translator.translate([title for _, title in batch])
+                titles = [title for _, title in batch]
+                # 그 묶음 제목에 나오는 이름만 용어집에 넣는다 — 230명을 다 싣지 않는다.
+                glossary = {
+                    en: ko
+                    for en, ko in known.items()
+                    if ko and any(mentions(en, t) for t in titles)
+                }
+                result = await translator.translate(titles, glossary=glossary)
                 saved = {
                     hid: ko for (hid, _), ko in zip(batch, result, strict=True) if ko
                 }

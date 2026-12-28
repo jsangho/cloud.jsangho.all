@@ -42,10 +42,14 @@ class WrestlingHeadlinePgRepository(
     def __init__(self, db: AsyncSession) -> None:
         self.db = db
 
-    async def list_known_names(self) -> list[str]:
-        wrestlers = (await self.db.execute(select(WrestlerOrm.name))).scalars().all()
-        staff = (await self.db.execute(select(StaffOrm.name))).scalars().all()
-        return sorted({n for n in (*wrestlers, *staff) if n})
+    async def known_names(self) -> dict[str, str | None]:
+        wrestlers = (
+            await self.db.execute(select(WrestlerOrm.name, WrestlerOrm.korean_name))
+        ).all()
+        staff = (
+            await self.db.execute(select(StaffOrm.name, StaffOrm.korean_ring_name))
+        ).all()
+        return {name: (ko or None) for name, ko in (*staff, *wrestlers) if name}
 
     async def add_new(self, headlines: list[Headline]) -> int:
         rows = [

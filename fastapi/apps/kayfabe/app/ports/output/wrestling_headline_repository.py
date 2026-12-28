@@ -9,8 +9,8 @@ from kayfabe.domain.services.riser_reasons import Headline
 
 class WrestlingHeadlineRepository(ABC):
     @abstractmethod
-    async def list_known_names(self) -> list[str]:
-        """분류에 쓸 이름 — 명부 선수와 비선수(해설·임원)."""
+    async def known_names(self) -> dict[str, str | None]:
+        """명부 이름(선수·비선수) → 한글 표기(없으면 `None`). 분류와 번역 용어집에 쓴다."""
         ...
 
     @abstractmethod

@@ -4,6 +4,10 @@
 그 통을 나눠 쓴다. 번역은 여섯 시간마다 돌아 그 한도를 갉아먹으면 안 된다. Groq는
 한도가 회사 단위로 따로 잡힌다(`ontology.dependencies.groq_generation_provider`).
 
+**사람 이름은 용어집을 따른다** — 명부의 한글 표기(선수 `wrestlers.korean_name`,
+비선수 `wwe_staff.korean_ring_name`) 중 그 묶음의 제목에 나오는 것만 넣는다. 용어집에
+없는 이름은 영어 그대로 둔다(모델이 제멋대로 음역하지 않게).
+
 한 번에 여러 제목을 JSON 배열로 보내고 같은 길이의 배열을 받는다. 길이가 다르거나
 JSON이 아니면 **그 묶음 전부를 `None`**으로 돌린다 — 엇갈린 번역(남의 제목에 붙은
 번역)을 내보내는 것보다 원문이 낫다.
@@ -24,10 +28,15 @@ logger = logging.getLogger("uvicorn.error")
 _PROMPT = """You translate English pro-wrestling news headlines into natural Korean headlines.
 
 Rules:
-- Keep every person name, ring name, team name, show name (Raw, SmackDown, NXT), event name
-  (WrestleMania, Royal Rumble...) and company name (WWE, AEW, TKO) in their original English spelling.
+- Person names listed in the glossary below MUST be written with the given Korean spelling.
+- Any other person name, ring name or team name stays in its original English spelling.
+- Show names (Raw, SmackDown, NXT), event names (WrestleMania, Royal Rumble...) and company
+  names (WWE, AEW, TKO) stay in English.
 - Translate everything else into concise Korean headline style. Do not add or drop facts.
 - Return ONLY a JSON array of strings, the same length and order as the input. No commentary.
+
+Glossary (English -> Korean):
+{glossary}
 
 Input:
 {payload}"""
@@ -42,10 +51,18 @@ class LlmHeadlineTranslator(HeadlineTranslator):
         self._generator = generator
         self._model = model
 
-    async def translate(self, titles: list[str]) -> list[str | None]:
+    async def translate(
+        self, titles: list[str], *, glossary: dict[str, str] | None = None
+    ) -> list[str | None]:
         if not titles:
             return []
-        prompt = _PROMPT.format(payload=json.dumps(titles, ensure_ascii=False))
+        lines = "\n".join(
+            f"{en} -> {ko}" for en, ko in sorted((glossary or {}).items())
+        )
+        prompt = _PROMPT.format(
+            glossary=lines or "(none)",
+            payload=json.dumps(titles, ensure_ascii=False),
+        )
         try:
             chunks = [
                 chunk
