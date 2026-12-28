@@ -54,6 +54,7 @@ from heyman.adapter.inbound.api import manager_router
 from kayfabe.adapter.inbound.api import kayfabe_router
 from kayfabe.adapter.inbound.api.public_cache import cache_control_for
 from kayfabe.adapter.inbound.api.public_response_cache import PublicResponseCache
+from kayfabe.adapter.inbound.api.public_warmup import warm_up
 from lion_king.adapter.inbound.api.v1.photo_router import photo_router
 from ontology.adapter.inbound.api import ontology_router
 from ontology.dependencies.spam_classifier_provider import get_spam_classifier_use_case
@@ -100,6 +101,8 @@ async def lifespan(app: FastAPI):
     try:
         await init_db()
         await get_spam_classifier_use_case().initialize()
+        # 재기동 뒤 첫 방문자가 빈 연결 풀을 떠안지 않게 한다. 실패해도 기동은 계속한다.
+        await warm_up(app, engine)
         yield
     finally:
         await dispose_engine()
