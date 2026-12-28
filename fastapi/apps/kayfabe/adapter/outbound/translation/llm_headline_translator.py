@@ -24,6 +24,7 @@ from collections.abc import Awaitable, Callable
 from kayfabe.app.ports.output.headline_translator import HeadlineTranslator
 from kayfabe.domain.services.headline_glossary import (
     enforce_glossary,
+    keeps_acronyms,
     koreanize_dates,
 )
 from ontology.app.dtos.gemini_generation_dto import GeminiGenerationCommand
@@ -102,7 +103,7 @@ class LlmHeadlineTranslator(HeadlineTranslator):
         parsed = parse_translations("".join(chunks), expected=len(titles))
         return [
             koreanize_dates(enforce_glossary(ko, glossary or {}))
-            if ko is not None and keeps_numbers(src, ko)
+            if ko is not None and keeps_numbers(src, ko) and keeps_acronyms(src, ko)
             else None
             for src, ko in zip(titles, parsed, strict=True)
         ]

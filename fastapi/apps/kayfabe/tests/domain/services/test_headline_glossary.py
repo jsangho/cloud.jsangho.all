@@ -47,3 +47,14 @@ def test_enforce_glossary_replaces_leftover_english() -> None:
 def test_legends_join_glossary_but_roster_wins() -> None:
     g = glossary_for(["John Cena and Kane return"], {"Kane": "케인 (명부)"})
     assert g == {"John Cena": "존 시나", "Kane": "케인 (명부)"}
+
+
+def test_acronyms_must_survive() -> None:
+    from kayfabe.domain.services.headline_glossary import keeps_acronyms
+
+    src = "POST NEWS: Mustafa Ali in AEW, KAIRI appears"
+    assert not keeps_acronyms(src, "POST NEWS: 무스타파 알리, AEK 합류")
+    assert keeps_acronyms(src, "POST NEWS: 무스타파 알리, AEW 합류")
+    assert not keeps_acronyms("WWE and AEW", "WWE와 WWE")
+    # 약칭이 조사에 붙어도 찾는다
+    assert keeps_acronyms("Ali in AEW", "알리, AEW서 활동")
