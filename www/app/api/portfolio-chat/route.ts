@@ -28,6 +28,9 @@ const RATE_LIMIT_PER_HOUR = 20;
 const HOUR_MS = 60 * 60 * 1000;
 const hits = new Map<string, { count: number; resetAt: number }>();
 
+/** 키가 없거나 무효일 때 방문자에게 보이는 문구. */
+const UNAVAILABLE_TEXT = "지금은 AI 답변을 쓸 수 없습니다. 잠시 후 다시 시도해 주세요.";
+
 type ChatTurn = { role: "user" | "assistant"; content: string };
 
 function clientKey(req: NextRequest): string {
@@ -96,10 +99,10 @@ function resolveModel(): string {
 export async function POST(req: NextRequest) {
   const apiKey = process.env.CLAUDE_API_KEY?.trim();
   if (!apiKey) {
-    return NextResponse.json(
-      { error: "CLAUDE_API_KEY가 설정되어 있지 않습니다." },
-      { status: 500 },
-    );
+    // 설정 이름은 방문자에게 보이지 않게 서버 로그에만 남긴다.
+    // eslint-disable-next-line no-console
+    console.error("[portfolio-chat] CLAUDE_API_KEY is not set");
+    return NextResponse.json({ error: UNAVAILABLE_TEXT }, { status: 503 });
   }
 
   if (isRateLimited(clientKey(req), Date.now())) {
@@ -136,12 +139,19 @@ export async function POST(req: NextRequest) {
         messages: turns,
       }),
     });
-  } catch {
+  } catch (err) {
+    // eslint-disable-next-line no-console
+    console.error("[portfolio-chat] upstream fetch failed", err);
     return NextResponse.json({ error: "답변 생성에 실패했습니다." }, { status: 502 });
   }
 
   if (!upstream.ok) {
-    return NextResponse.json({ error: "답변 생성에 실패했습니다." }, { status: 502 });
+    // 401이면 키가 무효다. 원인을 알 수 있게 상태와 본문 앞부분만 로그에 남긴다.
+    const detail = (await upstream.text().catch(() => "")).slice(0, 300);
+    // eslint-disable-next-line no-console
+    console.error(`[portfolio-chat] upstream ${upstream.status}: ${detail}`);
+    const error = upstream.status === 401 ? UNAVAILABLE_TEXT : "답변 생성에 실패했습니다.";
+    return NextResponse.json({ error }, { status: 502 });
   }
 
   const data = (await upstream.json()) as { content?: { type: string; text?: string }[] };

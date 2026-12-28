@@ -43,6 +43,8 @@ class RiserHeadlineResponse:
     #: `weekly` · `ple` · `news`
     category: str | None = None
     show: str | None = None
+    #: 이름을 찾은 곳 — `title` · `body`(본문에서만 언급, 화면이 따로 표시한다).
+    matched_in: str = "title"
 
 
 @dataclass(frozen=True)
@@ -62,6 +64,8 @@ class PageviewRiserResponse:
     tags: list[RiserTagResponse] = field(default_factory=list)
     #: 그 주 허용 매체 헤드라인 중 제목에 이름이 있는 것(최신순, 최대 셋).
     headlines: list[RiserHeadlineResponse] = field(default_factory=list)
+    #: 조회수를 센 영어 위키백과 문서 제목 — 화면이 선수 사진을 찾는 열쇠.
+    article_title: str | None = None
 
 
 @dataclass(frozen=True)

@@ -6,7 +6,11 @@
   잃었다, PLE에 나왔다·이겼다. 주간 TV 쇼·부상·계약 소식은 DB에 없어서 꼬리표가
   없는 주가 많다. 그게 정상이다(없는 근거를 만들지 않는다).
 - **헤드라인**: 허용한 레슬링 매체 RSS에서 모은 제목 중 그 주에 나왔고 제목에 선수
-  이름이 있는 것. 제목과 출처·링크만 보여 준다 — 요약하지 않는다.
+  이름이 있는 것. 제목과 출처·링크만 보여 준다 — 요약하지 않는다. 제목에 이름이 있는
+  기사가 하나도 없을 때만 **본문(RSS 요약)에 이름이 나온 기사**로 내려간다 — 정체를
+  감춘 가면 선수 기사처럼 제목이 이름을 일부러 피하는 경우다(2026-12-28 Josh Briggs ×11.5).
+  본문 글은 저장하지 않고 수집할 때 찾은 명부 이름(`body_names`)만 둔다. 화면은 이것을
+  「본문에서 언급」으로 따로 표시한다 — 지나가는 언급일 수 있어서다.
 
 이름 판정은 **단어 경계**로 한다. 그냥 포함 검사면 `Penta`가 `Pentagon`에,
 `Bayley`가 다른 낱말 일부에 걸린다. 대소문자와 악센트(`Fénix`↔`Fenix`)는 무시한다.
@@ -16,7 +20,8 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from dataclasses import dataclass
+from collections.abc import Callable
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 
 
@@ -74,6 +79,29 @@ class Headline:
     #: `headline_classifier` 결과 — `None`이면 화면에 내지 않는 제목이다.
     category: str | None = None
     show: str | None = None
+    #: 수집할 때 RSS 본문(요약)에서 찾은 명부 이름 — 본문 글 자체는 두지 않는다.
+    body_names: tuple[str, ...] = ()
+    #: 수집 중에만 들고 있는 본문 글 — 이름을 뽑은 뒤 버린다(표에 칸이 없다).
+    summary: str | None = None
+    #: `headlines_for` 가 어디서 이름을 찾았는지 — `title` · `body`.
+    matched_in: str = "title"
+
+
+def names_in_text(
+    names: list[str] | tuple[str, ...], text: str | None
+) -> tuple[str, ...]:
+    """`text` 가 온전한 낱말로 언급하는 이름들 — 명부 순서 그대로, 중복 없이."""
+    if not text:
+        return ()
+    folded = _fold(text)
+    found: list[str] = []
+    for name in names:
+        needle = _fold(name).strip()
+        if not needle or needle not in folded:
+            continue  # 정규식 전에 싼 포함 검사로 거른다 — 명부가 230명이다.
+        if mentions(name, text) and name not in found:
+            found.append(name)
+    return tuple(found)
 
 
 @dataclass(frozen=True)
@@ -133,18 +161,32 @@ def headlines_for(
     limit: int = 3,
     aliases: tuple[str, ...] = (),
 ) -> list[Headline]:
-    """제목에 이름(또는 지금 활동명)이 있는 기사 — 최신순, 같은 제목은 하나만."""
+    """제목에 이름(또는 지금 활동명)이 있는 기사 — 최신순, 같은 제목은 하나만.
+
+    제목에서 하나도 못 찾았을 때만 본문 이름(`body_names`)으로 내려가고, 그렇게 고른
+    기사는 `matched_in="body"` 로 돌려준다. 제목 근거와 섞지 않는다 — 제목에 이름이
+    있는 기사가 하나라도 있으면 그쪽이 더 곧은 근거다.
+    """
     names = (name, *aliases)
-    picked: list[Headline] = []
-    seen_titles: set[str] = set()
-    for headline in sorted(headlines, key=lambda h: h.published_at, reverse=True):
-        if not mentions_any(names, headline.title):
-            continue
-        key = _fold(headline.title)
-        if key in seen_titles:
-            continue
-        seen_titles.add(key)
-        picked.append(headline)
-        if len(picked) >= limit:
-            break
-    return picked
+    folded_names = {_fold(n) for n in names}
+
+    def pick(matches: Callable[[Headline], bool]) -> list[Headline]:
+        picked: list[Headline] = []
+        seen_titles: set[str] = set()
+        for headline in sorted(headlines, key=lambda h: h.published_at, reverse=True):
+            if not matches(headline):
+                continue
+            key = _fold(headline.title)
+            if key in seen_titles:
+                continue
+            seen_titles.add(key)
+            picked.append(headline)
+            if len(picked) >= limit:
+                break
+        return picked
+
+    in_title = pick(lambda h: mentions_any(names, h.title))
+    if in_title:
+        return in_title
+    in_body = pick(lambda h: any(_fold(n) in folded_names for n in h.body_names))
+    return [replace(h, matched_in="body") for h in in_body]

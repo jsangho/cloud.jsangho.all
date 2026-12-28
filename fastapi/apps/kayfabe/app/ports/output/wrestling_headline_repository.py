@@ -19,6 +19,11 @@ class WrestlingHeadlineRepository(ABC):
         ...
 
     @abstractmethod
+    async def fill_body_names(self, headlines: list[Headline]) -> int:
+        """이미 있는 행 중 `body_names` 가 NULL인 것을 채우고 채운 수를 돌려준다."""
+        ...
+
+    @abstractmethod
     async def pending_translations(self, limit: int) -> list[tuple[int, str]]:
         """화면에 낼(분류된) 제목 중 아직 번역이 없는 것 — 최신순 `(id, 원문)`."""
         ...

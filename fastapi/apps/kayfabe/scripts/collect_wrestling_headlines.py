@@ -2,7 +2,8 @@
 
 1. 허용 매체 피드를 받는다(`headline_feed_collector.FEEDS`).
 2. 제목을 분류한다 — 위클리 리포트 · PLE 리포트 · 뉴스 · 숨김(`headline_classifier`).
-3. 처음 보는 링크만 넣는다.
+   본문(RSS 요약)에서 명부 이름을 찾아 `body_names` 로 남긴다 — 본문 글은 버린다.
+3. 처음 보는 링크만 넣는다. 이미 있는데 `body_names` 가 빈(칸이 생기기 전) 행은 채운다.
 4. 화면에 낼 제목 중 번역이 없는 것을 묶어서 옮긴다(Groq). 사람 이름은 명부의 한글
    표기를 용어집으로 준다. 실패한 것은 다음 번에 다시.
 
@@ -41,6 +42,7 @@ from kayfabe.adapter.outbound.translation.llm_headline_translator import (  # no
 )
 from kayfabe.domain.services.headline_classifier import classify  # noqa: E402
 from kayfabe.domain.services.headline_glossary import glossary_for  # noqa: E402
+from kayfabe.domain.services.riser_reasons import names_in_text  # noqa: E402
 from ontology.dependencies.groq_generation_provider import (  # noqa: E402
     get_groq_generation_use_case,
 )
@@ -75,17 +77,23 @@ async def main(*, apply: bool) -> int:
         classified = []
         for h in headlines:
             kind = classify(h.title, names)
+            # 본문 글은 여기서 버린다 — 표에는 거기서 찾은 이름만 간다.
+            h = replace(h, body_names=names_in_text(names, h.summary), summary=None)
             classified.append(
                 replace(h, category=kind.category, show=kind.show) if kind else h
             )
         counts = collections.Counter(h.category or "숨김" for h in classified)
         print("분류: " + " · ".join(f"{k} {v}" for k, v in counts.most_common()))
+        with_body = sum(1 for h in classified if h.body_names)
+        print(f"본문에 명부 이름이 나온 기사 {with_body}건")
         if not apply:
             print("드라이런 — 쓰지 않았습니다(--apply).")
             return 0
 
         added = await repository.add_new(classified)
         print(f"새 헤드라인 {added}건")
+        filled = await repository.fill_body_names(classified)
+        print(f"본문 이름 채움(기존 행) {filled}건")
 
         generator = get_groq_generation_use_case()
         if generator is None:
