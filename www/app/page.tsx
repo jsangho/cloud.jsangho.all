@@ -56,6 +56,7 @@ const CORE_SKILLS = [
   "Python",
   "FastAPI",
   "TypeScript",
+  "Java",
   "Next.js",
   "PostgreSQL",
   "Docker",
