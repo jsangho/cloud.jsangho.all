@@ -65,6 +65,27 @@ class WikiPageviewPgRepository(WikiPageviewRepository, WikiPageviewReadRepositor
             for name, views, days in rows.all()
         }
 
+    async def article_titles(self, wrestler_names: list[str]) -> dict[str, str]:
+        if not wrestler_names:
+            return {}
+        rows = await self.db.execute(
+            select(
+                WikiPageviewModel.wrestler_name,
+                WikiPageviewModel.article_title,
+                func.sum(WikiPageviewModel.views).label("total"),
+            )
+            .where(WikiPageviewModel.wrestler_name.in_(wrestler_names))
+            .group_by(WikiPageviewModel.wrestler_name, WikiPageviewModel.article_title)
+            .order_by(
+                WikiPageviewModel.wrestler_name,
+                func.sum(WikiPageviewModel.views).desc(),
+            )
+        )
+        titles: dict[str, str] = {}
+        for name, title, _total in rows.all():
+            titles.setdefault(name, title)
+        return titles
+
     async def latest_day(self, article_title: str) -> date | None:
         result = await self.db.execute(
             select(func.max(WikiPageviewModel.day)).where(

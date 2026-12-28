@@ -45,6 +45,8 @@ class RiserHeadlineSchema(_Camel):
     """`weekly`(위클리 리포트) · `ple`(PLE 리포트) · `news`"""
     show: str | None = None
     """위클리면 쇼 이름, PLE면 대회 이름."""
+    matched_in: str = Field(default="title", alias="matchedIn")
+    """`title` · `body` — 급상승 근거에서만 `body` 가 나온다(본문에서만 언급된 기사)."""
 
 
 class HeadlinePageSchema(_Camel):
@@ -62,6 +64,8 @@ class PageviewRiserSchema(_Camel):
     """그 주에 DB에 남은 일(타이틀 변동·PLE). 없으면 빈 목록."""
     headlines: list[RiserHeadlineSchema] = Field(default_factory=list)
     """그 주 허용 매체 헤드라인 중 제목에 이름이 있는 것 — 최신순 최대 셋."""
+    article_title: str | None = Field(default=None, alias="articleTitle")
+    """조회수를 센 영어 위키백과 문서 제목 — 화면이 선수 사진을 찾는 열쇠."""
 
 
 class PageviewRisersSchema(_Camel):

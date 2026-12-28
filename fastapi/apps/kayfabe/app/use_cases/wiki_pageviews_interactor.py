@@ -98,6 +98,9 @@ class WikiPageviewsInteractor(WikiPageviewsUseCase):
         )
         # 근거는 **오른 주(current)** 안에서만 찾는다 — 그 앞 주 일은 이번 급등의
         # 원인이라고 말할 수 없다.
+        titles = await self._repository.article_titles(
+            [r.wrestler_name for r in risers]
+        )
         changes, appearances, headlines = [], [], []
         aliases: dict[str, tuple[str, ...]] = {}
         if self._evidence is not None and risers:
@@ -119,6 +122,7 @@ class WikiPageviewsInteractor(WikiPageviewsUseCase):
                     current_views=r.current_views,
                     previous_views=r.previous_views,
                     ratio=round(r.ratio, 3),
+                    article_title=titles.get(r.wrestler_name),
                     tags=[
                         RiserTagResponse(
                             kind=t.kind, label=t.label, on=t.on.isoformat()
@@ -139,6 +143,7 @@ class WikiPageviewsInteractor(WikiPageviewsUseCase):
                             title_ko=h.title_ko,
                             category=h.category,
                             show=h.show,
+                            matched_in=h.matched_in,
                         )
                         for h in headlines_for(
                             r.wrestler_name,

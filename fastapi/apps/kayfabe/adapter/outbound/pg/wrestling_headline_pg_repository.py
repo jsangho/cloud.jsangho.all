@@ -33,6 +33,7 @@ def to_headline(row: WrestlingHeadlineModel) -> Headline:
         title_ko=row.title_ko,
         category=row.category,
         show=row.show,
+        body_names=tuple(row.body_names or ()),
     )
 
 
@@ -70,6 +71,7 @@ class WrestlingHeadlinePgRepository(
                 "published_at": h.published_at,
                 "category": h.category,
                 "show": h.show,
+                "body_names": list(h.body_names),
             }
             for h in headlines
             if len(h.url) <= 1000
@@ -83,6 +85,21 @@ class WrestlingHeadlinePgRepository(
             .returning(WrestlingHeadlineModel.id)
         )
         return len((await self.db.execute(statement)).all())
+
+    async def fill_body_names(self, headlines: list[Headline]) -> int:
+        """이미 있는 행 중 `body_names` 가 비어 있는(칸이 생기기 전) 것을 채운다."""
+        filled = 0
+        for h in headlines:
+            result = await self.db.execute(
+                update(WrestlingHeadlineModel)
+                .where(
+                    WrestlingHeadlineModel.url == h.url,
+                    WrestlingHeadlineModel.body_names.is_(None),
+                )
+                .values(body_names=list(h.body_names))
+            )
+            filled += result.rowcount or 0
+        return filled
 
     async def pending_translations(self, limit: int) -> list[tuple[int, str]]:
         rows = await self.db.execute(

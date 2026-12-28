@@ -1,4 +1,8 @@
-"""레슬링 매체 RSS에서 헤드라인을 받는다 — 제목·링크·발행 시각만.
+"""레슬링 매체 RSS에서 헤드라인을 받는다 — 제목·링크·발행 시각 (+ 본문은 잠깐).
+
+본문(RSS `description`·`content:encoded`·Atom `summary`·`content`)은 `Headline.summary`
+에 **잠깐만** 싣는다 — 수집 스크립트가 거기서 명부 이름을 뽑고 버린다. 표에는 본문 칸이
+없다(2026-12-28 · 제목이 이름을 감춘 가면 선수 기사를 급상승 근거로 잇기 위해).
 
 ## 매체를 고른 기준 (2026-12-28 실측)
 
@@ -17,6 +21,7 @@ from __future__ import annotations
 
 import html
 import logging
+import re
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -42,6 +47,19 @@ _TIMEOUT = httpx.Timeout(20.0)
 #: 피드 하나가 이보다 크면 읽지 않는다 — 비정상 응답을 파서에 넣지 않는다.
 _MAX_BYTES = 3 * 1024 * 1024
 _ATOM = "{http://www.w3.org/2005/Atom}"
+_CONTENT = "{http://purl.org/rss/1.0/modules/content/}encoded"
+#: 본문은 이름만 찾고 버린다 — 이보다 길면 자른다(전문을 싣는 매체가 있다).
+_SUMMARY_MAX = 20_000
+_TAG = re.compile(r"<[^>]+>")
+
+
+def _plain(markup: str | None) -> str | None:
+    """HTML 조각 → 글자만. 이름 찾기에만 쓰니 서식은 버려도 된다."""
+    if not markup:
+        return None
+    text = html.unescape(_TAG.sub(" ", markup))
+    text = " ".join(text.split())
+    return text[:_SUMMARY_MAX] or None
 
 
 def _parse_time(text: str | None) -> datetime | None:
@@ -70,10 +88,19 @@ def parse_feed(xml_bytes: bytes, *, fallback_source: str) -> list[Headline]:
         title = html.unescape(node.findtext("title") or "").strip()
         link = (node.findtext("link") or "").strip()
         published = _parse_time(node.findtext("pubDate"))
+        summary = _plain(
+            " ".join(
+                t for t in (node.findtext("description"), node.findtext(_CONTENT)) if t
+            )
+        )
         if title and link.startswith("http") and published:
             items.append(
                 Headline(
-                    urlparse(link).netloc or fallback_source, title, link, published
+                    urlparse(link).netloc or fallback_source,
+                    title,
+                    link,
+                    published,
+                    summary=summary,
                 )
             )
     for node in root.iter(f"{_ATOM}entry"):
@@ -83,10 +110,24 @@ def parse_feed(xml_bytes: bytes, *, fallback_source: str) -> list[Headline]:
         published = _parse_time(
             node.findtext(f"{_ATOM}published") or node.findtext(f"{_ATOM}updated")
         )
+        summary = _plain(
+            " ".join(
+                t
+                for t in (
+                    node.findtext(f"{_ATOM}summary"),
+                    node.findtext(f"{_ATOM}content"),
+                )
+                if t
+            )
+        )
         if title and link.startswith("http") and published:
             items.append(
                 Headline(
-                    urlparse(link).netloc or fallback_source, title, link, published
+                    urlparse(link).netloc or fallback_source,
+                    title,
+                    link,
+                    published,
+                    summary=summary,
                 )
             )
     return items

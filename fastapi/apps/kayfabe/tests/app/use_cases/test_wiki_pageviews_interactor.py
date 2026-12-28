@@ -37,6 +37,9 @@ class _FakeRepo(WikiPageviewReadRepository):
                 out[name] = WeekTotal(views=sum(inside), days=len(inside))
         return out
 
+    async def article_titles(self, wrestler_names: list[str]) -> dict[str, str]:
+        return {n: f"{n} (wrestler)" for n in wrestler_names if n in self._views}
+
 
 def _series(per_day_prev: int, per_day_now: int) -> dict[date, int]:
     out: dict[date, int] = {}
@@ -78,6 +81,8 @@ async def test_risers_use_baseline_and_report_denominator() -> None:
     assert result.compared == 2
     assert [r.wrestler_name for r in result.risers] == ["Riser"]
     assert result.risers[0].ratio == 3.0
+    # 사진을 찾을 열쇠 — 조회수를 센 문서 제목이 그대로 실린다.
+    assert result.risers[0].article_title == "Riser (wrestler)"
 
 
 @pytest.mark.asyncio

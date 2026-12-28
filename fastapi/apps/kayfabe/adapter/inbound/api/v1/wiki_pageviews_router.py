@@ -99,6 +99,7 @@ def risers_to_schema(dto: PageviewRisersResponse) -> PageviewRisersSchema:
                 current_views=r.current_views,
                 previous_views=r.previous_views,
                 ratio=r.ratio,
+                article_title=r.article_title,
                 tags=[
                     RiserTagSchema(kind=t.kind, label=t.label, on=t.on) for t in r.tags
                 ],
@@ -111,6 +112,7 @@ def risers_to_schema(dto: PageviewRisersResponse) -> PageviewRisersSchema:
                         title_ko=h.title_ko,
                         category=h.category,
                         show=h.show,
+                        matched_in=h.matched_in,
                     )
                     for h in r.headlines
                 ],

@@ -140,8 +140,9 @@ class RiserEvidencePgRepository(RiserEvidenceRepository):
                     select(WrestlingHeadlineModel).where(
                         WrestlingHeadlineModel.published_at >= lo,
                         WrestlingHeadlineModel.published_at < hi,
-                        # 분류 안 된(WWE와 무관한) 제목은 근거로도 내지 않는다.
-                        WrestlingHeadlineModel.category.is_not(None),
+                        # 분류 필터는 걸지 않는다(2026-12-28) — WWE 선수가 타 단체(AAA)에
+                        # 나온 기사가 곧 조회수 급등의 원인일 수 있다. `/news` 는 그대로
+                        # WWE 무대 제목만 낸다(`search`).
                     )
                 )
             )

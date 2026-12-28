@@ -33,3 +33,13 @@ class WikiPageviewReadRepository(ABC):
         방출 소식이 곧 조회수 급등의 원인이라 오히려 상위에 잘 걸린다.
         """
         ...
+
+    @abstractmethod
+    async def article_titles(self, wrestler_names: list[str]) -> dict[str, str]:
+        """선수 이름 → 그 조회수를 센 영어 위키백과 문서 제목.
+
+        한 선수에 문서가 둘이면(개명·이동) 조회수 합이 큰 쪽 하나. 행이 없는 이름은
+        빠진다. 화면이 선수 사진(위키미디어 공용 자유 라이선스)을 찾을 때 쓴다 —
+        링네임으로 다시 찾으면 동명이인·동음이의 문서를 집는다.
+        """
+        ...

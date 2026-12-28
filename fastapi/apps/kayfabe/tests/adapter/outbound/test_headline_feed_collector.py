@@ -36,3 +36,19 @@ def test_atom_entries_parse() -> None:
 def test_entity_declarations_are_refused() -> None:
     evil = b'<?xml version="1.0"?><!DOCTYPE r [<!ENTITY a "aaaa">]><rss><channel></channel></rss>'
     assert parse_feed(evil, fallback_source="x") == []
+
+
+def test_rss_body_is_carried_as_plain_text_for_name_extraction() -> None:
+    """본문은 이름을 뽑으려고 잠깐 싣는다 — HTML은 벗기고 엔티티는 푼다."""
+    feed = b"""<?xml version="1.0"?><rss xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel>
+<item><title>Mystery man comes to Psycho Clown&#8217;s aid</title><link>https://www.postwrestling.com/a</link>
+<pubDate>Sun, 27 Dec 2026 14:00:22 +0000</pubDate>
+<description>AAA night two recap</description>
+<content:encoded><![CDATA[<p>Viewers noted the chest tattoo of NXT&#8217;s <b>Josh Briggs</b>.</p>]]></content:encoded>
+</item></channel></rss>"""
+    [item] = parse_feed(feed, fallback_source="x")
+    assert (
+        item.summary
+        == "AAA night two recap Viewers noted the chest tattoo of NXT’s Josh Briggs ."
+    )
+    assert item.body_names == ()  # 이름 판정은 수집 스크립트가 명부로 한다

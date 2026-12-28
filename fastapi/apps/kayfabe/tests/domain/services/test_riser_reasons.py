@@ -112,3 +112,33 @@ def test_active_ring_name_counts_as_the_wrestler() -> None:
         aliases=("El Grande Americano",),
     )
     assert [t.kind for t in tags] == ["ple_win"]
+
+
+def test_names_in_text_finds_roster_names_word_bounded() -> None:
+    from kayfabe.domain.services.riser_reasons import names_in_text
+
+    text = "Fans noted the chest tattoo of NXT's Josh Briggs; not Pentagon."
+    assert names_in_text(["Penta", "Josh Briggs", "Bayley"], text) == ("Josh Briggs",)
+    assert names_in_text(["Josh Briggs"], None) == ()
+
+
+def test_body_mentions_are_a_fallback_only_and_marked() -> None:
+    """제목이 이름을 감춘 기사(가면 선수)는 본문 이름으로 잇되, 제목 근거와 섞지 않는다."""
+    masked = Headline(
+        "www.postwrestling.com",
+        "Mystery man comes to Psycho Clown's aid",
+        "https://p/a",
+        datetime(2026, 12, 27, tzinfo=UTC),
+        body_names=("Josh Briggs",),
+    )
+    picked = headlines_for("Josh Briggs", [masked])
+    assert [(p.url, p.matched_in) for p in picked] == [("https://p/a", "body")]
+
+    titled = Headline(
+        "www.fightful.com",
+        "Josh Briggs returns",
+        "https://f/b",
+        datetime(2026, 12, 25, tzinfo=UTC),
+    )
+    picked = headlines_for("Josh Briggs", [masked, titled])
+    assert [(p.url, p.matched_in) for p in picked] == [("https://f/b", "title")]
