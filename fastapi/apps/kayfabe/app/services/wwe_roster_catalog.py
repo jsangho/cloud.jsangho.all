@@ -23,7 +23,7 @@ ROSTER_SOURCE = "wwe_active_roster_cleaned.csv (Evolve 브랜드 제외)"
 RETAINED_FOR_RECORDS: frozenset[str] = frozenset(
     {
         "Brock Lesnar",  # ple_matches 3건 (2026-08-03 방출)
-        "Cruz Montana",  # ple_matches 1건
+        "Bronson Reed",  # ple_matches 1건 (2026-11-27 별세)
     }
 )
 
@@ -85,13 +85,6 @@ WWE_ROSTER: list[RosterEntry] = [
         "height_cm": 183.0,
         "weight_kg": 150.0,
         "birth_date": "1988-08-25",
-    },
-    {
-        "name": "Brutus Creed",
-        "real_name": "Drew Allan Kasper",
-        "height_cm": 180.0,
-        "weight_kg": 128.0,
-        "birth_date": "1996-05-13",
     },
     {
         "name": "Chad Gable",
@@ -204,13 +197,6 @@ WWE_ROSTER: list[RosterEntry] = [
         "height_cm": 185.0,
         "weight_kg": 104.0,
         "birth_date": "1988-05-01",
-    },
-    {
-        "name": "Julius Creed",
-        "real_name": "Jacob Andrew Kasper",
-        "height_cm": 191.0,
-        "weight_kg": 104.0,
-        "birth_date": "1994-10-03",
     },
     {
         "name": "LA Knight",
