@@ -14,6 +14,8 @@ PAGES = {
     "Kyoki": WikiTitle("Kyoki", "Kyoki (album)"),
     "IYO SKY": WikiTitle("IYO SKY", "Iyo Sky"),
     "Penta": WikiTitle("Penta", "Penta", is_disambiguation=True),
+    "Angel": WikiTitle("Angel", "Angel"),  # 천사 문서 — 동음이의가 아니다
+    "Angel Garza": WikiTitle("Angel Garza", "Angel Garza"),
     "A": WikiTitle("A", "Same Page"),
     "B": WikiTitle("B", "Same Page"),
 }
@@ -50,3 +52,10 @@ async def test_ambiguous_missing_and_shared_are_skipped() -> None:
 @pytest.mark.asyncio
 async def test_resolver_failure_is_none() -> None:
     assert await choose_titles(["IYO SKY"], _Titles(fail=True)) is None
+
+
+@pytest.mark.asyncio
+async def test_pinned_name_uses_only_the_pinned_article() -> None:
+    choice = await choose_titles(["Angel"], _Titles())
+    assert choice is not None
+    assert choice.chosen == {"Angel": "Angel Garza"}

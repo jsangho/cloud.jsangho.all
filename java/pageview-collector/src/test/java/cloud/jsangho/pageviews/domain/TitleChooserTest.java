@@ -51,6 +51,25 @@ class TitleChooserTest {
     }
 
     @Test
+    void 고정된_이름은_고정_문서만_보고_이름_그대로의_문서를_쓰지_않는다() {
+        Map<String, WikiTitle> resolved = Map.of(
+                "Angel", doc("Angel", "Angel"),
+                "Angel Garza", doc("Angel Garza", "Angel Garza"));
+        assertEquals(Map.of("Angel", "Angel Garza"), TitleChooser.choose(List.of("Angel"), resolved).chosen());
+        assertEquals(List.of("Angel Garza"), TitleChooser.queries(List.of("Angel")));
+    }
+
+    @Test
+    void 고정_문서가_없으면_규칙으로_돌아가지_않고_뺀다() {
+        Map<String, WikiTitle> resolved = Map.of(
+                "Angel", doc("Angel", "Angel"),
+                "Angel Garza", new WikiTitle("Angel Garza", null, false));
+        TitleChoice choice = TitleChooser.choose(List.of("Angel"), resolved);
+        assertEquals(Map.of(), choice.chosen());
+        assertEquals("고정 문서 없음(Angel Garza)", choice.skipped().get("Angel"));
+    }
+
+    @Test
     void 질의는_접미사_전부_다음_이름_전부이고_공백을_정리한다() {
         assertEquals(List.of("A (wrestler)", "B (wrestler)", "A", "B"),
                 TitleChooser.queries(List.of(" A ", "", "B")));

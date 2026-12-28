@@ -18,6 +18,12 @@ from ontology.app.ports.output.wiki_title_port import WikiTitlePort
 
 _SUFFIX = " (wrestler)"
 
+#: 규칙이 엉뚱한 문서를 집는 이름 → 그 선수의 문서. Java `TitleChooser.PINNED` 와 같은 표다.
+#: `이름 (wrestler)` 가 없고 이름 그대로의 문서가 **동음이의가 아닌 다른 주제**면 규칙이 못
+#: 거른다 — `Angel` 은 종교의 천사 문서라 2026-12-28 까지 천사 조회수를 셌다. 고정된 이름은
+#: 이 문서만 보고, 없으면 고르지 않는다(규칙으로 되돌아가지 않는다).
+_PINNED: dict[str, str] = {"Angel": "Angel Garza"}
+
 
 @dataclass(frozen=True)
 class TitleChoice:
@@ -32,13 +38,25 @@ async def choose_titles(
 ) -> TitleChoice | None:
     """해석 요청이 실패하면 `None` — 절반만 고른 표로 수집을 이어가지 않는다."""
     wanted = [n.strip() for n in names if n and n.strip()]
-    resolved = await titles.resolve([*(n + _SUFFIX for n in wanted), *wanted])
+    resolved = await titles.resolve(
+        [
+            *(n + _SUFFIX for n in wanted if n not in _PINNED),
+            *(_PINNED.get(n, n) for n in wanted),
+        ]
+    )
     if resolved is None:
         return None
 
     picked: dict[str, str] = {}
     skipped: dict[str, str] = {}
     for name in wanted:
+        if name in _PINNED:
+            pinned = resolved.get(_PINNED[name])
+            if pinned is not None and pinned.is_usable:
+                picked[name] = pinned.canonical or ""
+            else:
+                skipped[name] = f"고정 문서 없음({_PINNED[name]})"
+            continue
         suffixed = resolved.get(name + _SUFFIX)
         plain = resolved.get(name)
         if suffixed is not None and suffixed.is_usable:
