@@ -144,3 +144,20 @@ jobs:
       - run: flutter analyze flutter/
 
       - run: dart format --set-exit-if-changed flutter/
+
+  java:
+    name: Java (Maven 빌드 · JUnit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: java/pageview-collector/pom.xml
+
+      # `package`가 테스트까지 돈다 — 실패하면 jar가 안 만들어진다.
+      - run: mvn -q -B package
+        working-directory: java/pageview-collector
