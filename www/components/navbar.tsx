@@ -8,7 +8,6 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { KayfabeLogo } from "@/components/kayfabe-logo";
 import { MORE_GROUPS, MoreMenu, isMorePath } from "@/components/more-menu";
 import { WeatherWidget } from "@/components/weather-widget";
-import { WweTicker } from "@/components/wwe-ticker";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserNavBadge } from "@/components/user-nav-badge";
 import { useAuth } from "@/context/auth-context";
@@ -117,9 +116,8 @@ export function Navbar() {
     <NavLink
       href="/login"
       active={isLogin}
-      champion
       fullWidth={mobileOpen}
-      icon={<LogIn className="h-3.5 w-3.5 shrink-0 text-brand-400" aria-hidden />}
+      icon={<LogIn className="h-3.5 w-3.5 shrink-0" aria-hidden />}
     >
       로그인
     </NavLink>
@@ -240,8 +238,6 @@ export function Navbar() {
           </nav>
         </div>
       )}
-
-      <WweTicker />
     </header>
   );
 }
