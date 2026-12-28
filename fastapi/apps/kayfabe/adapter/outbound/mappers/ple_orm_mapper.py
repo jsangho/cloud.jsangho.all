@@ -44,6 +44,7 @@ def match_to_read(row: PleMatchModel) -> PleMatchReadQuery:
         ai_pick_name=row.ai_pick_name,
         ai_correct=row.ai_correct,
         point_value=row.point_value,
+        duration_seconds=row.duration_seconds,
     )
 
 
@@ -59,6 +60,7 @@ def event_to_read(event: PleEventModel) -> PleEventReadQuery:
         matches=[
             match_to_read(m) for m in sorted(event.matches, key=lambda x: x.sort_order)
         ],
+        attendance=event.attendance,
     )
 
 

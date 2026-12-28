@@ -150,6 +150,7 @@ class PleEventsInteractor(PleEventsUseCase):
                     ai_pick_name=row.ai_pick_name,
                     ai_correct=row.ai_correct,
                     point_value=row.point_value,
+                    duration_seconds=row.duration_seconds,
                 )
             )
 
@@ -162,6 +163,7 @@ class PleEventsInteractor(PleEventsUseCase):
             finished_at=event.finished_at,
             matches=matches_out,
             updated_at=event.updated_at,
+            attendance=event.attendance,
         )
 
     async def list_results(self, year: int) -> PleResultsResponse:

@@ -337,3 +337,93 @@ export type StaffDirectory = {
 export function fetchStaff(): Promise<StaffDirectory | null> {
   return getJson<StaffDirectory>("/staff");
 }
+
+/**
+ * 벨트 역대 재위 한 줄 — 위키 타이틀 이력 문서에서 옮긴 값이다 (2026-12-28).
+ * 획득 카탈로그(`BeltDetail`)와 **출처가 다르다** — 섞어서 세지 않는다.
+ */
+export type TitleReignRow = {
+  order: number;
+  /** 공석이면 `null`. */
+  champion: string | null;
+  isVacancy: boolean;
+  reignNumber: number | null;
+  /** ISO 날짜. 날이 없는 옛 기록은 `null`. */
+  wonOn: string | null;
+  /** 끝난 재위는 표의 값, 지금 재위는 `today`까지 센 값. 공석·모름은 `null`. */
+  days: number | null;
+  isCurrent: boolean;
+  event: string | null;
+  location: string | null;
+};
+
+export type TitleReignSummary = {
+  reignCount: number;
+  championCount: number;
+  longest: { champion: string; days: number; isCurrent: boolean } | null;
+  /** 동률이면 전부. */
+  mostReigns: string[];
+  mostReignsCount: number;
+  /** 일수를 몰라 최장 재위 비교에서 빠진 재위 수. */
+  undated: number;
+};
+
+export type BeltReigns = {
+  beltName: string;
+  today: string;
+  sourceTitle: string | null;
+  sourceRevision: string | null;
+  /** 문서 순서(오래된 것부터). 이력을 못 옮긴 벨트는 빈 배열이다. */
+  reigns: TitleReignRow[];
+  summary: TitleReignSummary | null;
+};
+
+export function fetchBeltReigns(beltName: string): Promise<BeltReigns | null> {
+  return getJson<BeltReigns>(`/championships/${encodeURIComponent(beltName)}/reigns`);
+}
+
+/** 위키 조회수 하루치. `day`는 UTC 기준 하루다(위키미디어가 그렇게 센다). */
+export type PageviewPoint = { day: string; views: number };
+
+export type WrestlerPageviews = {
+  wrestlerName: string;
+  start: string;
+  /** 받아 둔 마지막 날 — 오늘이 아니다. */
+  end: string;
+  /** 값이 있는 날만. 빈 날을 0으로 채우지 않는다. */
+  points: PageviewPoint[];
+  weekTotal: number;
+  /** `weekTotal`을 센 날 수(분모). 7보다 작으면 빠진 날이 있다. */
+  weekDays: number;
+};
+
+/** 기록이 없으면 `null` (404). */
+export function fetchWrestlerPageviews(name: string): Promise<WrestlerPageviews | null> {
+  return getJson<WrestlerPageviews>(`/wrestlers/${encodeURIComponent(name)}/pageviews`);
+}
+
+export type PageviewRiser = {
+  wrestlerName: string;
+  currentViews: number;
+  previousViews: number;
+  /** `currentViews / previousViews` — 2.0이면 두 배. */
+  ratio: number;
+};
+
+export type PageviewRisers = {
+  /** 표가 비었으면 넷 다 `null`이고 `risers`는 빈 배열이다. */
+  currentStart: string | null;
+  currentEnd: string | null;
+  previousStart: string | null;
+  previousEnd: string | null;
+  /** 지난주 합계가 이 값 아래인 선수는 순위에 없다. */
+  minBaseline: number;
+  /** 비교 대상이 된 선수 수 — 순위의 분모. */
+  compared: number;
+  risers: PageviewRiser[];
+};
+
+/** 이번 주 주목도 급상승 — 받아 둔 마지막 날까지 이레 대 그 앞 이레. */
+export function fetchPageviewRisers(limit = 10): Promise<PageviewRisers | null> {
+  return getJson<PageviewRisers>(`/pageviews/risers?limit=${limit}`);
+}

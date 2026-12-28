@@ -33,6 +33,8 @@ export type PleBoardMatch = {
   aiPick?: string | null;
   aiPickName?: string | null;
   aiCorrect?: boolean | null;
+  /** 경기 시간(초) — 위키 결과 표에서 옮긴 값. 모르면 `null`. */
+  durationSeconds?: number | null;
 };
 
 export type { PleAiRecord, PleAiStats } from "@/lib/ple-ai-stats";
@@ -47,6 +49,8 @@ export type PleBoard = {
   finishedAt?: string | null;
   matches: PleBoardMatch[];
   updatedAt: string;
+  /** 관중 수 — 위키 인포박스에서 옮긴 값. 모르면 `null`. */
+  attendance?: number | null;
 };
 
 function boardMatchToCard(m: PleBoardMatch): PleMatchCard {

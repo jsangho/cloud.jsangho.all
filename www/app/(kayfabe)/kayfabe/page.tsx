@@ -7,6 +7,7 @@ import { BirthdayCard } from "@/components/data-center/birthday-card";
 import { AiPredictionCard } from "@/components/home/ai-prediction-card";
 import { KayfabeIntro } from "@/components/home/kayfabe-intro";
 import { KpiStrip } from "@/components/home/kpi-strip";
+import { PageviewRisersCard } from "@/components/home/pageview-risers-card";
 import { PleAiScoreboard } from "@/components/ple-ai-scoreboard";
 import { LeaderboardPreview } from "@/components/leaderboard-preview";
 import { NextPleCountdownCard } from "@/components/next-ple-countdown-card";
@@ -93,7 +94,7 @@ export default function HomePage() {
         </section>
 
         {/* ── KPI — 실제 수치만 (§7·§12) ───────────────────────────────── */}
-        <section className="mx-auto w-full max-w-6xl px-4 pb-8" aria-label="서비스 현황">
+        <section className="mx-auto w-full max-w-6xl px-4 pt-6 pb-8" aria-label="서비스 현황">
           <KpiStrip />
         </section>
 
@@ -102,6 +103,8 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <NextPleCountdownCard />
             <LeaderboardPreview />
+            {/* 데이터가 없으면 스스로 사라진다 — 그때 그리드는 두 칸 그대로다. */}
+            <PageviewRisersCard className="lg:col-span-2" />
           </div>
         </section>
 
