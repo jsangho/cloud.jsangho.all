@@ -1074,6 +1074,13 @@ WWE_ROSTER: list[RosterEntry] = [
         "birth_date": "1995-10-29",
     },
     {
+        "name": "Chantel Monroe",
+        "real_name": "Derrian Gobourne",
+        "height_cm": 163.0,
+        "weight_kg": None,
+        "birth_date": "2000-01-10",
+    },
+    {
         "name": "Kelani Jordan",
         "real_name": "Lea Simone Mitchell",
         "height_cm": 165.0,
