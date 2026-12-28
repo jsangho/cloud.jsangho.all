@@ -44,3 +44,35 @@ async def test_glossary_reaches_prompt() -> None:
     )
     assert out == ["베일리, 경기 취소에 반응"]
     assert "Bayley -> 베일리" in seen[0]
+
+
+@pytest.mark.asyncio
+async def test_retries_after_rate_limit_then_gives_up() -> None:
+    from kayfabe.adapter.outbound.translation.llm_headline_translator import (
+        LlmHeadlineTranslator,
+    )
+
+    calls: list[int] = []
+    slept: list[float] = []
+
+    class _Flaky:
+        async def stream_generate(self, command):  # noqa: ANN001, ANN202
+            calls.append(1)
+            if len(calls) < 2:
+                raise RuntimeError("429 Too Many Requests")
+            yield '["번역"]'
+
+    async def _sleep(seconds: float) -> None:
+        slept.append(seconds)
+
+    ok = await LlmHeadlineTranslator(_Flaky(), sleep=_sleep).translate(["x"])  # type: ignore[arg-type]
+    assert ok == ["번역"] and len(calls) == 2 and len(slept) == 1
+
+    class _Down:
+        async def stream_generate(self, command):  # noqa: ANN001, ANN202
+            raise RuntimeError("429")
+            yield ""  # pragma: no cover
+
+    slept.clear()
+    out = await LlmHeadlineTranslator(_Down(), sleep=_sleep).translate(["a", "b"])  # type: ignore[arg-type]
+    assert out == [None, None] and len(slept) == 2
