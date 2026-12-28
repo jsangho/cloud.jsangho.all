@@ -27,6 +27,7 @@ from kayfabe.adapter.inbound.api.public_cache import (
         "/api/data-center/championships/WWE Intercontinental Championship/reigns",
         "/api/data-center/wrestlers/Roman Reigns/pageviews",
         "/api/data-center/pageviews/risers",
+        "/api/data-center/headlines",
         "/api/ple-matches/competitors",
         "/api/ple-matches/competitors/Roman Reigns",
         "/api/title-acquisitions/",

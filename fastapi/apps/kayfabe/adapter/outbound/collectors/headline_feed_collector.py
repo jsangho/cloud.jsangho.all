@@ -15,6 +15,7 @@ robots.txt는 여섯 곳 모두 피드 경로를 막지 않는다. `pwinsider.co
 
 from __future__ import annotations
 
+import html
 import logging
 import xml.etree.ElementTree as ET
 from datetime import UTC, datetime
@@ -66,7 +67,7 @@ def parse_feed(xml_bytes: bytes, *, fallback_source: str) -> list[Headline]:
     root = ET.fromstring(xml_bytes)
     items: list[Headline] = []
     for node in root.iter("item"):
-        title = (node.findtext("title") or "").strip()
+        title = html.unescape(node.findtext("title") or "").strip()
         link = (node.findtext("link") or "").strip()
         published = _parse_time(node.findtext("pubDate"))
         if title and link.startswith("http") and published:
@@ -76,7 +77,7 @@ def parse_feed(xml_bytes: bytes, *, fallback_source: str) -> list[Headline]:
                 )
             )
     for node in root.iter(f"{_ATOM}entry"):
-        title = (node.findtext(f"{_ATOM}title") or "").strip()
+        title = html.unescape(node.findtext(f"{_ATOM}title") or "").strip()
         link_node = node.find(f"{_ATOM}link")
         link = (link_node.get("href") if link_node is not None else "") or ""
         published = _parse_time(

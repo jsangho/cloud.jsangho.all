@@ -78,6 +78,7 @@ export function Navbar() {
   const isAiLab = mounted && pathname.startsWith("/ai-lab");
   const isRankings = mounted && pathname === "/rankings";
   const isRecords = mounted && (pathname === "/records" || pathname.startsWith("/records/"));
+  const isNews = mounted && pathname === "/news";
   const isMore = mounted && isMorePath(pathname);
   const isAdmin = mounted && pathname === "/admin";
   const isLogin = mounted && pathname === "/login";
@@ -123,7 +124,7 @@ export function Navbar() {
     </NavLink>
   );
 
-  /** 메인 여섯 자리 (KAYFABE 2.0). 데스크톱·모바일이 같은 목록을 그린다. */
+  /** 메인 일곱 자리 (KAYFABE 2.0 + 뉴스). 데스크톱·모바일이 같은 목록을 그린다. */
   const mainNav = (fullWidth: boolean) => (
     <>
       <NavLink href="/" active={isHome} fullWidth={fullWidth}>
@@ -159,6 +160,9 @@ export function Navbar() {
       </NavLink>
       <NavLink href="/records" active={isRecords} fullWidth={fullWidth}>
         기록
+      </NavLink>
+      <NavLink href="/news" active={isNews} fullWidth={fullWidth}>
+        뉴스
       </NavLink>
     </>
   );

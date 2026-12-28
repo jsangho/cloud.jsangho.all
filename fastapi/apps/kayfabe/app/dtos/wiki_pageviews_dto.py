@@ -38,6 +38,18 @@ class RiserHeadlineResponse:
     title: str
     url: str
     published_at: str
+    #: 기계 번역 — 없으면 화면이 원문을 낸다.
+    title_ko: str | None = None
+    #: `weekly` · `ple` · `news`
+    category: str | None = None
+    show: str | None = None
+
+
+@dataclass(frozen=True)
+class HeadlinePageResponse:
+    items: list[RiserHeadlineResponse]
+    #: 조건에 맞는 전체 수 — 「더 보기」의 분모.
+    total: int
 
 
 @dataclass(frozen=True)

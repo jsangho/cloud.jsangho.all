@@ -1,8 +1,26 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { RelatedHeadlines } from "@/components/news/related-headlines";
 import { PleResultsBoard } from "@/components/results/ple-results-board";
-import { formatPleMonth, getPleBySlug, WWE_PLE_LISTED, WWE_PLE_MONTHLY_ORDER } from "@/lib/wwe-ple";
+import {
+  formatPleMonth,
+  getPleBySlug,
+  getPleStartIso,
+  WWE_PLE_LISTED,
+  WWE_PLE_MONTHLY_ORDER,
+} from "@/lib/wwe-ple";
 import type { PleSlug } from "@/lib/wwe-ple";
+
+/**
+ * 리포트 기사를 찾을 창 — 대회 첫날부터 나흘 뒤까지(UTC 발행일). 결과 기사는 대회가 끝난
+ * 밤부터 이틀 안에 몰리고, 두 밤짜리 대회도 이 안에 든다. 날짜 미정이면 찾지 않는다.
+ */
+function pleReportWindow(startIso: string | null): { start: string; end: string } | null {
+  if (!startIso) return null;
+  const end = new Date(`${startIso}T00:00:00Z`);
+  end.setUTCDate(end.getUTCDate() + 4);
+  return { start: startIso, end: end.toISOString().slice(0, 10) };
+}
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -13,6 +31,7 @@ export function generateStaticParams() {
 export default async function ResultsEventPage({ params }: Props) {
   const { slug } = await params;
   const ple = getPleBySlug(slug);
+  const reportWindow = ple ? pleReportWindow(getPleStartIso(ple)) : null;
   if (!ple) notFound();
 
   // 감춘 대회는 이전/다음에 끼지 않는다 (`ple-event-detail`과 같은 규약).
@@ -63,6 +82,18 @@ export default async function ResultsEventPage({ params }: Props) {
         </header>
 
         <PleResultsBoard slug={ple.slug as PleSlug} />
+
+        {reportWindow && (
+          <RelatedHeadlines
+            className="mt-8"
+            heading="리포트 기사"
+            description="대회 당일부터 나흘 사이에 나온 PLE 결과·리뷰 헤드라인 · 제목은 기계 번역, 누르면 원문"
+            category="ple"
+            start={reportWindow.start}
+            end={reportWindow.end}
+            limit={8}
+          />
+        )}
       </div>
     </main>
   );

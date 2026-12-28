@@ -7,16 +7,13 @@ from collections.abc import Iterator
 from datetime import UTC, date, datetime, time, timedelta
 
 from sqlalchemy import and_, or_, select, tuple_
-from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from kayfabe.adapter.outbound.orm.ple_orm import PleEventModel, PleMatchModel
 from kayfabe.adapter.outbound.orm.title_reign_orm import TitleReignModel
 from kayfabe.adapter.outbound.orm.wrestling_headline_orm import WrestlingHeadlineModel
+from kayfabe.adapter.outbound.pg.wrestling_headline_pg_repository import to_headline
 from kayfabe.app.ports.output.riser_evidence_repository import RiserEvidenceRepository
-from kayfabe.app.ports.output.wrestling_headline_repository import (
-    WrestlingHeadlineRepository,
-)
 from kayfabe.domain.services.riser_reasons import Headline, PleAppearance, TitleChange
 
 
@@ -39,7 +36,7 @@ def _card_text(card_json: str) -> str:
         return ""
 
 
-class RiserEvidencePgRepository(RiserEvidenceRepository, WrestlingHeadlineRepository):
+class RiserEvidencePgRepository(RiserEvidenceRepository):
     def __init__(self, db: AsyncSession) -> None:
         self.db = db
 
@@ -134,33 +131,12 @@ class RiserEvidencePgRepository(RiserEvidenceRepository, WrestlingHeadlineReposi
                     select(WrestlingHeadlineModel).where(
                         WrestlingHeadlineModel.published_at >= lo,
                         WrestlingHeadlineModel.published_at < hi,
+                        # 분류 안 된(WWE와 무관한) 제목은 근거로도 내지 않는다.
+                        WrestlingHeadlineModel.category.is_not(None),
                     )
                 )
             )
             .scalars()
             .all()
         )
-        return [Headline(r.source, r.title, r.url, r.published_at) for r in rows]
-
-    async def add_new(self, headlines: list[Headline]) -> int:
-        if not headlines:
-            return 0
-        statement = (
-            insert(WrestlingHeadlineModel)
-            .values(
-                [
-                    {
-                        "source": h.source[:80],
-                        "title": h.title[:500],
-                        "url": h.url,
-                        "published_at": h.published_at,
-                    }
-                    for h in headlines
-                    if len(h.url) <= 1000
-                ]
-            )
-            .on_conflict_do_nothing(index_elements=["url"])
-            .returning(WrestlingHeadlineModel.id)
-        )
-        result = await self.db.execute(statement)
-        return len(result.all())
+        return [to_headline(r) for r in rows]

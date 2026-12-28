@@ -133,6 +133,9 @@ class WikiPageviewsInteractor(WikiPageviewsUseCase):
                             title=h.title,
                             url=h.url,
                             published_at=h.published_at.isoformat(),
+                            title_ko=h.title_ko,
+                            category=h.category,
+                            show=h.show,
                         )
                         for h in headlines_for(r.wrestler_name, headlines)
                     ],

@@ -60,6 +60,11 @@ class Headline:
     title: str
     url: str
     published_at: datetime
+    #: 기계 번역 제목 — 아직 번역 전이거나 실패했으면 `None`(화면은 원문을 낸다).
+    title_ko: str | None = None
+    #: `headline_classifier` 결과 — `None`이면 화면에 내지 않는 제목이다.
+    category: str | None = None
+    show: str | None = None
 
 
 @dataclass(frozen=True)

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ExternalLink, Search, TrendingUp } from "lucide-react";
+import { Search, TrendingUp } from "lucide-react";
+import { HeadlineItem } from "@/components/news/headline-item";
 import {
   fetchPageviewRisers,
   type PageviewRiser,
@@ -29,18 +30,6 @@ const HEADLINES_SHOWN = 2;
 function newsSearchUrl(name: string): string {
   const q = encodeURIComponent(`"${name}" WWE when:14d`);
   return `https://news.google.com/search?q=${q}&hl=en-US&gl=US&ceid=US:en`;
-}
-
-function shortSource(domain: string): string {
-  return domain.replace(/^www\./, "");
-}
-
-function shortDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("ko-KR", {
-    month: "numeric",
-    day: "numeric",
-    timeZone: "Asia/Seoul",
-  });
 }
 
 /** 타이틀 획득만 골드(성취 · §2). 나머지는 조용한 중립 칩 — 색만으로 뜻을 말하지 않고 글자로 적는다. */
@@ -91,19 +80,7 @@ function RiserRow({ riser, rank }: { riser: PageviewRiser; rank: number }) {
           </div>
         )}
         {headlines.map((headline) => (
-          <a
-            key={headline.url}
-            href={headline.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-baseline gap-1.5 text-xs text-muted-foreground hover:text-foreground"
-          >
-            <ExternalLink className="size-3 shrink-0 translate-y-0.5" aria-hidden />
-            <span className="min-w-0 truncate group-hover:underline">{headline.title}</span>
-            <span className="shrink-0 tabular-nums">
-              {shortSource(headline.source)} · {shortDate(headline.publishedAt)}
-            </span>
-          </a>
+          <HeadlineItem key={headline.url} headline={headline} compact />
         ))}
         {!hasEvidence && (
           <a
@@ -145,7 +122,7 @@ export function PageviewRisersCard({ className }: { className?: string }) {
         </h3>
         <p className="mt-0.5 text-xs text-muted-foreground">
           위키백과 조회수 · {data.currentStart}~{data.currentEnd} vs 앞선 7일 · 비교 {data.compared}
-          명 · 기사는 레슬링 매체 RSS에서 그 주에 나온 것만
+          명 · 기사는 그 주 레슬링 매체 헤드라인(기계 번역)
         </p>
       </div>
       <ol className="divide-y divide-border">

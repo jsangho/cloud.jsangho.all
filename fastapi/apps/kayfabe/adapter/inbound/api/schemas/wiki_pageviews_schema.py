@@ -36,8 +36,20 @@ class RiserTagSchema(_Camel):
 class RiserHeadlineSchema(_Camel):
     source: str
     title: str
+    """원문 제목(영어)."""
     url: str
     published_at: str = Field(alias="publishedAt")
+    title_ko: str | None = Field(default=None, alias="titleKo")
+    """기계 번역. 없으면 원문을 보여 준다."""
+    category: str | None = None
+    """`weekly`(위클리 리포트) · `ple`(PLE 리포트) · `news`"""
+    show: str | None = None
+    """위클리면 쇼 이름, PLE면 대회 이름."""
+
+
+class HeadlinePageSchema(_Camel):
+    items: list[RiserHeadlineSchema]
+    total: int
 
 
 class PageviewRiserSchema(_Camel):

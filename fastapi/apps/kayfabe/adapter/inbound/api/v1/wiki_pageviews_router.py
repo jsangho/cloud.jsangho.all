@@ -108,6 +108,9 @@ def risers_to_schema(dto: PageviewRisersResponse) -> PageviewRisersSchema:
                         title=h.title,
                         url=h.url,
                         published_at=h.published_at,
+                        title_ko=h.title_ko,
+                        category=h.category,
+                        show=h.show,
                     )
                     for h in r.headlines
                 ],
