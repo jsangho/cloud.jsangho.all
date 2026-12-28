@@ -127,6 +127,8 @@ class WikiMatchRow:
     is_card: bool
     #: 카드형일 때만 채운다. 결과형은 빈 튜플 — 승자를 대진으로 옮기지 않기 위해서다.
     competitors: tuple[WikiCompetitor, ...]
+    #: `timeN`을 초로 읽은 값. 없거나 시각 꼴이 아니면 `None`이다 — 지어내지 않는다.
+    duration_seconds: int | None = None
 
 
 @dataclass(frozen=True)
@@ -136,6 +138,21 @@ class WikiResultsTable:
     #: `caption` 값. `Night 1 (April 18)` 같은 것이고 1일 대회는 `None`.
     caption: str | None
     matches: tuple[WikiMatchRow, ...]
+
+
+#: `13:35` · `1:02:10`. 뒤에 각주(`<ref>`)가 붙어도 앞머리만 본다.
+_DURATION = re.compile(r"^\s*(?:(\d+):)?(\d{1,2}):(\d{2})(?!\d)")
+
+
+def parse_duration(value: str) -> int | None:
+    """`timeN` 값 → 초. 시각 꼴이 아니면(`—`, `N/A`, 빈 값) `None`이다."""
+    found = _DURATION.match(value or "")
+    if found is None:
+        return None
+    hours, minutes, seconds = found.groups()
+    if int(seconds) >= 60:
+        return None
+    return int(hours or 0) * 3600 + int(minutes) * 60 + int(seconds)
 
 
 def _split_templates(text: str) -> list[str]:
@@ -202,6 +219,7 @@ def parse_results_tables(section_text: str) -> tuple[WikiResultsTable, ...]:
         caption: str | None = None
         raws: dict[int, str] = {}
         stips: dict[int, str] = {}
+        times: dict[int, str] = {}
         for key, digits, value in _FIELD.findall(block):
             value = value.strip()
             if key == "caption" and not digits:
@@ -214,6 +232,8 @@ def parse_results_tables(section_text: str) -> tuple[WikiResultsTable, ...]:
                 raws[number] = value
             elif key == "stip":
                 stips[number] = value
+            elif key == "time":
+                times[number] = value
 
         rows: list[WikiMatchRow] = []
         for number in sorted(raws):
@@ -231,6 +251,7 @@ def parse_results_tables(section_text: str) -> tuple[WikiResultsTable, ...]:
                     # 대진은 없다. 사람이 원문을 봐야 하는 자리다.
                     is_card=is_card and bool(competitors),
                     competitors=competitors,
+                    duration_seconds=parse_duration(times.get(number, "")),
                 )
             )
         tables.append(WikiResultsTable(caption=caption, matches=tuple(rows)))

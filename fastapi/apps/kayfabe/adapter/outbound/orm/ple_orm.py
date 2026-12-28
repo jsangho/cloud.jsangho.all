@@ -50,6 +50,8 @@ class PleEventModel(Base):
     status: Mapped[str] = mapped_column(
         String(20), nullable=False, default=PleEventStatus.UPCOMING
     )
+    #: 위키 정보 상자의 관중 수(2일 대회는 합계). 모르면 `NULL`이다 — 0이 아니다.
+    attendance: Mapped[int | None] = mapped_column(Integer, nullable=True)
     finished_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
@@ -97,6 +99,8 @@ class PleMatchModel(Base):
     ai_pick_name: Mapped[str | None] = mapped_column(String(200), nullable=True)
     ai_correct: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
     point_value: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    #: 위키 결과 표 `timeN`을 초로 읽은 경기 시간. 무승부·노컨테스트는 비어 있다.
+    duration_seconds: Mapped[int | None] = mapped_column(Integer, nullable=True)
     finished_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )

@@ -6,6 +6,8 @@ from kayfabe.adapter.outbound.orm.ple_orm import (
     PlePredictionModel,
 )
 from kayfabe.adapter.outbound.orm.title_history_orm import TitleAcquisitionModel
+from kayfabe.adapter.outbound.orm.title_reign_orm import TitleReignModel
+from kayfabe.adapter.outbound.orm.wiki_pageview_orm import WikiPageviewModel
 
 __all__ = [
     "PleEventModel",
@@ -14,4 +16,6 @@ __all__ = [
     "PleMatchStatus",
     "PlePredictionModel",
     "TitleAcquisitionModel",
+    "TitleReignModel",
+    "WikiPageviewModel",
 ]
