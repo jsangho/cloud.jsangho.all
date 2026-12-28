@@ -178,8 +178,10 @@ def _parse_row(chunk: str) -> WikiChampionRow | None:
         return None
 
     rest = [c for c in cells[1:] if c and not _is_image(c)]
-    if not rest or _VACANT.match(rest[0]):
+    if not rest:
         return None
+    if _VACANT.match(rest[0]):
+        return _vacant_row(belt, rest[1:])
 
     team_name, champions = _split_champions(rest[0])
     if not champions or _REIGN_COUNT.match(rest[0]):
@@ -203,6 +205,21 @@ def _parse_row(chunk: str) -> WikiChampionRow | None:
         won_at=won_at,
         won_event=won_event,
     )
+
+
+def _vacant_row(belt: str, cells: list[str]) -> WikiChampionRow | None:
+    """공석 행 — 챔피언 없음(`()`)과 **공석이 된 날**.
+
+    날짜를 못 읽으면 행으로 내지 않는다 — "언제부터 비었나"가 없으면 보드의 옛
+    챔피언을 지울 근거도 없다. 반납 사유는 대회가 아니므로 `won_event`는 비운다.
+    """
+    for cell in cells:
+        date = _iso_date(cell)
+        if date:
+            return WikiChampionRow(
+                belt_name=belt, champions=(), team_name=None, won_at=date
+            )
+    return None
 
 
 def _cells(chunk: str) -> list[str]:
@@ -280,6 +297,22 @@ def _iso_date(cell: str) -> str:
     return f"{int(match.group(3)):04d}-{month:02d}-{int(match.group(2)):02d}"
 
 
+def _event_after_organizer(rest: str, organizer: str) -> str | None:
+    """`The Nightmare Factory's event, The ID Showcase.` → `The ID Showcase (Nightmare Factory)`.
+
+    인디 단체가 연 대회(WWE ID 벨트)는 대회명이 **주최자 소유격 뒤 쉼표 다음**에 온다.
+    주최자는 괄호로 남긴다 — WWE 대회가 아니라는 것이 그 칸의 정보다.
+    """
+    parts = rest.split(",", 1)
+    if len(parts) < 2:
+        return None
+    event = re.split(r"[.,;]", parts[1], maxsplit=1)[0]
+    event = _WHITESPACE.sub(" ", event).strip()
+    if not event or len(event) > _EVENT_MAX_LENGTH or not event[0].isupper():
+        return None
+    return f"{event} ({organizer.strip()})"
+
+
 def _event_from_notes(cell: str) -> str | None:
     """`Defeated Penta at SummerSlam Night 2.` → `SummerSlam`.
 
@@ -305,7 +338,7 @@ def _event_from_notes(cell: str) -> str | None:
     # 꼬리를 뗀 쪽으로 소유격을 본다. `Beyond Wrestling's event`는 꼬리가 붙은 채로는
     # 소유격으로 끝나지 않아 그대로 통과해 버린다.
     if _POSSESSIVE_TAIL.search(without_tail):
-        return None
+        return _event_after_organizer(rest, _POSSESSIVE_TAIL.sub("", without_tail))
 
     name = without_tail if without_article != name else without_article
     name = _NIGHT_SUFFIX.sub("", name).strip()
