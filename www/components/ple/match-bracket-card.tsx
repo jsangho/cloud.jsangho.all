@@ -163,11 +163,11 @@ function EvidenceDisclosure({ children }: { children: React.ReactNode }) {
 function VsDivider() {
   return (
     <div
-      className="relative z-10 flex shrink-0 flex-col items-center justify-center px-1 sm:px-2"
+      className="relative z-10 flex w-9 shrink-0 flex-col items-center justify-center sm:w-11"
       aria-hidden
     >
       <div className="h-full w-px bg-gradient-to-b from-transparent via-border to-transparent" />
-      <span className="font-sport absolute text-base font-bold tracking-[-0.06em] text-muted-foreground sm:text-lg">
+      <span className="font-sport absolute bg-card py-1 text-base leading-none text-muted-foreground sm:text-lg">
         VS
       </span>
     </div>

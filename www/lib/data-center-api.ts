@@ -443,6 +443,20 @@ export function fetchWrestlerWiki(name: string): Promise<WrestlerWikiProfile | n
   return getJson<WrestlerWikiProfile>(`/wrestlers/${encodeURIComponent(name)}/wiki`);
 }
 
+/** 대회 위키백과 첫머리의 한국어 요약(CC BY-SA, 출처 링크 필수). */
+export type EventWikiProfile = {
+  slug: string;
+  title: string;
+  url: string;
+  revision: number | null;
+  summaryKo: string | null;
+  fetchedAt: string | null;
+};
+
+export function fetchEventWiki(slug: string): Promise<EventWikiProfile | null> {
+  return getJson<EventWikiProfile>(`/events/${encodeURIComponent(slug)}/wiki`);
+}
+
 /** 그 주에 우리 DB에 남은 일 — 타이틀 변동·PLE. 없는 주가 많고 그게 정상이다. */
 export type RiserTag = {
   kind: "title_won" | "title_lost" | "ple_win" | "ple_match";

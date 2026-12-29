@@ -22,7 +22,8 @@ from __future__ import annotations
 
 import json
 from collections.abc import AsyncIterator
-from datetime import UTC, datetime
+from dataclasses import replace
+from datetime import UTC, date, datetime
 
 import pytest
 
@@ -32,8 +33,12 @@ from kayfabe.adapter.outbound.agents.gemini_agent_support import (
     MAX_SUMMARY_CHARS,
     BackupGeneration,
     RateGate,
+    build_prompt,
 )
 from kayfabe.adapter.outbound.agents.rumor_scout_agent import GeminiRumorScout
+from kayfabe.adapter.outbound.agents.storyline_gemini_agent import (
+    _PERSONA as STORYLINE_PERSONA,
+)
 from kayfabe.adapter.outbound.agents.storyline_gemini_agent import (
     GeminiStorylineAnalyst,
 )
@@ -44,6 +49,7 @@ from kayfabe.app.dtos.agent_prediction_dto import (
 )
 from kayfabe.app.ports.output.agent_errors import AgentUnavailableError
 from kayfabe.domain.entities.agent_prediction import AgentKind
+from kayfabe.domain.services.pre_event_interest import WikiInterest
 from ontology.app.dtos.gemini_generation_dto import GeminiGenerationCommand
 
 _CONTEXT = MatchContext(
@@ -484,3 +490,63 @@ async def test_rumor_prompt_rejects_a_mere_card_announcement() -> None:
     prompt = generation.prompts[0]
     assert "출전한다는 발표는 승자에 대한 사실이" in prompt
     assert "방어에 성공한다는 뜻이 아닙니다" in prompt
+
+
+# ---------------------------------------------------------------------------
+# 위키 관심도 — 서사만 싣고, 루머는 싣지 않는다
+# ---------------------------------------------------------------------------
+
+_INTEREST_CONTEXT = replace(
+    _CONTEXT,
+    event_date=date(2026, 8, 2),
+    wiki_interest=(
+        WikiInterest(
+            name="Roman Reigns",
+            recent_views=52_310,
+            previous_views=40_100,
+            recent_start=date(2026, 7, 26),
+            recent_end=date(2026, 8, 1),
+        ),
+    ),
+)
+
+
+@pytest.mark.asyncio
+async def test_storyline_prompt_carries_pre_event_wiki_interest() -> None:
+    generation = FakeGeneration(_reply("left"))
+
+    await _storyline(generation).analyze(_INTEREST_CONTEXT, _CHUNKS)
+
+    prompt = generation.prompts[0]
+    assert "2026-07-26~2026-08-01" in prompt
+    assert "- Roman Reigns: 52,310회 (앞 이레 40,100회 · 1.30배)" in prompt
+    # 승패 근거가 아니라는 단서가 함께 간다.
+    assert "이것만으로 pick을 정하지 말고" in prompt
+
+
+@pytest.mark.asyncio
+async def test_rumor_prompt_does_not_carry_wiki_interest() -> None:
+    """같은 숫자가 두 축에 들어가면 합성에서 한 근거가 두 표를 갖는다."""
+    generation = FakeGeneration(_reply(None, 0.0))
+
+    await _rumor(generation).analyze(_INTEREST_CONTEXT, _CHUNKS)
+
+    assert "위키 관심도" not in generation.prompts[0]
+
+
+@pytest.mark.asyncio
+async def test_wiki_interest_alone_does_not_call_the_model() -> None:
+    """관심도는 자료가 아니다 — 출처 있는 지식이 없으면 여전히 부르지 않는다."""
+    generation = FakeGeneration(_reply("left"))
+
+    report = await _storyline(generation).analyze(_INTEREST_CONTEXT, ())
+
+    assert generation.prompts == []
+    assert report.pick is None
+
+
+@pytest.mark.asyncio
+async def test_storyline_prompt_is_unchanged_without_interest() -> None:
+    with_flag = FakeGeneration(_reply("left"))
+    await _storyline(with_flag).analyze(_CONTEXT, _CHUNKS)
+    assert with_flag.prompts[0] == build_prompt(STORYLINE_PERSONA, _CONTEXT, _CHUNKS)

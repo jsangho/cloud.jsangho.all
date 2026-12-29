@@ -44,7 +44,12 @@ _PERSONA = (
 #: `PROMPT_VERSION`이 알아서 따라가므로 여기 손대지 않는다.
 #:
 #: **파생값이 아니라 선언이다.** 올리는 것을 잊으면 틀린 값이 남는다.
-AGENT_VERSION = "storyline@1"
+#:
+#: `@2` (2026-12-29): 프롬프트 [경기]에 **대회 전 위키 관심도**를 싣는다
+#: (`pre_event_interest`). 지시문이 아니라 고르는 자료가 바뀐 것이라 이 값을 올린다 —
+#: 이 판 이후의 리포트는 생성 시각·대회일과 `wiki_pageviews` 표로 그 숫자를 다시
+#: 만들 수 있다.
+AGENT_VERSION = "storyline@2"
 
 #: 지시문에서 파생된다. 페르소나를 고치면 다음 예측부터 저절로 달라진다.
 PROMPT_VERSION = prompt_version(_PERSONA)
@@ -89,7 +94,7 @@ class GeminiStorylineAnalyst(StorylineAnalystPort):
             agent=AgentKind.STORYLINE,
             agent_version=AGENT_VERSION,
             prompt_version=PROMPT_VERSION,
-            prompt=build_prompt(_PERSONA, context, chunks),
+            prompt=build_prompt(_PERSONA, context, chunks, include_interest=True),
             context=context,
             chunks=chunks,
             gate=self._rate_gate,

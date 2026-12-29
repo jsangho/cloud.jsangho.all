@@ -12,6 +12,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections.abc import Callable, Sequence
+from dataclasses import replace
 from datetime import UTC, datetime
 
 from kayfabe.app.dtos.agent_prediction_dto import (
@@ -34,11 +35,17 @@ from kayfabe.app.ports.output.prediction_knowledge_port import (
 )
 from kayfabe.app.ports.output.rumor_scout_port import RumorScoutPort
 from kayfabe.app.ports.output.storyline_analyst_port import StorylineAnalystPort
+from kayfabe.app.ports.output.wiki_interest_port import WikiInterestPort
 from kayfabe.domain.entities.agent_prediction import (
     AgentPrediction,
     AgentReport,
     KnowledgeRetrieval,
     PredictionSource,
+)
+from kayfabe.domain.services.pre_event_interest import (
+    interest_cutoff,
+    interest_span,
+    summarize_interest,
 )
 from kayfabe.domain.services.prediction_synthesis import (
     SYNTHESIS_VERSION,
@@ -65,6 +72,7 @@ class AiPredictionInteractor(AiPredictionUseCase):
         rumor: RumorScoutPort,
         *,
         clock: Callable[[], datetime] | None = None,
+        interest: WikiInterestPort | None = None,
     ) -> None:
         self._repository = repository
         self._knowledge = knowledge
@@ -72,6 +80,8 @@ class AiPredictionInteractor(AiPredictionUseCase):
         self._odds = odds
         self._rumor = rumor
         self._clock = clock or (lambda: datetime.now(UTC))
+        # 위키 관심도. 없으면 붙이지 않는다 — 예측은 그대로 돈다.
+        self._interest = interest
 
     async def list_predictions(self, *, event_slug: str) -> list[AgentPredictionDto]:
         predictions = await self._repository.list_by_event(event_slug=event_slug)
@@ -124,6 +134,7 @@ class AiPredictionInteractor(AiPredictionUseCase):
         # 남는 문자열이 같은 값이어야 기록이 증거가 된다 — 저장할 때 다시 만들면
         # 그 사이에 `build_knowledge_query`가 바뀌어도 아무도 모른다.
         query = build_knowledge_query(context.title, context.options)
+        context = await self._with_wiki_interest(context)
         knowledge = await self._search_knowledge(context, query)
         reports = await self._collect_reports(context, knowledge)
 
@@ -167,6 +178,29 @@ class AiPredictionInteractor(AiPredictionUseCase):
             # 어느 산식이 이 승률을 만들었는가. 재현이 이 값으로 산식을 고른다.
             synthesis_version=SYNTHESIS_VERSION,
         )
+
+    async def _with_wiki_interest(self, context: MatchContext) -> MatchContext:
+        """선택지마다 **대회 전** 위키 조회수 요약을 붙인다.
+
+        자르는 날은 대회일과 생성일 중 이른 날이고 그날은 뺀다
+        (`pre_event_interest.interest_cutoff`). 대회일을 모르면 붙이지 않는다.
+
+        검색 질의를 만든 **뒤에** 붙인다 — 질의는 제목과 선택지 이름만 보고, 감사의
+        재현(Phase 5)이 같은 질의를 다시 만들 수 있어야 한다.
+        """
+        if self._interest is None:
+            return context
+        cutoff = interest_cutoff(context.event_date, self._clock().date())
+        if cutoff is None:
+            return context
+        start, end = interest_span(cutoff)
+        found = []
+        for option in context.options:
+            daily = await self._interest.daily_views(option.name, start, end)
+            summary = summarize_interest(option.name, daily, cutoff)
+            if summary is not None:
+                found.append(summary)
+        return replace(context, wiki_interest=tuple(found))
 
     async def _search_knowledge(
         self, context: MatchContext, query: str

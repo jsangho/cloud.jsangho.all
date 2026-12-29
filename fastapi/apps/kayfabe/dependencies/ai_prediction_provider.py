@@ -22,6 +22,9 @@ from kayfabe.adapter.outbound.agents.storyline_gemini_agent import (
 from kayfabe.adapter.outbound.pg.agent_prediction_pg_repository import (
     AgentPredictionPgRepository,
 )
+from kayfabe.adapter.outbound.pg.wiki_pageview_pg_repository import (
+    WikiPageviewPgRepository,
+)
 from kayfabe.adapter.outbound.repositories.prediction_knowledge_repository import (
     PredictionKnowledgeRepository,
 )
@@ -30,6 +33,7 @@ from kayfabe.app.ports.output.agent_prediction_repository import (
     AgentPredictionRepository,
 )
 from kayfabe.app.ports.output.prediction_knowledge_port import PredictionKnowledgePort
+from kayfabe.app.ports.output.wiki_interest_port import WikiInterestPort
 from kayfabe.app.use_cases.ai_prediction_interactor import AiPredictionInteractor
 from ontology.app.ports.input.gemini_generation_use_case import GeminiGenerationUseCase
 from ontology.dependencies.gemini_generation_provider import (
@@ -70,10 +74,17 @@ def get_prediction_knowledge(
     return PredictionKnowledgeRepository(db)
 
 
+def get_wiki_interest(
+    db: AsyncSession = Depends(get_db),
+) -> WikiInterestPort:
+    return WikiPageviewPgRepository(db=db)
+
+
 def get_ai_prediction_use_case(
     repository: AgentPredictionRepository = Depends(get_agent_prediction_repository),
     knowledge: PredictionKnowledgePort = Depends(get_prediction_knowledge),
     generation: GeminiGenerationUseCase = Depends(get_gemini_generation_use_case),
+    interest: WikiInterestPort = Depends(get_wiki_interest),
 ) -> AiPredictionUseCase:
     """세 에이전트가 모두 실물이고, LLM 둘은 서로 다른 모델을 쓴다.
 
@@ -103,4 +114,5 @@ def get_ai_prediction_use_case(
             fallback_model=_model("GEMINI_MODEL_FALLBACK", DEFAULT_FALLBACK_MODEL),
             backup=backup,
         ),
+        interest=interest,
     )

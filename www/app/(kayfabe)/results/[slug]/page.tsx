@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
 import { RelatedHeadlines } from "@/components/news/related-headlines";
 import { PleResultsBoard } from "@/components/results/ple-results-board";
+import { EventWikiIntro } from "@/components/results/event-wiki-intro";
 import { PhotoCredits } from "@/components/wrestler-photo";
 import { PleLogoPlate } from "@/components/wwe-logos";
 import { photosForSide } from "@/lib/wrestler-photos";
@@ -95,6 +96,8 @@ export default async function ResultsEventPage({ params }: Props) {
             imgClassName="h-14 sm:h-20"
           />
         </div>
+
+        <EventWikiIntro slug={ple.slug} className="mb-10" />
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="min-w-0">

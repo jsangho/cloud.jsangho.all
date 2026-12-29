@@ -135,6 +135,36 @@ def describe_match(context: MatchContext) -> str:
     return "\n".join(lines)
 
 
+#: 관심도 머리말. **승패 근거가 아니라고 못 박는다** — 조회수는 누가 화제인지를
+#: 말할 뿐 누가 이길지를 말하지 않는다. 이 한 줄만 보고 pick을 고르면 근거 없는
+#: 확신이 들어오고, 그것이 의견 없음보다 나쁘다(rumor 에이전트 독스트링의 교훈).
+_INTEREST_HEADER = (
+    "위키 관심도 (영어 위키백과 일별 조회수 · 대회 전 {start}~{end} 이레 합계, "
+    "괄호는 그 앞 이레):\n"
+    "화제성 참고치일 뿐 누가 이길지를 말하지 않습니다. 이것만으로 pick을 정하지 말고 "
+    "[자료]의 서사와 함께 볼 때만 쓰세요."
+)
+
+
+def describe_wiki_interest(context: MatchContext) -> str:
+    """대회 전 조회수 요약. 붙은 값이 없으면 빈 문자열 — 프롬프트가 그대로다."""
+    if not context.wiki_interest:
+        return ""
+    first = context.wiki_interest[0]
+    lines = [
+        _INTEREST_HEADER.format(
+            start=first.recent_start.isoformat(), end=first.recent_end.isoformat()
+        )
+    ]
+    for item in context.wiki_interest:
+        ratio = f" · {item.ratio:.2f}배" if item.ratio is not None else ""
+        lines.append(
+            f"- {item.name}: {item.recent_views:,}회 "
+            f"(앞 이레 {item.previous_views:,}회{ratio})"
+        )
+    return "\n".join(lines)
+
+
 def describe_knowledge(chunks: Sequence[KnowledgeChunk]) -> str:
     """지식을 최신 표기와 함께 늘어놓는다. **URL은 넣지 않는다.**
 
@@ -166,12 +196,24 @@ _PROMPT_LAYOUT = "{persona}\n\n[경기]\n{match}\n\n[자료]\n{knowledge}\n\n{ru
 
 
 def build_prompt(
-    persona: str, context: MatchContext, chunks: Sequence[KnowledgeChunk]
+    persona: str,
+    context: MatchContext,
+    chunks: Sequence[KnowledgeChunk],
+    *,
+    include_interest: bool = False,
 ) -> str:
-    """두 LLM 에이전트가 **같은 틀로** 묻는다. 다른 것은 페르소나뿐이다."""
+    """두 LLM 에이전트가 **같은 틀로** 묻는다. 다른 것은 페르소나뿐이다.
+
+    `include_interest`는 서사 에이전트만 켠다. 루머까지 같은 숫자를 읽으면 합성에서
+    한 근거가 두 표를 갖는다. 관심도가 없으면 켜도 프롬프트가 한 글자도 달라지지 않는다.
+    """
+    match = describe_match(context)
+    interest = describe_wiki_interest(context) if include_interest else ""
+    if interest:
+        match = f"{match}\n\n{interest}"
     return _PROMPT_LAYOUT.format(
         persona=persona,
-        match=describe_match(context),
+        match=match,
         knowledge=describe_knowledge(chunks),
         rule=_JSON_RULE,
     )
