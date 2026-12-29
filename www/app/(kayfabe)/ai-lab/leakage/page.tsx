@@ -109,7 +109,10 @@ function Leakage({ data }: { data: AiLabLeakage }) {
           aria-labelledby="documents-heading"
           className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
         >
-          <h2 id="documents-heading" className="text-lg font-bold text-foreground sm:text-xl">
+          <h2
+            id="documents-heading"
+            className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+          >
             문제가 된 글
           </h2>
           <ul className="flex flex-col gap-2">
@@ -139,7 +142,10 @@ function Leakage({ data }: { data: AiLabLeakage }) {
 function Legend({ rules, unattributed }: { rules: RuleDefinition[]; unattributed: number }) {
   return (
     <section aria-labelledby="legend-heading" className="border-t-2 border-foreground pt-3">
-      <h2 id="legend-heading" className="text-lg font-bold text-foreground sm:text-xl">
+      <h2
+        id="legend-heading"
+        className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+      >
         글 탓으로 볼 수 있는 경우
       </h2>
       <ul className="mt-3 flex flex-col gap-2.5">

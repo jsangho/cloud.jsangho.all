@@ -1,0 +1,54 @@
+{{Short description|American professional wrestler (born 1965)}}
+{{about|the American professional wrestler| aspects of his wrestling persona and character|The Undertaker gimmick| other people who use the same nickname|The Undertaker (nickname)| other uses|Undertaker (disambiguation)}}
+{{pp-blp|small=yes}}
+{{Use American English|date=November 2025}}
+{{Use mdy dates|date=July 2026}}
+{{Infobox professional wrestler
+|name        = The Undertaker
+|image       = The Undertkaer US Marine Visit 2019 (cropped)2.jpg
+|caption     = Calaway in 2019
+|birth_name  = Mark William Calaway
+|birth_date  = {{Birth date and age|1965|03|24}}
+|birth_place = [[Houston, Texas]], U.S.
+|spouse      = {{unbulleted list|{{marriage|Jodi Lynn<br />|1989|1999|reason=divorced}}|{{marriage|Sara Frank<br />|2000|2007|reason=divorced}}|{{marriage|[[Michelle McCool]]<br />|June 7, 2010}}}}
+|children    = 5
+|relatives   = 
+|ring_names       = {{plainlist|
+*Cain the Undertaker<ref name="Satin">{{cite web |last1=Satin |first1=Ryan |title=The Brothers Of Destruction Open Up |url=https://www.foxsports.com/stories/wwe/brothers-of-destruction-review |website=www.foxsports.com |publisher=FOX Sports |access-date=21 September 2026}}</ref>
+*Commando
+*Boris Dragu<ref name="msn.com">{{cite web|url=https://www.msn.com/en-us/sports/other/the-undertaker-details-experience-of-wrestling-inside-a-federal-prison/ar-BB1noduS?ocid=msedgdhp&pc=EDGEESS&cvid=50228ffbdf524273853e1ba8f27ccd56&ei=43|title=The Undertaker details experience of wrestling inside a Federal prison|website=msn.com|access-date=May 31, 2024}}</ref>
+*Mark Callous
+*Mean Mark Callous
+*Mean Mark<ref>{{cite episode|series=WCW/NWA Power Hour|date=1989|title=Mean Mark Vs Road Warrior Animal}}</ref>
+*Dice Morgan<ref name="cagematch.com">{{cite web|url=http://www.cagematch.net/?id=2&nr=761|title=Undertaker|website=Cagematch.net|access-date=December 8, 2019|archive-date=July 10, 2017|archive-url=https://web.archive.org/web/20170710062802/https://www.cagematch.net/?id=2&nr=761|url-status=live}}</ref>
+*The Master of Pain<ref name="cagematch.com" />
+*The Punisher<ref name="cagematch.com" />
+*Texas Red<ref name="cagematch.com" />
+*Texas Red Jack<ref name="cagematch.com" />
+*'''The Undertaker'''<ref name="cagematch.com" />
+}}
+|height      = 6 ft 10 in<ref name="WWEProfile">{{cite web|url=http://www.wwe.com/superstars/undertaker|title=Undertaker bio|publisher=[[WWE]]|access-date=November 27, 2016|archive-date=December 22, 2016|archive-url=https://web.archive.org/web/20161222045715/http://www.wwe.com/superstars/undertaker|url-status=live}}</ref>
+|weight      = 309 lb<ref name="WWEProfile" />
+|billed      = [[Death Valley]]<ref name="WWEProfile" /><br />Houston, Texas
+|trainer     = <!--DON JARDINE DID NOT TRAIN CALAWAY: THIS IS A MYTH. SEE "EARLY CAREER (1987–1990)" SECTION.-->[[Buzz Sawyer]]<ref name="BSS"/><ref name="Bearer2010"/><br />Rick Davidson<br />John Davidson
+|debut       = <!--CALAWAY DID NOT DEBUT IN 1984: THIS IS A MYTH. SEE "EARLY CAREER (1987–1990)" SECTION.-->June 26, 1987<ref name="cagematch.com" /><ref name="fix120119"/>
+|retired     = [[Survivor Series (2020)|November 22, 2020]]{{Efn|Calaway retired on June 21, 2020, during the final episode of [[WWE Network]] series ''Undertaker: The Last Ride''.<ref name="HT">{{cite web|url=https://www.hindustantimes.com/other-sports/the-undertaker-announces-retirement-from-wwe/story-RKPzMvkRNK8g7a1nedC89J.html|title=The Undertaker announces retirement from WWE|date=June 22, 2020|website=[[Hindustan Times]]|access-date=November 19, 2020|archive-date=November 19, 2020|archive-url=https://web.archive.org/web/20201119121100/https://www.hindustantimes.com/other-sports/the-undertaker-announces-retirement-from-wwe/story-RKPzMvkRNK8g7a1nedC89J.html|url-status=live}}</ref> He later confirmed to ''[[TheWrap]]'' on November 13 that he was "officially retired".<ref name="Maglio">{{cite web|url=https://www.thewrap.com/the-undertaker-wwe-survivor-series-retirement-boneyard-match-mark-calaway/|title=WWE's The Undertaker on Retirement, Boneyard Match and When Wrestlers' Court Gets Real|last=Maglio|first=Tony|date=November 12, 2020|website=[[TheWrap]]|access-date=November 14, 2020|quote=I am officially retired.|archive-date=November 13, 2020|archive-url=https://web.archive.org/web/20201113042204/https://www.thewrap.com/the-undertaker-wwe-survivor-series-retirement-boneyard-match-mark-calaway/|url-status=live}}</ref> WWE held an official retirement ceremony for Calaway on November 22.<ref name=FarewellFriends/>}}
+|signature   = The Undertaker Signature.png
+|module      = {{Infobox social media personality
+|child                = yes
+|youtube_handle       = @Undertaker
+|youtube_display_name = Undertaker
+|youtube_years_active = 2025–present
+|youtube_genre        = [[Professional wrestling]]
+|youtube_subscribers  = 555 thousand<!-- PLEASE DO NOT CHANGE WITHOUT UPDATING stats_update BELOW -->
+|youtube_views        = 416.5 million<!-- PLEASE DO NOT CHANGE WITHOUT UPDATING stats_update BELOW -->
+|stats_update         = November 7, 2026
+}}
+}}
+'''Mark William Calaway''' (born March 24, 1965), known by his [[ring name]] '''the Undertaker''', is an American retired [[professional wrestler]]. He is signed to [[WWE]], where he is a [[List of WWE personnel#Ambassadors|brand ambassador]] as well as a writer and executive producer for its sister promotion [[Lucha Libre AAA Worldwide]] (AAA). Calaway spent the vast majority of his in-ring career wrestling for WWE and was inducted into the [[WWE Hall of Fame]] in 2022.<ref name="Dead Man Gimmick Best of all Time">{{cite news|url=https://www.essentiallysports.com/wwe-news-raw-smackdown-undertaker-how-did-the-undertakers-deadman-gimmick-become-the-best-in-wwe-history/|title=How Did The Undertaker's "Deadman" Gimmick Become the Best in WWE History?|access-date=February 11, 2022|work=EssentiallySports|last=Dias|first=Luke|date=December 26, 2020|archive-date=February 12, 2022|archive-url=https://web.archive.org/web/20220212035014/https://www.essentiallysports.com/wwe-news-raw-smackdown-undertaker-how-did-the-undertakers-deadman-gimmick-become-the-best-in-wwe-history/|url-status=live}}</ref>
+
+Calaway began his career in 1987, working under various [[Gimmick (professional wrestling)|gimmicks]] for [[World Class Championship Wrestling]] (WCCW) and other affiliate promotions. He signed with [[World Championship Wrestling]] (WCW) in 1989 for a brief stint, and then joined the World Wrestling Federation (WWF, now WWE) in 1990.
+
+Calaway rebranded himself as "the Undertaker" when he joined the WWF. As one of WWE's most high-profile and enduring characters,<ref name="LegendsofProwrestling">{{cite news|url=https://books.google.com/books?id=YGuCDwAAQBAJ&dq=WWF+The+Undertaker+chilling&pg=PT958|title=Legends of Prowrestling|access-date=January 1, 2022|last=Hornbaker|first=Tim|date=January 1, 2012|publisher=Simon and Schuster|isbn=9781613213148|archive-date=July 16, 2023|archive-url=https://web.archive.org/web/20230716003414/https://books.google.com/books?id=YGuCDwAAQBAJ&dq=WWF+The+Undertaker+chilling&pg=PT958|url-status=live}}</ref><ref name="Arre">{{cite news|url=https://www.arre.co.in/sports/undertaker-wwf-wrestlemania-usa-the-phenom-the-deadman-big-evil-the-big-dog/|title=Undertaker's Last Rite|access-date=January 1, 2022|work=Arre|last=Shekhawat|first=Dushyant|date=April 3, 2017|archive-date=March 31, 2022|archive-url=https://web.archive.org/web/20220331063148/https://www.arre.co.in/sports/undertaker-wwf-wrestlemania-usa-the-phenom-the-deadman-big-evil-the-big-dog/|url-status=live}}</ref> The Undertaker is famed for his [[funerary]] theming around an [[undead]], [[macabre]] "Deadman" persona, which gained significant mainstream popularity and won him the [[List of Wrestling Observer Newsletter awards|''Wrestling Observer Newsletter'' award]] for Best Gimmick [[List of Wrestling Observer Newsletter awards#Best Gimmick|a record-setting 5 years in a row]].<ref name="Deadspin">{{cite news|url=https://deadspin.com/un-dead-wrestler-of-the-week-the-undertaker-5788685|title=(Un)dead Wrestler Of The Week: The Undertaker|access-date=January 1, 2022|work=Deadspin|last=Shekhawat|first=Dushyant|date=April 4, 2011|archive-date=March 31, 2022|archive-url=https://web.archive.org/web/20220331071629/https://deadspin.com/un-dead-wrestler-of-the-week-the-undertaker-5788685|url-status=live}}</ref> He is the longest-tenured wrestler in company history at 30 years. In 2000, the Undertaker adopted a biker identity nicknamed "American Badass". Calaway resurrected the Deadman gimmick in 2004, with residual elements of the "American Badass" remaining.
+
+The Undertaker was known for his role in WWE's flagship event [[WrestleMania]]. He achieved 21 consecutive victories at WrestleMania, referred to in WWE as [[The Streak (professional wrestling)|The Streak]]. He headlined the event five times ([[WrestleMania 13|13]], [[WrestleMania XXIV|24]], [[WrestleMania XXVI|26]], [[WrestleMania 33|33]], and [[WrestleMania 36|36 – Night 1]]), while having a match at a record 27 total events (only missing [[WrestleMania X|10]], [[WrestleMania 2000|16]] and [[WrestleMania 35|35]] from his debut to retirement). He is also known for pairing with his [[kayfabe|in-storyline]] half-brother [[Kane (wrestler)|Kane]], with whom he alternatively [[feud (professional wrestling)|feuded]] and [[teamed]] (as the [[Brothers of Destruction]]) from 1997 through 2020. During his wrestling career under the Undertaker gimmick, Calaway won the [[WWE Championship|WWF/E Championship]] four times, the [[World Heavyweight Championship (WWE, 2002–2013)|World Heavyweight Championship]] three times, the [[WWE Hardcore Championship|Hardcore Championship]] once and the [[World Tag Team Championship (WWE, 1971–2010)|World Tag Team Championship]] six times. He also won the [[Royal Rumble match]] in [[Royal Rumble (2007)|2007]]. Calaway is widely considered to be one of the greatest wrestlers of all time.

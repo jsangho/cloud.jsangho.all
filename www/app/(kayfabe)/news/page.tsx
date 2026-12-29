@@ -4,6 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { PageHeader } from "@/components/page-header";
 import { HeadlineItem } from "@/components/news/headline-item";
+import { PhotoCredits } from "@/components/wrestler-photo";
+import { photosInText } from "@/lib/wrestler-photos";
 import { fetchHeadlines, type Headline, type HeadlineCategory } from "@/lib/data-center-api";
 import { cn } from "@/lib/utils";
 
@@ -82,7 +84,7 @@ function NewsView() {
     <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10">
       <PageHeader
         title="레슬링 뉴스"
-        description="Fightful · POST Wrestling · PWTorch · Wrestling Inc · Wrestling Headlines · WrestleTalk의 헤드라인입니다. 제목은 기계 번역이라 원문을 함께 적었고, 누르면 매체 원문이 열립니다."
+        description="매체 여섯 곳의 최신 헤드라인. 제목은 기계 번역이고 원문을 함께 단다."
         className="mb-4"
       />
       {name && (
@@ -132,7 +134,7 @@ function NewsView() {
           <ul className="divide-y divide-border">
             {state.items.map((headline) => (
               <li key={headline.url} className="py-3.5">
-                <HeadlineItem headline={headline} />
+                <HeadlineItem headline={headline} thumbnail />
               </li>
             ))}
           </ul>
@@ -141,6 +143,16 @@ function NewsView() {
           <p className="py-10 text-center text-sm text-muted-foreground">불러오는 중…</p>
         )}
       </div>
+
+      {/* 앞 그림에 쓴 선수 사진의 출처(CC BY 조건). */}
+      <PhotoCredits
+        items={[
+          ...new Map(
+            state.items.flatMap((h) => photosInText(h.title, 2)).map((f) => [f.name, f]),
+          ).values(),
+        ]}
+        className="mt-6 max-w-4xl leading-relaxed"
+      />
 
       {state.items.length < state.total && (
         <div className="mt-4 max-w-4xl text-center">

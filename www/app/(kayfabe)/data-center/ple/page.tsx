@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { PleLogoPlate } from "@/components/wwe-logos";
 import { useEffect, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer } from "recharts";
 import {
@@ -54,10 +55,7 @@ export default function DataCenterPlePage() {
     })) ?? [];
 
   return (
-    <DataCenterShell
-      title="대회"
-      description="대회별 경기 수와 구성입니다. 예측은 PLE 예측 화면에서 하고, 여기서는 데이터만 봅니다."
-    >
+    <DataCenterShell title="대회" description="대회마다 몇 경기, 그중 타이틀전은 몇.">
       {loading ? (
         <LoadingBlock rows={3} />
       ) : !analytics ? (
@@ -114,61 +112,54 @@ export default function DataCenterPlePage() {
           <section aria-labelledby="event-table">
             <h2
               id="event-table"
-              className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+              className="mb-4 border-t-2 border-foreground pt-3 font-sport text-2xl leading-none text-foreground sm:text-3xl"
             >
               대회 목록
             </h2>
-            <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {/* 상자 카드 대신 대회 한 줄 — 로고·이름·숫자 셋(2026-12-29 「AI 티」 정리). */}
+            <div className="grid grid-cols-[minmax(0,1fr)_repeat(3,3.5rem)] items-end gap-x-3 border-b border-foreground/70 pb-2 text-xs text-muted-foreground sm:grid-cols-[minmax(0,1fr)_repeat(3,4.5rem)]">
+              <span>대회</span>
+              <span className="text-right">경기</span>
+              <span className="text-right">종료</span>
+              <span className="text-right">타이틀전</span>
+            </div>
+            <ul className="divide-y divide-border">
               {analytics.events.map((event) => (
-                <li key={event.slug}>
-                  <div className="flex h-full flex-col gap-2 rounded-xl border border-border bg-card p-4">
-                    <div className="flex items-start justify-between gap-2">
-                      <span className="min-w-0 truncate font-sport text-lg text-foreground">
+                <li
+                  key={event.slug}
+                  className="grid grid-cols-[minmax(0,1fr)_repeat(3,3.5rem)] items-center gap-x-3 py-3 sm:grid-cols-[minmax(0,1fr)_repeat(3,4.5rem)]"
+                >
+                  <Link
+                    href={`/data-center/matches?event=${event.slug}`}
+                    className="group flex min-w-0 items-center gap-3"
+                  >
+                    <PleLogoPlate
+                      slug={event.slug}
+                      className="hidden h-10 w-24 shrink-0 px-2 py-1 sm:flex"
+                      imgClassName="h-7"
+                    />
+                    <span className="min-w-0">
+                      <span className="block truncate font-sport text-lg leading-tight text-foreground group-hover:underline">
                         {event.label}
                       </span>
-                      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
+                      <span className="text-xs tabular-nums text-muted-foreground">
                         {event.year}
                         {event.month ? `.${String(event.month).padStart(2, "0")}` : ""}
                       </span>
-                    </div>
-                    <dl className="grid grid-cols-3 gap-2 text-center">
-                      <div>
-                        <dd className="text-lg font-bold tabular-nums text-foreground">
-                          {event.matches}
-                        </dd>
-                        <dt className="text-xs text-muted-foreground">경기</dt>
-                      </div>
-                      <div>
-                        <dd className="text-lg font-bold tabular-nums text-foreground">
-                          {event.finished}
-                        </dd>
-                        <dt className="text-xs text-muted-foreground">종료</dt>
-                      </div>
-                      <div>
-                        <dd
-                          className="text-lg font-bold tabular-nums"
-                          style={{ color: CHART_COLORS.user }}
-                        >
-                          {event.titleMatches}
-                        </dd>
-                        <dt className="text-xs text-muted-foreground">타이틀전</dt>
-                      </div>
-                    </dl>
-                    <div className="mt-auto flex flex-wrap gap-x-3 text-xs">
-                      <Link
-                        href={`/data-center/matches?event=${event.slug}`}
-                        className="font-semibold text-brand-link underline-offset-4 hover:underline"
-                      >
-                        경기 보기 →
-                      </Link>
-                      <Link
-                        href={`/ple/${event.slug}`}
-                        className="text-muted-foreground underline-offset-4 hover:underline"
-                      >
-                        예측 화면
-                      </Link>
-                    </div>
-                  </div>
+                    </span>
+                  </Link>
+                  <span className="text-right text-lg font-bold tabular-nums text-foreground">
+                    {event.matches}
+                  </span>
+                  <span className="text-right text-lg font-bold tabular-nums text-foreground">
+                    {event.finished}
+                  </span>
+                  <span
+                    className="text-right text-lg font-bold tabular-nums"
+                    style={{ color: CHART_COLORS.user }}
+                  >
+                    {event.titleMatches}
+                  </span>
                 </li>
               ))}
             </ul>

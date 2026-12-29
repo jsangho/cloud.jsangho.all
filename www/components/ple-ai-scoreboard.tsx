@@ -221,7 +221,9 @@ export function PleAiScoreboard() {
       <div className="border-t-2 border-foreground">
         <div className="flex flex-col gap-4 pt-3 pb-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
-            <h2 className="text-lg font-bold text-foreground sm:text-xl">AI 승패 예측 기록</h2>
+            <h2 className="font-sport text-2xl leading-none text-foreground sm:text-3xl">
+              AI 승패 예측 기록
+            </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               서사·오즈·루머 분석을 합쳐 예측 · 경기 결과 확정 시 자동 채점
             </p>

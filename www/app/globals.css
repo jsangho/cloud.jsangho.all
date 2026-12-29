@@ -344,10 +344,9 @@
 @theme inline {
   --font-sans: var(--font-geist), "Geist", "Geist Fallback";
   --font-mono: var(--font-geist-mono), "Geist Mono", "Geist Mono Fallback";
-  --font-sport: var(--font-sport), "Oswald", sans-serif;
+  --font-sport: var(--font-sport), "Anton", "Pretendard Variable", Pretendard, sans-serif;
   --font-kr:
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-kr-display: var(--font-kr-display), "Black Han Sans", sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -438,6 +437,11 @@
   --color-card-2: var(--surface-card-2);
 }
 
+/* KAYFABE 본문은 Pretendard (DESIGN §3). 표식은 `app/(kayfabe)/layout.tsx` 에 있다. */
+body:has(.kayfabe-type) {
+  font-family: var(--font-kr);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -452,10 +456,14 @@
 }
 
 @layer utilities {
+  /* 디스플레이 — 영문은 Anton, 한글은 Pretendard 900 (2026-12-29 사용자 「어울리는 글씨체」).
+     Anton 은 굵기가 400 하나뿐이라 900 을 주면 브라우저가 가짜 굵기를 덧칠한다 — 그래서
+     `font-synthesis: none` 으로 막고, 900 은 한글 쪽(Pretendard)만 실제로 받는다. */
   .font-sport {
-    font-family: var(--font-sport), Oswald, sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.04em;
+    font-family: var(--font-sport), Anton, "Pretendard Variable", Pretendard, sans-serif;
+    font-weight: 900;
+    font-synthesis: none;
+    letter-spacing: -0.01em;
     text-transform: uppercase;
   }
 
@@ -464,13 +472,6 @@
     font-weight: 900;
     letter-spacing: -0.03em;
     line-height: 1.15;
-  }
-
-  .font-kr-display {
-    font-family: var(--font-kr-display), "Black Han Sans", sans-serif;
-    font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
   }
 
   /* 히어로 밴드 — **라이트 캔버스에 색을 주는 자리.**
@@ -1191,35 +1192,15 @@
       inset 0 1px 0 rgba(var(--ple-wrestlemania-600), 0.08);
   }
 
+  /* 경기 카드 — 평면 카드 하나(2026-12-29 「AI 티」 정리). 반투명 유리·블러·그림자·붉은
+     그라데이션 띠를 걷었다: DESIGN §6 그림자 없음 · §1 밝은 면 위 저알파 워시 금지. */
   .ple-match-card {
-    border: 1px solid rgba(203, 213, 225, 0.5);
-    background: rgba(248, 250, 252, 0.8);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.1);
-  }
-
-  .dark .ple-match-card {
-    border-color: rgba(255, 255, 255, 0.08);
-    background: rgba(10, 10, 10, 0.65);
-    box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.55);
+    border: 1px solid var(--border);
+    background: var(--card);
   }
 
   .ple-match-card-header {
-    background: linear-gradient(
-      90deg,
-      rgba(239, 68, 68, 0.15) 0%,
-      rgba(220, 38, 38, 0.08) 45%,
-      rgba(241, 245, 249, 0.9) 100%
-    );
-  }
-
-  .dark .ple-match-card-header {
-    background: linear-gradient(
-      90deg,
-      rgba(127, 29, 29, 0.95) 0%,
-      rgba(69, 10, 10, 0.9) 45%,
-      rgba(23, 23, 23, 0.95) 100%
-    );
+    border-bottom: 1px solid var(--border);
   }
 
   .ple-pick-selected {
@@ -1230,10 +1211,7 @@
   }
 
   .ple-pick-hover:not(:disabled):hover {
-    background: rgba(255, 255, 255, 0.06) !important;
-    box-shadow:
-      inset 0 0 0 1px rgba(239, 68, 68, 0.45),
-      0 0 16px -6px rgba(239, 68, 68, 0.3);
+    background: var(--surface-2) !important;
   }
 
   .ple-login-callout {

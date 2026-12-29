@@ -426,6 +426,23 @@ export function fetchWrestlerPageviews(name: string): Promise<WrestlerPageviews 
   return getJson<WrestlerPageviews>(`/wrestlers/${encodeURIComponent(name)}/pageviews`);
 }
 
+/** 선수 위키백과 프로필 — 정보 상자 몇 칸과 첫 문단의 한국어 요약(CC BY-SA, 출처 링크 필수). */
+export type WrestlerWikiProfile = {
+  name: string;
+  title: string;
+  url: string;
+  revision: number | null;
+  ringNames: string[];
+  debut: string | null;
+  retired: string | null;
+  summaryKo: string | null;
+  fetchedAt: string;
+};
+
+export function fetchWrestlerWiki(name: string): Promise<WrestlerWikiProfile | null> {
+  return getJson<WrestlerWikiProfile>(`/wrestlers/${encodeURIComponent(name)}/wiki`);
+}
+
 /** 그 주에 우리 DB에 남은 일 — 타이틀 변동·PLE. 없는 주가 많고 그게 정상이다. */
 export type RiserTag = {
   kind: "title_won" | "title_lost" | "ple_win" | "ple_match";

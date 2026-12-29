@@ -123,7 +123,10 @@ function Readiness({ data }: { data: AiLabReadiness }) {
           aria-labelledby="events-heading"
           className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
         >
-          <h2 id="events-heading" className="text-lg font-bold text-foreground sm:text-xl">
+          <h2
+            id="events-heading"
+            className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+          >
             다가오는 대회
           </h2>
           <ul className="flex flex-col gap-2">
@@ -153,7 +156,10 @@ function Readiness({ data }: { data: AiLabReadiness }) {
 function Legend({ rules }: { rules: RuleDefinition[] }) {
   return (
     <section aria-labelledby="legend-heading" className="border-t-2 border-foreground pt-3">
-      <h2 id="legend-heading" className="text-lg font-bold text-foreground sm:text-xl">
+      <h2
+        id="legend-heading"
+        className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+      >
         미리 볼 수 있는 경우
       </h2>
       <ul className="mt-3 flex flex-col gap-2.5">
@@ -187,7 +193,10 @@ function Legend({ rules }: { rules: RuleDefinition[] }) {
 function CorpusCard({ corpus }: { corpus: AiLabReadiness["corpus"] }) {
   return (
     <section aria-labelledby="corpus-heading" className="border-t-2 border-foreground pt-3">
-      <h2 id="corpus-heading" className="text-lg font-bold text-foreground sm:text-xl">
+      <h2
+        id="corpus-heading"
+        className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+      >
         대회와 상관없는 문제
       </h2>
       <dl className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">

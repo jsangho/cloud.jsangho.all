@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { StatTile } from "@/components/data-center/data-center-shell";
 import type { BeltReigns, TitleReignRow } from "@/lib/data-center-api";
 import { WrestlerAvatar } from "@/components/wrestler-photo";
 import { wrestlerPhoto } from "@/lib/wrestler-photos";
@@ -28,7 +27,7 @@ function formatDays(days: number): string {
 
 function ReignRow({ reign }: { reign: TitleReignRow }) {
   return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-0.5 py-2.5">
+    <li className="flex items-center gap-x-3 py-2.5">
       <span className="w-24 shrink-0 text-xs tabular-nums text-muted-foreground">
         {formatWonOn(reign.wonOn)}
       </span>
@@ -40,7 +39,7 @@ function ReignRow({ reign }: { reign: TitleReignRow }) {
         {reign.isVacancy ? (
           <span className="text-sm text-muted-foreground">공석</span>
         ) : (
-          <span className="text-sm text-foreground">
+          <span className="text-sm font-semibold text-foreground">
             {reign.champion}
             {reign.reignNumber !== null && reign.reignNumber > 1 && (
               <span className="ml-1.5 text-xs tabular-nums text-muted-foreground">
@@ -84,38 +83,9 @@ export function BeltReignHistory({ data }: { data: BeltReigns }) {
 
   const newestFirst = [...data.reigns].reverse();
   const visible = showAll ? newestFirst : newestFirst.slice(0, INITIAL_ROWS);
-  const { longest } = summary;
-  const most = summary.mostReigns;
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        <StatTile
-          value={summary.reignCount}
-          label="역대 재위"
-          note={`챔피언 ${summary.championCount}명(팀)`}
-          tone="gold"
-        />
-        <StatTile
-          value={longest ? formatDays(longest.days) : null}
-          label="최장 재위"
-          note={
-            longest
-              ? `${longest.champion}${longest.isCurrent ? " · 진행 중" : ""}`
-              : "일수를 아는 재위가 없음"
-          }
-        />
-        <StatTile
-          value={`${summary.mostReignsCount}회`}
-          label="최다 재위"
-          note={
-            most.length > 3
-              ? `${most.slice(0, 3).join(" · ")} 외 ${most.length - 3}`
-              : most.join(" · ")
-          }
-        />
-      </div>
-
       <ul className="divide-y divide-border border-y border-border">
         {visible.map((reign) => (
           <ReignRow key={reign.order} reign={reign} />

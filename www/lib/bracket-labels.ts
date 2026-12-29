@@ -9,7 +9,6 @@ export const BRACKET_LABELS = {
   bookUnsourced: "출처·관측일이 없는 배당이라 AI 예측에는 쓰지 않습니다",
   percentSep: "·",
   noVotesYet: "아직 투표 없음",
-  participants: "참가자",
   /** 로얄 럼블 우승 예측 6번째 칸 */
   rumbleOther: "다른 선수",
   /** 대진에 자리는 있는데 참가자가 아직 발표되지 않은 칸 (위키의 TBD) */

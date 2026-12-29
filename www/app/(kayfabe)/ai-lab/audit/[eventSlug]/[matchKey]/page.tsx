@@ -165,7 +165,10 @@ function Verdict({ data }: { data: PredictionAudit }) {
   return (
     <section aria-labelledby="verdict-heading" className="border-t-2 border-foreground pt-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="verdict-heading" className="text-lg font-bold text-foreground sm:text-xl">
+        <h2
+          id="verdict-heading"
+          className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+        >
           채점 자격
         </h2>
         <StatusBadge status={data.evaluation.status} />
@@ -218,7 +221,10 @@ function VerdictRow({ verdict, rule }: { verdict: RuleVerdict; rule: RuleDefinit
 function Agents({ reports }: { reports: AuditReport[] }) {
   return (
     <section aria-labelledby="agents-heading" className="border-t-2 border-foreground pt-3">
-      <h2 id="agents-heading" className="text-lg font-bold text-foreground sm:text-xl">
+      <h2
+        id="agents-heading"
+        className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+      >
         누가 무엇이라고 했나
       </h2>
 
@@ -295,7 +301,10 @@ function EvidenceList({
 }) {
   return (
     <section aria-labelledby="evidence-heading" className="border-t-2 border-foreground pt-3">
-      <h2 id="evidence-heading" className="text-lg font-bold text-foreground sm:text-xl">
+      <h2
+        id="evidence-heading"
+        className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+      >
         무엇을 읽었나
       </h2>
       <p className="mt-1 text-xs text-muted-foreground">
@@ -437,7 +446,10 @@ function Replay({
   return (
     <section aria-labelledby="replay-heading" className="border-t-2 border-foreground pt-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="replay-heading" className="text-lg font-bold text-foreground sm:text-xl">
+        <h2
+          id="replay-heading"
+          className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+        >
           다시 돌려보기
         </h2>
         <ReplayBadge status={replay.status} />

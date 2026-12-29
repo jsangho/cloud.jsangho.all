@@ -14,6 +14,7 @@ import {
   WWE_PLE_LISTED,
 } from "@/lib/wwe-ple";
 import { cn } from "@/lib/utils";
+import { PleLogoPlate } from "@/components/wwe-logos";
 
 /** 대회 고유색 왼쪽 띠 — 색 정체성이 없는 대회는 띠도 없다(새 색을 만들지 않는다). */
 function accentStyle(slug: string): { borderLeftColor: string } | undefined {
@@ -146,29 +147,50 @@ export function PleEventGrid({
                   "group relative flex h-full w-full min-w-0 flex-col rounded-xl border border-border bg-card text-left transition-colors hover:bg-card-2",
                   tbd && "opacity-70",
                   !tbd && getPleAccentVar(ple.slug) && "border-l-4",
-                  isLarge
-                    ? "px-4 pb-3.5 pt-10 sm:px-4 sm:pb-4 sm:pt-11"
-                    : "px-2.5 py-2 text-xs sm:px-3 sm:text-sm",
+                  isLarge ? "p-3 pb-4" : "px-2.5 py-2 text-xs sm:px-3 sm:text-sm",
                 )}
               >
-                <span
-                  className={cn(
-                    "ple-status-badge absolute right-3 top-3 z-10",
-                    STATUS_CLASS[badge.variant],
-                  )}
-                >
-                  {badge.label}
-                </span>
-
-                <span className={cn("ple-month-badge absolute left-3 top-3", tbd && "opacity-60")}>
-                  {formatPleMonth(ple.month)}
-                </span>
+                {isLarge ? (
+                  /* 큰 카드는 대회 로고가 얼굴이다(2026-12-29) — PLE 목록 카드와 같은 판. 월·상태는
+                     로고 아래 한 줄로 내렸다(겹쳐 띄우던 두 배지를 걷었다). */
+                  <>
+                    <PleLogoPlate
+                      slug={ple.slug}
+                      className="mb-3 h-20"
+                      imgClassName="h-12 max-h-full"
+                    />
+                    <span className="mb-1 flex items-center justify-between gap-2 px-1">
+                      <span className="text-xs font-semibold text-muted-foreground">
+                        {formatPleMonth(ple.month)}
+                      </span>
+                      <span className={cn("ple-status-badge", STATUS_CLASS[badge.variant])}>
+                        {badge.label}
+                      </span>
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span
+                      className={cn(
+                        "ple-status-badge absolute right-3 top-3 z-10",
+                        STATUS_CLASS[badge.variant],
+                      )}
+                    >
+                      {badge.label}
+                    </span>
+                    <span
+                      className={cn("ple-month-badge absolute left-3 top-3", tbd && "opacity-60")}
+                    >
+                      {formatPleMonth(ple.month)}
+                    </span>
+                  </>
+                )}
 
                 <span
                   className={cn(
                     "block font-bold leading-tight tracking-tight",
                     "text-foreground",
-                    isLarge ? "font-sport text-xl sm:text-2xl" : "font-semibold",
+                    isLarge ? "font-sport px-1 text-xl sm:text-2xl" : "font-semibold",
                   )}
                 >
                   {ple.label}
@@ -177,6 +199,7 @@ export function PleEventGrid({
                 <span
                   className={cn(
                     "mt-1.5 block leading-snug",
+                    isLarge && "px-1",
                     "text-xs text-muted-foreground sm:text-sm",
                   )}
                 >
@@ -184,9 +207,7 @@ export function PleEventGrid({
                 </span>
 
                 {isLarge && (
-                  <span
-                    className={cn("mt-2.5 block text-xs leading-snug", "text-muted-foreground")}
-                  >
+                  <span className="mt-2 block px-1 text-xs leading-snug text-muted-foreground">
                     {ple.highlight}
                   </span>
                 )}

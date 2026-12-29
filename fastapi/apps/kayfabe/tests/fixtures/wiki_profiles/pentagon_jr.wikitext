@@ -1,0 +1,28 @@
+{{Short description|Mexican professional wrestler (born 1985)}} {{About|the professional wrestler||Pentagon (disambiguation)}}
+{{Infobox professional wrestler
+|name        = Pentagón Jr.
+|birthname   =
+|ring_names       = Dark Dragon<br />El Hijo del Cuchillo<ref name=OWW2026>{{cite web|url=https://www.onlineworldofwrestling.com/profile/pentagon-jr/|title=Penta - Online World of Wrestling|website=onlineworldofwrestling.com}}</ref><br />Lucha Brother<br />'''Penta'''<br />Penta El 0M<br/> Penta El Cero Miedo<br />Penta El Zero<br/>Penta El Zero M<ref>{{cite web | url = http://www.prowrestlingguerrilla.com/tickets/ | archive-url = https://web.archive.org/web/20170506201302/http://www.prowrestlingguerrilla.com/tickets/ | title = Pro Wrestling Guerrilla Presents Nice Boys (Don't Play Rock 'n Roll) | archive-date = May 6, 2017 | access-date = March 19, 2017 | work = [[Pro Wrestling Guerrilla]] | url-status = live }}</ref><br/>Penta El Zero Miedo<br />Penta Oscuro<br />Pentagón Dark<br />Pentagón El 0M<ref name=Penta/><br />Pentagón Jr.<br />Zaius 
+|image       = Penta RR25 (cropped).jpg
+|image_size  =
+|caption     = Penta in 2025
+|height      = 5 ft 11 in<ref name=wwe>{{cite web|url=https://www.wwe.com/superstars/penta|title=Penta WWE|website=wwe.com}}</ref>
+|weight      = 87kg<ref name=wwe/>
+|family      = [[Rey Fénix]] (brother)<ref name=MindGames />
+|children    = 3<ref name="Backstage"/>
+|birth_date  = {{birth date and age|1985|02|5|mf=y}}<ref name=IWDB>{{cite web | url = http://www.profightdb.com/wrestlers/pentagon-jr-9685.html | title = Pentagon Jr. | access-date=December 13, 2014 | work=The Internet Wrestling Database}}</ref>
+|birth_place = [[Ecatepec de Morelos]], [[State of Mexico]], Mexico
+|death_date  = 
+|death_place =
+|billed      = {{ublist|'''Ecatepec, Mexico'''|
+[[Mexico City, Mexico]]<ref>{{cite AV media|url=https://www.youtube.com/watch?v=msRuI-sZCbw|title=Penta El Zero M vs QT Marshall with Dustin Rhodes {{!}} AEW Dark 10/20/20|publisher=All Elite Wrestling|website=YouTube|date=October 23, 2020|access-date=November 4, 2020}}</ref>|
+[[Xalapa]], Veracruz, Mexico<ref>{{cite web | url=https://www.youtube.com/watch?v=m2sy1kW8Nlc&ab_channel=LuchaUnderground | title=Fight of the Week: Pentagon Dark vs. Hitokiri! (313 FOTW) | website=[[YouTube]] | date=May 23, 2018 }}</ref>}}
+|trainer     = [[Gran Apache]]<ref name=Cage>{{cite web | url = http://www.cagematch.net/?id=2&nr=10334&gimmick=Pentagon+Jr. | title = Pentagon Jr. | access-date=December 13, 2014 | work=Cagematch}}</ref><br>[[Skayde]]<ref name=Cage/>
+|debut       = 2007<ref name=MindGames>{{cite web|title=Penta El Zero M, Rey Fenix, And The Desire For More|url=https://www.mndgms.com/posts/2017/10/18/penta-el-zero-m-rey-fenix-and-the-desire-for-more|last1=Schwartz|first1=Adam|last2=Quiroz|first2=Kevin|date=October 18, 2017|access-date=October 24, 2017|work=Mind Games}}</ref>
+|retired     =
+}}
+'''Pentagón Jr.''' (born February 5, 1985) is a Mexican [[professional wrestler]]. {{As of|January 2025}}<!-- DO NOT remove Template:As of. Per [[Wikipedia:Manual of Style#Current|WP:MOS]], [[MOS:CURRENT]], [[MOS:REALTIME]], and [[WP:PW]] consensus, do not use terms like "current" and "currently". -->, he is signed to [[WWE]], where he performs on the [[Raw (WWE brand)|Raw]] brand under the [[ring name]] '''Penta'''. He is the current holder of the men’s [[Money in the Bank ladder match|Money in the Bank]] contract.
+
+Pentagón's career started in México in 2007. In 2010, he began to work with [[Lucha Libre AAA Worldwide]] (AAA), where he is a former [[AAA Latin American Championship|Latin American Champion]], [[AAA World Mixed Tag Team Championship|Mixed Tag Team Champion]], [[AAA World Tag Team Championship|World Tag Team Championship]] and the 2016 [[Rey de Reyes]]. From 2014 to 2018, he starred in [[Lucha Underground]], a professional wrestling TV series where he is a former [[Lucha Underground Gift of the Gods Championship|Gift of The Gods Champion]] and [[Lucha Underground Champion]]. This led to him and his brother to work for more promotions in the United States. The following year, he worked for [[Consejo Mundial de Lucha Libre]] (CMLL), [[Impact Wrestling]], [[Pro Wrestling Guerrilla]] and [[Major League Wrestling]] among other promotions, winning several tag team titles. He also won the [[Impact World Championship]] and the Lucha Underground Championship. 
+
+From 2019 to 2024, Pentagón worked in [[All Elite Wrestling]] (AEW) and [[Ring of Honor]] (ROH) with his brother also as part of the [[Death Triangle]] stable with [[Pac (wrestler)|Pac]], where he became [[AEW World Trios Champion]], [[AEW World Tag Team Champion]], and [[ROH World Tag Team Champion]]. He signed with [[WWE]] in 2025, where he became a [[List of WWE Intercontinental Champions|one-time]] [[WWE Intercontinental Champion]], and won the men's Money in the Bank contract.

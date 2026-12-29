@@ -98,7 +98,10 @@ function Knowledge({ data }: { data: AiLabKnowledge }) {
           aria-labelledby="documents-heading"
           className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
         >
-          <h2 id="documents-heading" className="text-lg font-bold text-foreground sm:text-xl">
+          <h2
+            id="documents-heading"
+            className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+          >
             모아 둔 문서
           </h2>
           <ul className="flex flex-col gap-2">
@@ -130,7 +133,10 @@ function CorpusUsage({ totals }: { totals: AiLabKnowledge["totals"] }) {
   return (
     <section aria-labelledby="usage-heading" className="border-t-2 border-foreground pt-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id="usage-heading" className="text-lg font-bold text-foreground sm:text-xl">
+        <h2
+          id="usage-heading"
+          className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+        >
           그중 실제로 쓰인 문서
         </h2>
         <p className="text-sm tabular-nums text-foreground">
@@ -183,7 +189,10 @@ function Domains({ domains }: { domains: AiLabKnowledge["domains"] }) {
       aria-labelledby="domains-heading"
       className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
     >
-      <h2 id="domains-heading" className="text-lg font-bold text-foreground sm:text-xl">
+      <h2
+        id="domains-heading"
+        className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+      >
         어느 사이트에서 가져왔나
       </h2>
       <ul className="flex flex-col gap-2">

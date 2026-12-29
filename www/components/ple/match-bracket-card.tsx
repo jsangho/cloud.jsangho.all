@@ -234,8 +234,8 @@ function CompetitorPick({
         "ple-pick-hover relative flex flex-col items-center justify-center gap-1 border-0 bg-transparent transition-all duration-200",
         compact ? "min-h-[56px] px-2 py-2" : "min-h-[80px] flex-1 px-2 py-3",
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-400/60",
-        outcome === "win" && "bg-emerald-950/50 ring-2 ring-inset ring-emerald-500/70",
-        outcome === "loss" && "bg-stone-900/50 opacity-60",
+        outcome === "win" && "bg-chart-win/10 ring-2 ring-inset ring-chart-win",
+        outcome === "loss" && "opacity-55 grayscale",
         outcome == null && isSelected && "ple-pick-selected",
         outcome != null && isSelected && "ring-2 ring-inset ring-brand-400/50",
         outcome == null && !isSelected && isOtherSelected && "bg-white/[0.02]",
@@ -254,7 +254,7 @@ function CompetitorPick({
           className={cn(
             "text-center font-semibold text-stone-800 dark:text-stone-100",
             compact ? "text-xs sm:text-sm" : "text-sm sm:text-base",
-            outcome === "win" && "text-emerald-300",
+            outcome === "win" && "text-chart-win",
             outcome === "loss" && "text-stone-500",
           )}
         >
@@ -272,12 +272,12 @@ function CompetitorPick({
         </span>
       )}
       {outcome === "win" && (
-        <span className="mt-0.5 rounded-md bg-emerald-600 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
+        <span className="mt-0.5 rounded-md bg-chart-win px-2 py-0.5 text-xs font-bold text-white">
           {BRACKET_LABELS.win}
         </span>
       )}
       {outcome === "loss" && (
-        <span className="mt-0.5 rounded-md bg-stone-400 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
+        <span className="mt-0.5 rounded-md border border-border px-2 py-0.5 text-xs font-bold text-muted-foreground">
           {BRACKET_LABELS.loss}
         </span>
       )}
@@ -497,13 +497,10 @@ export function MatchBracketCard({
     return (
       <article className="ple-match-card overflow-hidden rounded-xl">
         <div className="min-w-0 flex-1">
-          <div className="ple-match-card-header px-3 py-2.5 text-center text-xs font-semibold leading-snug text-stone-900 dark:text-white sm:text-sm">
+          <div className="ple-match-card-header px-4 py-3 text-sm font-bold leading-snug text-foreground">
             {match.title}
           </div>
-          <div className="border-t border-stone-200/50 dark:border-white/8 bg-stone-50/50 dark:bg-black/20 p-2">
-            <p className="mb-2 text-center text-xs font-medium uppercase tracking-wide text-stone-500">
-              {BRACKET_LABELS.participants}
-            </p>
+          <div className="p-2">
             <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
               {match.competitors.map((competitor, index) => {
                 const style = index % 2 === 0 ? leftStyle : rightStyle;
@@ -563,10 +560,10 @@ export function MatchBracketCard({
   return (
     <article className="ple-match-card overflow-hidden rounded-xl">
       <div className="min-w-0 flex-1">
-        <div className="ple-match-card-header px-3 py-2.5 text-center text-xs font-semibold leading-snug text-white sm:text-sm">
+        <div className="ple-match-card-header px-4 py-3 text-sm font-bold leading-snug text-foreground">
           {match.title}
         </div>
-        <div className="relative flex border-t border-stone-200/50 dark:border-white/8 bg-stone-50/50 dark:bg-black/20">
+        <div className="relative flex">
           <CompetitorPick
             competitor={match.left}
             nameStyle={leftStyle}

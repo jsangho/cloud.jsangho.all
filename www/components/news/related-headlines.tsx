@@ -52,7 +52,9 @@ export function RelatedHeadlines({
       {/* 상자 없이 잉크 선으로 연다 — 모든 화면의 구역 문법이다(2026-12-28 통일). */}
       <div className="mb-2 flex items-end justify-between gap-3 border-t-2 border-foreground pt-3">
         <div className="min-w-0">
-          <h2 className="text-lg font-bold text-foreground sm:text-xl">{heading}</h2>
+          <h2 className="font-sport text-2xl leading-none text-foreground sm:text-3xl">
+            {heading}
+          </h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {description ?? "레슬링 매체 RSS 헤드라인 · 제목은 기계 번역, 누르면 원문"}
           </p>

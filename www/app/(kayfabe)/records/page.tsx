@@ -106,11 +106,7 @@ export default function RecordsPage() {
   return (
     <WweArenaShell>
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10">
-        <PageHeader
-          title="기록"
-          description="PLE 출전 선수 목록에서 선택하면 승패 기록을 확인할 수 있습니다."
-          className="mb-4"
-        />
+        <PageHeader title="기록" description="PLE에 나선 선수들의 승패." className="mb-4" />
 
         <RecordsSubnav active="players" />
 

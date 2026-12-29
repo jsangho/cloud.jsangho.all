@@ -28,10 +28,11 @@ export function SectionHeading({ id, title, note, action, className }: SectionHe
       )}
     >
       <div className="min-w-0">
-        <h2 id={id} className="text-lg font-bold text-foreground sm:text-xl">
+        {/* 2026-12-29 — 디스플레이 서체(영문 Anton · 한글 Pretendard 900)로 바꿨다. */}
+        <h2 id={id} className="font-sport text-2xl leading-none text-foreground sm:text-3xl">
           {title}
         </h2>
-        {note && <p className="mt-0.5 text-xs text-muted-foreground">{note}</p>}
+        {note && <p className="mt-1.5 text-xs text-muted-foreground">{note}</p>}
       </div>
       {action}
     </div>

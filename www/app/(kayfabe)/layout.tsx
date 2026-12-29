@@ -27,6 +27,10 @@ export const metadata: Metadata = {
 export default function KayfabeLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      {/* 글꼴 표식 — 이 표식이 있는 문서의 body 가 Pretendard 를 쓴다(globals.css
+          `body:has(.kayfabe-type)`). 포털로 body 에 붙는 다이얼로그까지 같은 글꼴이 되게
+          body 에 건다. 포트폴리오는 표식이 없어 Geist 그대로다. */}
+      <span className="kayfabe-type hidden" aria-hidden />
       <Navbar />
       {children}
     </>

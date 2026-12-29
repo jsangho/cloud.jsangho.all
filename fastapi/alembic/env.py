@@ -35,6 +35,7 @@ import kayfabe.adapter.outbound.orm.shop_orm  # noqa: E402, F401
 import kayfabe.adapter.outbound.orm.title_history_orm  # noqa: E402, F401
 import kayfabe.adapter.outbound.orm.title_reign_orm  # noqa: E402, F401
 import kayfabe.adapter.outbound.orm.wiki_pageview_orm  # noqa: E402, F401
+import kayfabe.adapter.outbound.orm.wrestler_wiki_profile_orm  # noqa: E402, F401
 import kayfabe.adapter.outbound.orm.wrestling_headline_orm  # noqa: E402, F401
 
 # **고아 테이블 주의 (2026-09-28).** `wwe_game`·`titanic` 앱을 지웠지만 그 테이블은

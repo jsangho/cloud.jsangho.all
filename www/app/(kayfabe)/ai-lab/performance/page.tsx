@@ -110,7 +110,10 @@ function Eligibility({ data }: { data: AiLabEvaluation }) {
       className="flex flex-col gap-4 border-t border-border pt-6"
     >
       <div>
-        <h2 id="eligibility-heading" className="text-lg font-bold text-foreground sm:text-xl">
+        <h2
+          id="eligibility-heading"
+          className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+        >
           성적에 넣을 수 있는 예측
         </h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
@@ -310,7 +313,9 @@ function InferentialLock({ inferential }: { inferential: AiLabPerformance["infer
   if (inferential.available) {
     return (
       <section className="border-t-2 border-foreground pt-3">
-        <h2 className="text-lg font-bold text-foreground sm:text-xl">더 깊은 통계</h2>
+        <h2 className="font-sport text-2xl leading-none text-foreground sm:text-3xl">
+          더 깊은 통계
+        </h2>
         <p className="mt-2 text-sm text-muted-foreground">
           앞의 점검을 통과했습니다. &ldquo;승률 70%라고 할 때 실제로 70% 맞는가&rdquo; 같은 통계를
           낼 조건이 갖춰졌습니다.
@@ -322,7 +327,10 @@ function InferentialLock({ inferential }: { inferential: AiLabPerformance["infer
   return (
     <section aria-labelledby="lock-heading" className="border-t-2 border-foreground pt-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h2 id="lock-heading" className="text-lg font-bold text-foreground sm:text-xl">
+        <h2
+          id="lock-heading"
+          className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+        >
           더 깊은 통계
         </h2>
         <span className="rounded border border-border px-1.5 py-0.5 text-xs text-muted-foreground">
@@ -363,7 +371,10 @@ function Consensus({ levels }: { levels: ConsensusLevel[] }) {
       className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
     >
       <div>
-        <h2 id="consensus-heading" className="text-lg font-bold text-foreground sm:text-xl">
+        <h2
+          id="consensus-heading"
+          className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+        >
           몇 명이 답해서 몇 명이 같은 편이었나
         </h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
@@ -414,7 +425,10 @@ function Contributions({ contributions }: { contributions: AgentContribution[] }
   return (
     <section aria-labelledby="contributions-heading" className="flex flex-col gap-3">
       <div>
-        <h2 id="contributions-heading" className="text-lg font-bold text-foreground sm:text-xl">
+        <h2
+          id="contributions-heading"
+          className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+        >
           각 분석기가 숫자를 실제로 움직였나
         </h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
@@ -468,7 +482,10 @@ function Items({ items }: { items: PerformanceItem[] }) {
       className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
     >
       <div>
-        <h2 id="items-heading" className="text-lg font-bold text-foreground sm:text-xl">
+        <h2
+          id="items-heading"
+          className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
+        >
           예측 하나하나
         </h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
