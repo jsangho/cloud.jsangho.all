@@ -1,10 +1,10 @@
 {
   "AJ Lee": {
     "src": "/wrestlers/aj-lee.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:AJ_Lee_at_San_Diego_Comic_Con_2026-2.jpg",
-    "artist": "Kevin Paul",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:AJ_Lee_on_the_ropes_%28cropped%29.jpg",
+    "artist": "Miguel Discart",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   "Aaron Rourke": {
     "src": "/wrestlers/aaron-rourke.webp",
@@ -27,6 +27,13 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   },
+  "Angel": {
+    "src": "/wrestlers/angel.webp",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Angel_Garza%2C_WrestleMania_XL.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  },
   "Arianna Grace": {
     "src": "/wrestlers/arianna-grace.webp",
     "filePage": "https://commons.wikimedia.org/wiki/File:Arianna_Grace_Dec_25.jpg",
@@ -43,10 +50,10 @@
   },
   "Austin Theory": {
     "src": "/wrestlers/austin-theory.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Austin_Theory_at_Alpha_1.jpg",
-    "artist": "Tabercil",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Austin_Theory_-_WWE_Live_Birmingham_April_2023_%28cropped%29.jpg",
+    "artist": "Zippo9310",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
   "Axiom": {
     "src": "/wrestlers/axiom.webp",
@@ -78,10 +85,10 @@
   },
   "Becky Lynch": {
     "src": "/wrestlers/becky-lynch.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Becky_Lynch_at_Vulture_Festival_2024_03_%28cropped%29.jpg",
-    "artist": "PaulLim11",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Becky_Lynch_2024_%28cropped%29.jpg",
+    "artist": "Carter Sterling",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   "Berto": {
     "src": "/wrestlers/berto.webp",
@@ -99,8 +106,8 @@
   },
   "Big Cass": {
     "src": "/wrestlers/big-cass.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Big_Bill_and_Bryan_Keith_%28cropped%29.jpg",
-    "artist": "KMcWrestling Photography",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Big_Cass_May_2018.jpg",
+    "artist": "TDOldSpice",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
@@ -120,10 +127,10 @@
   },
   "Brie Bella": {
     "src": "/wrestlers/brie-bella.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Brie_Bella_Sonoma_2026.jpg",
-    "artist": "TaurusEmerald",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Brie_Bella_WM_Axxess_2015.jpg",
+    "artist": "Miguel Discart",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   "Bron Breakker": {
     "src": "/wrestlers/bron-breakker.webp",
@@ -141,10 +148,10 @@
   },
   "CM Punk": {
     "src": "/wrestlers/cm-punk.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:CM_Punk_at_San_Diego_Comic_Con_2026.jpg",
-    "artist": "Kevin Paul",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:CM_Punk_RR25_%28cropped%29.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   },
   "Candice LeRae": {
     "src": "/wrestlers/candice-lerae.webp",
@@ -183,10 +190,10 @@
   },
   "Chelsea Green": {
     "src": "/wrestlers/chelsea-green.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Chelsea_Green_Las_Vegas_2025_%28cropped%29.jpg",
-    "artist": "TaurusEmerald",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Chelsea_Green_RR25_%281%29_%28cropped%29_%28cropped%29.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   },
   "Cody Rhodes": {
     "src": "/wrestlers/cody-rhodes.webp",
@@ -204,8 +211,8 @@
   },
   "Damian Priest": {
     "src": "/wrestlers/damian-priest.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Damien_Priest_Las_Vegas_Fall_20925.jpg",
-    "artist": "TaurusEmerald",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Damian_Priest_WHC_-_WWE_Live_Birmingham_April_2024_%28cropped%29.jpg",
+    "artist": "Zippo9310",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
   },
@@ -351,10 +358,10 @@
   },
   "Jade Cargill": {
     "src": "/wrestlers/jade-cargill.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:All_Elite_Wrestling_TBS_Champion_-_Jade_Cargill_%28cropped%29.jpg",
-    "artist": "All Elite Wrestling",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Jade_Cargill_WrestleMania_XL_%28cropped%29.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
   },
   "Jaida Parker": {
     "src": "/wrestlers/jaida-parker.webp",
@@ -393,10 +400,10 @@
   },
   "Joe Hendry": {
     "src": "/wrestlers/joe-hendry.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Joe_Hendry_headshot_%28cropped%29.jpg",
-    "artist": "Tabercil",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Joe_Hendry_RR25.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   },
   "Johnny Gargano": {
     "src": "/wrestlers/johnny-gargano.webp",
@@ -421,10 +428,17 @@
   },
   "Kevin Owens": {
     "src": "/wrestlers/kevin-owens.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Kevin_Owens_at_IGN_Live_2026.jpg",
-    "artist": "Kevin Paul",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Kevin_Owens_RR25.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Kiana James": {
+    "src": "/wrestlers/kiana-james.webp",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Kiana_james.jpg",
+    "artist": "LePrunier",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   "Kyoki": {
     "src": "/wrestlers/kyoki.webp",
@@ -449,8 +463,8 @@
   },
   "Lash Legend": {
     "src": "/wrestlers/lash-legend.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Lash_Legend_at_San_Diego_Comic_Con_2026-2.jpg",
-    "artist": "Kevin Paul",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Lash_Legend_at_FOS_2026_%28cropped%29.png",
+    "artist": "Front Office Sports",
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
   },
@@ -468,12 +482,33 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
   },
+  "Liv Morgan": {
+    "src": "/wrestlers/liv-morgan.webp",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Liv_Morgan_August_2024_%28cropped%29.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Lizzy Rain": {
+    "src": "/wrestlers/lizzy-rain.webp",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Lizzy_Rain_in_September_2026.webp",
+    "artist": "Swissland Photos",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  },
   "Logan Paul": {
     "src": "/wrestlers/logan-paul.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Logan_Paul_in_2026_%28crop%29.jpg",
-    "artist": "U.S. Air Force Staff Sgt. Eugene Oliver",
-    "license": "Public domain",
-    "licenseUrl": null
+    "filePage": "https://commons.wikimedia.org/wiki/File:Logan_Paul_RR25_%28cropped%29.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Lola Vice": {
+    "src": "/wrestlers/lola-vice.webp",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Lola_Vice_2026.jpg",
+    "artist": "Kyn11",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
   },
   "Ludwig Kaiser": {
     "src": "/wrestlers/ludwig-kaiser.webp",
@@ -498,10 +533,10 @@
   },
   "Matt Cardona": {
     "src": "/wrestlers/matt-cardona.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Matt_Cardona_in_March_2022.jpg",
-    "artist": "River City Wrestling",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Zack_Ryder_in_April_2016_%28cropped%29.jpg",
+    "artist": "Miguel Discart",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   "Maxxine Dupri": {
     "src": "/wrestlers/maxxine-dupri.webp",
@@ -554,10 +589,10 @@
   },
   "Nikki Bella": {
     "src": "/wrestlers/nikki-bella.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Nikki_Bella_Sonoma_2026.jpg",
-    "artist": "TaurusEmerald",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Nikki_Bella_RR25_2_%28cropped%29.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   },
   "Nikkita Lyons": {
     "src": "/wrestlers/nikkita-lyons.webp",
@@ -596,10 +631,10 @@
   },
   "Paige": {
     "src": "/wrestlers/paige.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Saraya_Bevis%2C_September_2022_%28cropped%29.jpg",
-    "artist": "All Elite Wrestling",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Saraya_Bevis_2018_%28cropped%29.jpg",
+    "artist": "Shared Account",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   "Penta": {
     "src": "/wrestlers/penta.webp",
@@ -652,10 +687,10 @@
   },
   "Rey Mysterio": {
     "src": "/wrestlers/rey-mysterio.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Rey_Mysterio_at_San_Diego_Comic_Con_2026_%283x4_cropped%29.jpg",
-    "artist": "Kevin Paul",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Rey_Mysterio_RR25.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   },
   "Rhea Ripley": {
     "src": "/wrestlers/rhea-ripley.webp",
@@ -708,10 +743,10 @@
   },
   "Rusev": {
     "src": "/wrestlers/rusev.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:WMC_AEWMIRO-CHAMP.jpg",
-    "artist": "Adam Marantz/All Elite Wrestling",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:AlexanderRusevApril2014%28cropped%29.png",
+    "artist": "Miguel Discart",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
   },
   "Sami Zayn": {
     "src": "/wrestlers/sami-zayn.webp",
@@ -764,8 +799,8 @@
   },
   "Stephanie Vaquer": {
     "src": "/wrestlers/stephanie-vaquer.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Stephanie_Vaquer%2C_April_2024_2.jpg",
-    "artist": "J O Y F U L 🐻 V I O L E N C E",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Stephanie_Vaquer_RR25.jpg",
+    "artist": "Diego Serrano",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   },
@@ -799,10 +834,10 @@
   },
   "Tiffany Stratton": {
     "src": "/wrestlers/tiffany-stratton.webp",
-    "filePage": "https://commons.wikimedia.org/wiki/File:Tiffany_Stratton_Las_Vegas_2026.jpg",
-    "artist": "TaurusEmerald",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+    "filePage": "https://commons.wikimedia.org/wiki/File:Tiffany_Stratton_Army_250_Celebration_%2816%29_%28cropped%29.jpg",
+    "artist": "Sgt. Austin Robertson",
+    "license": "Public domain",
+    "licenseUrl": null
   },
   "Tony D'Angelo": {
     "src": "/wrestlers/tony-d-angelo.webp",
