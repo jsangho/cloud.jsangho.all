@@ -5,6 +5,7 @@ import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
 import { fetchChampionshipBoard, type BrandRoster, type TitleReign } from "@/lib/championship-api";
 import { fetchBeltReigns, type TitleReignRow } from "@/lib/data-center-api";
+import { beltFile, brandLogo } from "@/lib/wwe-assets";
 
 /** 맨 위 큰 칸 — Raw · SmackDown 메인 타이틀. 그 아래 두 브랜드의 나머지, 맨 아래 NXT 메인만. */
 const TOP_BRANDS = new Set(["raw", "smackdown"]);
@@ -16,36 +17,10 @@ const BRAND_SHORT: Record<string, string> = { raw: "Raw", smackdown: "SmackDown"
  * 브랜드 구분은 색이 아니라 **실제 브랜드 로고**가 맡는다 (2026-12-28). 브랜드 색은 챔피언 보드
  * 밖으로 가져가지 않는다는 규칙(DESIGN §2)이 있어서다 — 로고에는 이미 브랜드 색이 들어 있다.
  */
-const BRAND_LOGOS: Record<string, string> = {
-  raw: "/brands/raw.webp",
-  smackdown: "/brands/smackdown.webp",
-  nxt: "/brands/nxt.webp",
-};
-
 type Title = TitleReign & { brandId: BrandRoster["id"]; brandLabel: string };
 /** 큰 칸 아래 브랜드별 묶음 — Raw 나머지 · SmackDown 나머지 · NXT 메인. */
 type BrandGroup = { id: BrandRoster["id"]; label: string; titles: Title[] };
 type Sections = { mains: Title[]; groups: BrandGroup[] };
-
-/** 파일 이름이 벨트 이름 규칙과 다른 것만 적는다 — 나머지는 `beltFile` 이 이름에서 만든다. */
-const BELT_FILE_OVERRIDES: Record<string, string> = {
-  "WWE Intercontinental Championship": "intercontinental_championship",
-  "Women's Intercontinental Championship": "wwe_womens_intercontinental_championship",
-  "WWE United States Championship": "united_states_championship",
-  "Women's United States Championship": "wwe_womens_united_states_championship",
-};
-
-/** `Women's World Championship` → `womens_world_championship` — `public/belts/` 파일 이름 규칙. */
-function beltFile(beltName: string): string {
-  return (
-    BELT_FILE_OVERRIDES[beltName] ??
-    beltName
-      .toLowerCase()
-      .replace(/['’]/g, "")
-      .replace(/[^a-z0-9]+/g, "_")
-      .replace(/^_|_$/g, "")
-  );
-}
 
 /** 획득일부터 오늘(KST)까지 — 획득 당일을 1일째로 센다. */
 function reignDay(wonAt: string): number | null {
@@ -116,7 +91,7 @@ const LINK_FOCUS =
 
 /** 브랜드 로고 — 장식이 아니라 구분 표시라 이웃 글자(sr-only·제목)가 이름을 말한다. */
 function BrandLogo({ id, className }: { id: string; className?: string }) {
-  const src = BRAND_LOGOS[id];
+  const src = brandLogo(id);
   if (!src) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- 정적 로고, images.unoptimized 설정

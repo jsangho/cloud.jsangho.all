@@ -10,6 +10,10 @@ import {
 } from "@/lib/wwe-ple";
 import { PleMatchBracket } from "@/components/ple/ple-match-bracket";
 import { WweArenaShell } from "@/components/wwe-arena-shell";
+import { PleLogoPlate } from "@/components/wwe-logos";
+import { PhotoCredits } from "@/components/wrestler-photo";
+import { photosForSide } from "@/lib/wrestler-photos";
+import { getPleMatches } from "@/lib/wwe-ple-matches";
 
 type PleBase = (typeof WWE_PLE_MONTHLY_ORDER)[number];
 
@@ -25,6 +29,13 @@ export function PleEventDetailView({ ple, detail }: PleEventDetailViewProps) {
   const idx = WWE_PLE_LISTED.findIndex((e) => e.slug === ple.slug);
   const prev = idx > 0 ? WWE_PLE_LISTED[idx - 1] : undefined;
   const next = idx >= 0 && idx < WWE_PLE_LISTED.length - 1 ? WWE_PLE_LISTED[idx + 1] : undefined;
+  const credited = uniqueByName(
+    getPleMatches(ple.slug).flatMap((m) =>
+      (m.format === "multi" ? m.competitors : [m.left, m.right]).flatMap((c) =>
+        photosForSide(c.name),
+      ),
+    ),
+  );
 
   return (
     <WweArenaShell>
@@ -58,17 +69,25 @@ export function PleEventDetailView({ ple, detail }: PleEventDetailViewProps) {
 
         {/* 머리글 — 다른 화면의 `PageHeader` 와 같은 왼쪽 정렬 · Oswald 제목이다
             (2026-12-28 통일). 예전의 그라데이션 배너 상자는 뺐다. */}
-        <header className="mt-4 mb-10">
-          <p className="text-sm font-semibold text-muted-foreground">
-            {formatPleMonth(ple.month)} · {detail.signatureLabel}
-          </p>
-          <h1 className="mt-2 font-sport text-5xl leading-none text-foreground sm:text-6xl">
-            {ple.label}
-          </h1>
-          <p className="mt-3 text-lg text-foreground sm:text-xl">{detail.tagline}</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {formatPleSchedule(ple)} · {ple.highlight}
-          </p>
+        <header className="mt-4 mb-10 flex flex-col-reverse gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-muted-foreground">
+              {formatPleMonth(ple.month)} · {detail.signatureLabel}
+            </p>
+            <h1 className="mt-2 font-sport text-5xl leading-none text-foreground sm:text-6xl">
+              {ple.label}
+            </h1>
+            <p className="mt-3 text-lg text-foreground sm:text-xl">{detail.tagline}</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {formatPleSchedule(ple)} · {ple.highlight}
+            </p>
+          </div>
+          {/* 대회 로고 — 흰 글자라 어두운 판 위에 선다. 로고가 없는 대회는 자리째 없다. */}
+          <PleLogoPlate
+            slug={ple.slug}
+            className="self-start px-5 py-4 sm:self-auto"
+            imgClassName="h-14 sm:h-20"
+          />
         </header>
 
         {/*
@@ -91,6 +110,7 @@ export function PleEventDetailView({ ple, detail }: PleEventDetailViewProps) {
               className="mb-4"
             />
             <PleMatchBracket slug={ple.slug as PleSlug} />
+            <PhotoCredits items={credited} className="mt-6 leading-relaxed" />
           </section>
 
           <PleHighlightsSection detail={detail} />
@@ -114,4 +134,8 @@ function PleHighlightsSection({ detail }: { detail: PleEventDetail }) {
       </ul>
     </section>
   );
+}
+
+function uniqueByName<T extends { name: string }>(items: T[]): T[] {
+  return [...new Map(items.map((item) => [item.name, item])).values()];
 }

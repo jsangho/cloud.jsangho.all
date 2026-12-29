@@ -3,6 +3,10 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
 import { RelatedHeadlines } from "@/components/news/related-headlines";
 import { PleResultsBoard } from "@/components/results/ple-results-board";
+import { PhotoCredits } from "@/components/wrestler-photo";
+import { PleLogoPlate } from "@/components/wwe-logos";
+import { photosForSide } from "@/lib/wrestler-photos";
+import { getPleMatches } from "@/lib/wwe-ple-matches";
 import {
   formatPleMonth,
   getPleBySlug,
@@ -39,6 +43,15 @@ export default async function ResultsEventPage({ params }: Props) {
   const idx = WWE_PLE_LISTED.findIndex((e) => e.slug === slug);
   const prev = idx > 0 ? WWE_PLE_LISTED[idx - 1] : undefined;
   const next = idx >= 0 && idx < WWE_PLE_LISTED.length - 1 ? WWE_PLE_LISTED[idx + 1] : undefined;
+  // 승자만 사진이 서지만 누가 이길지 미리 모르므로 출전자 전원을 적는다 — 출처 줄은 넘쳐도 된다.
+  const credited = [
+    ...new Map(
+      getPleMatches(ple.slug)
+        .flatMap((m) => (m.format === "multi" ? m.competitors : [m.left, m.right]))
+        .flatMap((c) => photosForSide(c.name))
+        .map((item) => [item.name, item] as const),
+    ).values(),
+  ];
 
   return (
     <main className="mx-auto w-full max-w-6xl min-w-0 px-4 py-8 text-foreground sm:py-10">
@@ -70,15 +83,23 @@ export default async function ResultsEventPage({ params }: Props) {
           </div>
         </nav>
 
-        <PageHeader
-          title={ple.label}
-          description={`${formatPleMonth(ple.month)} PLE · 등록된 승자는 누구나 확인할 수 있습니다. 등록·수정은 관리자 인증 후에만 가능합니다.`}
-          className="mt-4 mb-8"
-        />
+        <div className="mt-4 mb-8 flex flex-col-reverse gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <PageHeader
+            title={ple.label}
+            description={`${formatPleMonth(ple.month)} PLE · 등록된 승자는 누구나 확인할 수 있습니다. 등록·수정은 관리자 인증 후에만 가능합니다.`}
+            className="min-w-0"
+          />
+          <PleLogoPlate
+            slug={ple.slug}
+            className="self-start px-5 py-4 sm:self-auto"
+            imgClassName="h-14 sm:h-20"
+          />
+        </div>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="min-w-0">
             <PleResultsBoard slug={ple.slug as PleSlug} />
+            <PhotoCredits items={credited} className="mt-6 leading-relaxed" />
           </div>
 
           {reportWindow && (

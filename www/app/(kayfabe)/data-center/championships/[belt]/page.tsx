@@ -20,6 +20,11 @@ import {
 import { fetchChampionshipBoard } from "@/lib/championship-api";
 import type { BrandRoster, ChampionshipBoard, TitleReign } from "@/lib/championship-api";
 import { formatChampionshipDate, TIER_LABELS } from "@/lib/wwe-current-champions";
+import { BeltRecords } from "@/components/data-center/belt-records";
+import { BrandMark } from "@/components/wwe-logos";
+import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
+import { wrestlerPhoto } from "@/lib/wrestler-photos";
+import { beltImage } from "@/lib/wwe-assets";
 
 /**
  * 벨트 하나 (2026-10-07).
@@ -96,6 +101,19 @@ export default function BeltDetailPage() {
 
   const { loading, detail, reigns, current, notABelt } = state;
   const topHolder = detail?.holders[0] ?? null;
+  // 지금 재위 일수 — 역대 재위 표가 오늘(KST)까지 센 값. 표를 못 받으면 숨긴다.
+  const currentDays = reigns?.reigns.find((r) => r.isCurrent)?.days ?? null;
+  const shownNames = [
+    ...new Set([
+      ...(current?.reign.champions ?? []),
+      ...(detail?.holders.map((h) => h.name) ?? []),
+      ...(reigns?.reigns.flatMap((r) => (r.champion ? [r.champion] : [])) ?? []),
+    ]),
+  ];
+  const credited = shownNames.flatMap((name) => {
+    const photo = wrestlerPhoto(name);
+    return photo ? [{ name, photo }] : [];
+  });
 
   return (
     <DataCenterShell
@@ -134,31 +152,70 @@ export default function BeltDetailPage() {
             {!current ? (
               <DataUnavailable what="현 챔피언 보드" />
             ) : (
-              <div className="rounded-xl border border-border bg-card p-4">
-                <p className="text-lg text-brand-link">
-                  {current.reign.champions.length === 0 && (
-                    <span className="text-muted-foreground">공석</span>
+              /* 벨트 사진이 투명 배경 금속이라 어두운 판 위에 세운다(DESIGN §2 구역 예외 — 홈
+                 「현재 챔피언」 대표 카드와 같은 이유·같은 방법). */
+              <div className="dark grid grid-cols-1 items-center gap-6 rounded-2xl bg-card p-5 text-foreground sm:p-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+                <div className="flex flex-col items-center gap-4">
+                  {beltImage(beltName, "hero") && (
+                    // eslint-disable-next-line @next/next/no-img-element -- 정적 벨트 사진, images.unoptimized 설정
+                    <img
+                      src={beltImage(beltName, "hero")}
+                      alt=""
+                      aria-hidden
+                      className="h-auto w-full max-w-lg"
+                    />
                   )}
-                  {current.reign.champions.map((name, index) => (
-                    <span key={name}>
-                      {index > 0 && " & "}
-                      <Link
-                        href={`/records/${encodeURIComponent(name)}`}
-                        className="underline-offset-4 hover:underline"
-                      >
-                        {name}
-                      </Link>
-                    </span>
-                  ))}
-                </p>
-                {current.reign.teamName && (
-                  <p className="mt-1 text-sm text-muted-foreground">{current.reign.teamName}</p>
-                )}
-                <p className="mt-2 text-xs tabular-nums text-muted-foreground">
-                  {formatChampionshipDate(current.reign.wonAt)}
-                  {current.reign.champions.length === 0 && "부터 공석"}
-                  {current.reign.wonEvent && ` · ${current.reign.wonEvent}`}
-                </p>
+                  <BrandMark
+                    brand={current.brand.id === "global" ? null : current.brand.id}
+                    className="h-8"
+                  />
+                </div>
+                <div className="flex flex-col items-center text-center md:items-start md:text-left">
+                  {current.reign.champions.length > 0 && (
+                    <div className="flex -space-x-4">
+                      {current.reign.champions.map((name) => (
+                        <WrestlerAvatar
+                          key={name}
+                          photo={wrestlerPhoto(name)}
+                          className="size-28 ring-4 ring-card sm:size-36"
+                        />
+                      ))}
+                    </div>
+                  )}
+                  <p className="mt-4 text-xs font-semibold tracking-widest text-brand-link">
+                    현 챔피언
+                  </p>
+                  <p className="mt-1 font-sport text-3xl leading-tight sm:text-4xl">
+                    {current.reign.champions.length === 0 && (
+                      <span className="text-muted-foreground">공석</span>
+                    )}
+                    {current.reign.champions.map((name, index) => (
+                      <span key={name}>
+                        {index > 0 && " & "}
+                        <Link
+                          href={`/records/${encodeURIComponent(name)}`}
+                          className="underline-offset-4 hover:underline"
+                        >
+                          {name}
+                        </Link>
+                      </span>
+                    ))}
+                  </p>
+                  {current.reign.teamName && (
+                    <p className="mt-1 text-sm text-muted-foreground">{current.reign.teamName}</p>
+                  )}
+                  {currentDays !== null && (
+                    <p className="mt-3 text-4xl font-bold tabular-nums">
+                      {currentDays.toLocaleString("ko-KR")}
+                      <span className="ml-1 text-base font-medium text-muted-foreground">일째</span>
+                    </p>
+                  )}
+                  <p className="mt-2 text-xs tabular-nums text-muted-foreground">
+                    {formatChampionshipDate(current.reign.wonAt)}
+                    {current.reign.champions.length === 0 && "부터 공석"}
+                    {current.reign.wonEvent && ` · ${current.reign.wonEvent}`}
+                  </p>
+                </div>
               </div>
             )}
           </section>
@@ -222,6 +279,7 @@ export default function BeltDetailPage() {
                             <span className="w-5 shrink-0 text-sm font-bold tabular-nums text-muted-foreground">
                               {index + 1}
                             </span>
+                            <WrestlerAvatar photo={wrestlerPhoto(holder.name)} className="size-9" />
                             <Link
                               href={`/records/${encodeURIComponent(holder.name)}`}
                               className="min-w-0 flex-1 truncate text-sm text-brand-link underline-offset-4 hover:underline"
@@ -265,6 +323,18 @@ export default function BeltDetailPage() {
             </>
           )}
 
+          {reigns && (
+            <section aria-labelledby="belt-records">
+              <h2
+                id="belt-records"
+                className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+              >
+                기록
+              </h2>
+              <BeltRecords data={reigns} />
+            </section>
+          )}
+
           <section aria-labelledby="reign-history">
             <h2
               id="reign-history"
@@ -274,6 +344,8 @@ export default function BeltDetailPage() {
             </h2>
             {!reigns ? <DataUnavailable what="역대 재위" /> : <BeltReignHistory data={reigns} />}
           </section>
+
+          <PhotoCredits items={credited} className="leading-relaxed" />
         </div>
       )}
     </DataCenterShell>

@@ -232,6 +232,30 @@ export function fetchWrestlerPage(options?: {
   return getJson<WrestlerPage>(`/wrestlers${query ? `?${query}` : ""}`);
 }
 
+/**
+ * 선수 이름 → 소속 브랜드. 명부 전체를 100명씩(서버 상한) 받아 만든다 — 기록 목록처럼
+ * 이름만 가진 화면이 브랜드를 붙이고 거를 때 쓴다. 명부의 모든 선수가 들어가고, 브랜드가
+ * 빈 선수는 `null` 이다 — 그래서 `byName.has` 가 곧 「명부에 있다」다.
+ * `brands` 는 명부에 실제로 있는 브랜드 순서 그대로다.
+ */
+export async function fetchWrestlerBrands(): Promise<{
+  byName: Map<string, string | null>;
+  brands: string[];
+} | null> {
+  const first = await fetchWrestlerPage({ size: 100 });
+  if (!first) return null;
+  const pages = [first];
+  const pageCount = Math.ceil(first.total / 100);
+  for (let page = 2; page <= pageCount; page += 1) {
+    const next = await fetchWrestlerPage({ size: 100, page });
+    if (!next) return null;
+    pages.push(next);
+  }
+  const byName = new Map<string, string | null>();
+  for (const row of pages.flatMap((p) => p.items)) byName.set(row.name, row.brand);
+  return { byName, brands: first.brands };
+}
+
 export function fetchMatchPage(options?: {
   event?: string;
   competitor?: string;
@@ -451,6 +475,52 @@ export function fetchHeadlines(options: {
     if (value !== undefined && value !== "") params.set(key, String(value));
   }
   return getJson<HeadlinePage>(`/headlines?${params.toString()}`);
+}
+
+/** 리포트 기사의 한국어 요약 — 원문을 서버가 읽어 AI 가 요약한 것. 본문 번역이 아니다. */
+export type HeadlineSummary = {
+  url: string;
+  title: string;
+  titleKo: string | null;
+  source: string;
+  summaryKo: string;
+  generatedAt: string;
+};
+
+export type HeadlineSummaryResult =
+  | { status: "ok"; summary: HeadlineSummary }
+  | { status: "error"; message: string };
+
+/** 요약을 처음 만들 때는 원문을 받고 모델을 부르므로 목록 요청보다 오래 기다린다. */
+const SUMMARY_TIMEOUT_MS = 60_000;
+
+export async function fetchHeadlineSummary(url: string): Promise<HeadlineSummaryResult> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SUMMARY_TIMEOUT_MS);
+  try {
+    const res = await fetch(
+      `${dataCenterBaseUrl}/headlines/summary?url=${encodeURIComponent(url)}`,
+      { signal: controller.signal },
+    );
+    if (res.ok) return { status: "ok", summary: (await res.json()) as HeadlineSummary };
+    if (res.status === 404) {
+      return { status: "error", message: "요약할 수 없는 기사입니다." };
+    }
+    // 서버가 짧은 한국어 문장을 detail 로 준다(원문 차단·생성 실패). 그 밖은 일반 문구.
+    const body = (await res.json().catch(() => null)) as { detail?: unknown } | null;
+    const detail = typeof body?.detail === "string" ? body.detail : null;
+    return {
+      status: "error",
+      message: detail ?? "요약을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
+    };
+  } catch {
+    return {
+      status: "error",
+      message: "요약을 기다리다 시간이 지났습니다. 잠시 뒤 다시 시도해 주세요.",
+    };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export type PageviewRiser = {

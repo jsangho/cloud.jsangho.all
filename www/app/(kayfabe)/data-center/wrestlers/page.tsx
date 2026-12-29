@@ -1,5 +1,8 @@
 "use client";
 
+import { BrandMark } from "@/components/wwe-logos";
+import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
+import { wrestlerPhoto } from "@/lib/wrestler-photos";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
@@ -158,15 +161,14 @@ export default function DataCenterWrestlersPage() {
                   href={`/records/${encodeURIComponent(row.name)}`}
                   className="flex h-full flex-col gap-2 rounded-xl border border-border bg-card p-4 transition-colors hover:bg-card-2"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="min-w-0 truncate font-sport text-lg text-foreground">
-                      {row.name}
-                    </span>
-                    {row.brand && (
-                      <span className="shrink-0 rounded-md border border-border px-1.5 py-0.5 text-xs text-muted-foreground">
-                        {row.brand}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="flex min-w-0 items-center gap-3">
+                      <WrestlerAvatar photo={wrestlerPhoto(row.name)} className="size-12" />
+                      <span className="min-w-0 truncate font-sport text-lg text-foreground">
+                        {row.name}
                       </span>
-                    )}
+                    </span>
+                    <BrandMark brand={row.brand} className="h-5" />
                   </div>
 
                   {row.matches === 0 ? (
@@ -205,6 +207,13 @@ export default function DataCenterWrestlersPage() {
               </li>
             ))}
           </ul>
+          <PhotoCredits
+            items={state.page.items.flatMap((row) => {
+              const photo = wrestlerPhoto(row.name);
+              return photo ? [{ name: row.name, photo }] : [];
+            })}
+            className="mt-4 leading-relaxed"
+          />
           <Pager
             page={state.page.page}
             size={state.page.size}

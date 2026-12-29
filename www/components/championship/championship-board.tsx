@@ -11,6 +11,32 @@ import {
   type TitleReign,
 } from "@/lib/championship-api";
 import { formatChampionshipDate, groupTitlesByTier } from "@/lib/wwe-current-champions";
+import { beltImage } from "@/lib/wwe-assets";
+import { wrestlerPhoto } from "@/lib/wrestler-photos";
+import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
+import { BrandMark } from "@/components/wwe-logos";
+
+/** 벨트 역대 기록 페이지 — 벨트 이름은 어디서든 그리로 간다. */
+function beltHref(beltName: string): string {
+  return `/data-center/championships/${encodeURIComponent(beltName)}`;
+}
+
+/** 챔피언 사진 — 태그팀은 멤버마다 겹쳐 세운다. 사진 없는 사람은 빈 원으로 자리만 지킨다. */
+function ChampionPhotos({ reign, tier }: { reign: TitleReign; tier: ChampionshipTier }) {
+  if (reign.champions.length === 0) return null;
+  const size = tier === "main" ? "size-16 sm:size-20" : "size-10";
+  return (
+    <div className="flex -space-x-3">
+      {reign.champions.map((name) => (
+        <WrestlerAvatar
+          key={name}
+          photo={wrestlerPhoto(name)}
+          className={cn(size, "ring-2 ring-card")}
+        />
+      ))}
+    </div>
+  );
+}
 
 const BRAND_ACCENT: Record<
   BrandRoster["accent"],
@@ -98,6 +124,7 @@ function TitleCard({
   const isMain = tier === "main";
   const isTag = tier === "tag";
   const isOther = tier === "other";
+  const belt = beltImage(reign.beltName);
 
   return (
     <article
@@ -116,22 +143,32 @@ function TitleCard({
 
       <div className="relative z-10 flex h-full flex-col">
         <div className="mb-3 flex items-start justify-between gap-2">
-          <p
+          <Link
+            href={beltHref(reign.beltName)}
             className={cn(
-              "font-medium leading-snug text-muted-foreground dark:text-stone-400",
+              "font-medium leading-snug text-muted-foreground transition-colors hover:text-foreground hover:underline dark:text-stone-400",
               isMain ? "text-xs sm:text-sm" : "text-xs",
             )}
           >
             {reign.beltName}
-          </p>
-          {isMain ? (
+          </Link>
+          {belt ? (
+            // eslint-disable-next-line @next/next/no-img-element -- 정적 벨트 사진, images.unoptimized 설정
+            <img
+              src={belt}
+              alt=""
+              aria-hidden
+              className={cn("w-auto shrink-0 object-contain", isMain ? "h-10 sm:h-12" : "h-7")}
+            />
+          ) : isMain ? (
             <Crown className="h-4 w-4 shrink-0 text-brand-400/80 sm:h-5 sm:w-5" aria-hidden />
           ) : isTag ? (
             <Users className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
           ) : null}
         </div>
 
-        <div className="mt-auto space-y-1">
+        <div className="mt-auto space-y-2">
+          <ChampionPhotos reign={reign} tier={tier} />
           {reign.teamName ? (
             <p
               className={cn(
@@ -209,11 +246,18 @@ function BrandSection({ brand }: { brand: BrandRoster }) {
     >
       <header className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
         <div>
-          <p
-            className={cn("font-sport text-xs font-bold uppercase tracking-[0.2em]", styles.label)}
-          >
-            {brand.id === "global" ? "Cross-Brand" : brand.id}
-          </p>
+          {brand.id === "global" ? (
+            <p
+              className={cn(
+                "font-sport text-xs font-bold uppercase tracking-[0.2em]",
+                styles.label,
+              )}
+            >
+              Cross-Brand
+            </p>
+          ) : (
+            <BrandMark brand={brand.id} className="h-7" />
+          )}
           <h2
             id={`brand-${brand.id}`}
             className="mt-1 text-xl font-extrabold text-foreground sm:text-2xl"
@@ -303,6 +347,11 @@ export function ChampionshipBoard() {
   }
 
   const asOfLabel = formatChampionshipDate(state.asOf);
+  const champions = [...new Set(state.brands.flatMap((b) => b.titles.flatMap((t) => t.champions)))];
+  const credited = champions.flatMap((name) => {
+    const photo = wrestlerPhoto(name);
+    return photo ? [{ name, photo }] : [];
+  });
 
   return (
     <div className="space-y-8 sm:space-y-10">
@@ -313,6 +362,7 @@ export function ChampionshipBoard() {
       <p className="text-center text-xs font-medium text-stone-600">
         기준일 {asOfLabel} · WWE 공식 브랜드·타이틀 구분
       </p>
+      <PhotoCredits items={credited} className="leading-relaxed" />
     </div>
   );
 }

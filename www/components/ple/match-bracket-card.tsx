@@ -1,5 +1,6 @@
 "use client";
 
+import { SideAvatars } from "@/components/wrestler-photo";
 import { cn } from "@/lib/utils";
 import { BRACKET_LABELS } from "@/lib/bracket-labels";
 import {
@@ -242,6 +243,11 @@ function CompetitorPick({
         (locked || resultsLocked) && "cursor-default",
       )}
     >
+      <SideAvatars
+        side={competitor.name}
+        className={compact ? "size-10" : "size-14 sm:size-16"}
+        ringClassName="ring-background"
+      />
       <div className="flex items-center gap-1.5">
         {competitor.isChampion && <ChampionBelt />}
         <span

@@ -30,48 +30,54 @@ export default function HomePage() {
          * 「상자 없이 잉크 선」으로 바꾼 뒤에는 혼자 다른 화면처럼 보였다. 그 자리에
          * 실제 숫자(KPI 점수판)가 선다 — 숫자가 주인공이다(DESIGN §1).
          * 밝은 밴드(`arena-band`)도 뺐다 — 하단처럼 캔버스 위에 바로 선다.
+         *
+         * **다크 면으로 바꿨다** (2026-12-29 사용자 — 「상단 색감을 하단에 맞춰」). 바로 아래
+         * 「다음 PLE」 띠와 같은 방법(구역에 `.dark` → 토큰만 바뀐다)이라 두 면이 이어져 한
+         * 덩어리 중계 화면으로 읽힌다. DESIGN.md §2 「구역 예외」 의 세 번째 자리다.
          */}
-        <section className="mx-auto w-full max-w-6xl px-4 pt-10 pb-12 sm:pt-14">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
-            <div className="min-w-0">
-              <p className="font-sport text-sm tracking-[0.3em] text-brand-link">KAYFABE</p>
-              <h1 className="mt-3 font-sport text-5xl leading-[0.95] text-foreground sm:text-6xl lg:text-7xl">
-                WWE DATA &amp;
-                <br />
-                PREDICTION
-              </h1>
-              <p className="mt-4 max-w-lg text-base text-muted-foreground sm:text-lg">
-                경기를 예측하고 데이터를 분석합니다.
-              </p>
+        <div className="dark border-t border-border bg-card text-foreground dark:bg-card-2">
+          <section className="mx-auto w-full max-w-6xl px-4 pt-10 pb-12 sm:pt-14">
+            <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
+              <div className="min-w-0">
+                <p className="font-sport text-sm tracking-[0.3em] text-brand-link">KAYFABE</p>
+                <h1 className="mt-3 font-sport text-5xl leading-[0.95] text-foreground sm:text-6xl lg:text-7xl">
+                  WWE DATA &amp;
+                  <br />
+                  PREDICTION
+                </h1>
+                <p className="mt-4 max-w-lg text-base text-muted-foreground sm:text-lg">
+                  경기를 예측하고 데이터를 분석합니다.
+                </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/ple"
-                  className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-hover"
-                >
-                  PLE 예측하기
-                </Link>
-                <Link
-                  href="/rankings"
-                  className="inline-flex h-10 items-center rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-card"
-                >
-                  랭킹 보기
-                </Link>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/ple"
+                    className="inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-brand-hover"
+                  >
+                    PLE 예측하기
+                  </Link>
+                  <Link
+                    href="/rankings"
+                    className="inline-flex h-10 items-center rounded-full border border-border px-5 text-sm font-semibold text-foreground transition-colors hover:bg-card"
+                  >
+                    랭킹 보기
+                  </Link>
+                </div>
+
+                {/* KPI — 실제 수치만 (§7·§12). 좁은 칸이라 2×2로 선다. */}
+                <section className="mt-10" aria-label="서비스 현황">
+                  <KpiStrip className="lg:grid-cols-2" />
+                </section>
               </div>
 
-              {/* KPI — 실제 수치만 (§7·§12). 좁은 칸이라 2×2로 선다. */}
-              <section className="mt-10" aria-label="서비스 현황">
-                <KpiStrip className="lg:grid-cols-2" />
-              </section>
+              {/* 오른쪽 기둥 — AI 예측이 주인공이고 생일은 그 아래 곁다리다. */}
+              <div className="flex w-full min-w-0 flex-col gap-10">
+                <AiPredictionCard />
+                <BirthdayCard limit={3} />
+              </div>
             </div>
-
-            {/* 오른쪽 기둥 — AI 예측이 주인공이고 생일은 그 아래 곁다리다. */}
-            <div className="flex w-full min-w-0 flex-col gap-10">
-              <AiPredictionCard />
-              <BirthdayCard limit={3} />
-            </div>
-          </div>
-        </section>
+          </section>
+        </div>
 
         {/*
          * ── 메인 이벤트 — 다음 PLE (§4) ───────────────────────────────────

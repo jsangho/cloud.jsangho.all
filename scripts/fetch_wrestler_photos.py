@@ -29,6 +29,7 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -36,6 +37,7 @@ from pathlib import Path
 from PIL import Image
 
 API = "https://en.wikipedia.org/w/api.php"
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 COMMONS_FILE = "https://commons.wikimedia.org/wiki/File:"
 # 위키미디어 정책: 자동 클라이언트는 식별 가능한 User-Agent 를 보낸다.
 UA = "kayfabe-photo-fetch/1.0 (one-off build script)"
@@ -45,12 +47,38 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "www" / "public" / "wrestlers"
 MANIFEST = ROOT / "www" / "lib" / "wrestler-photos.json"
 
-# 받은 뒤 눈으로 걸러 낸 사진. 문서의 「첫 자유 사진」이 본인이 아닐 때가 있다.
-EXCLUDE = {
-    # 문서 제목이 「Angel」(종교의 천사) 이라 조각상이 왔다 — 조회수 수집도 같은 문서를 센다.
-    "Angel": "다른 문서",
-    # 본인 사진은 비자유라 빠지고, 문서 안의 1938년 레슬링 사진이 대표로 잡혔다.
-    "Liv Morgan": "본인이 아닌 사진",
+# 문서 대표 사진 대신 Commons 파일을 직접 지정한다 — 대표 사진이 비자유라 빠졌거나 본인이
+# 아닐 때. 넣기 전에 파일 페이지에서 본인인지·자유 라이선스인지 눈으로 확인한다.
+PINNED = {
+    # 문서 「Angel」(종교의 천사) 의 조각상이 잡혔다.
+    "Angel": "Angel Garza, WrestleMania XL.jpg",
+    # 본인 사진은 비자유라 빠지고 문서 안의 1938년 레슬링 사진이 대표로 잡혔다.
+    "Liv Morgan": "Liv Morgan August 2024 (cropped).jpg",
+    "Lizzy Rain": "Lizzy Rain in September 2026.webp",
+    "Lola Vice": "Lola Vice 2026.jpg",
+    # 설명이 「Wrestler」 뿐이지만 프랑스어 위키백과 Kiana James 문서의 대표 사진이다.
+    "Kiana James": "Kiana james.jpg",
+    # ── 2026-12-29: 대표 사진이 타 단체·사복 행사 사진이라 WWE 무대 사진으로 바꿨다 ──
+    "AJ Lee": "AJ Lee on the ropes (cropped).jpg",
+    "Austin Theory": "Austin Theory - WWE Live Birmingham April 2023 (cropped).jpg",
+    "Becky Lynch": "Becky Lynch 2024 (cropped).jpg",
+    "Big Cass": "Big Cass May 2018.jpg",
+    "Brie Bella": "Brie Bella WM Axxess 2015.jpg",
+    "CM Punk": "CM Punk RR25 (cropped).jpg",
+    "Chelsea Green": "Chelsea Green RR25 (1) (cropped) (cropped).jpg",
+    "Damian Priest": "Damian Priest WHC - WWE Live Birmingham April 2024 (cropped).jpg",
+    "Jade Cargill": "Jade Cargill WrestleMania XL (cropped).jpg",
+    "Joe Hendry": "Joe Hendry RR25.jpg",
+    "Kevin Owens": "Kevin Owens RR25.jpg",
+    "Lash Legend": "Lash Legend at FOS 2026 (cropped).png",
+    "Logan Paul": "Logan Paul RR25 (cropped).jpg",
+    "Matt Cardona": "Zack Ryder in April 2016 (cropped).jpg",
+    "Nikki Bella": "Nikki Bella RR25 2 (cropped).jpg",
+    "Paige": "Saraya Bevis 2018 (cropped).jpg",
+    "Rey Mysterio": "Rey Mysterio RR25.jpg",
+    "Rusev": "AlexanderRusevApril2014(cropped).png",
+    "Stephanie Vaquer": "Stephanie Vaquer RR25.jpg",
+    "Tiffany Stratton": "Tiffany Stratton Army 250 Celebration (16) (cropped).jpg",
 }
 
 
@@ -58,9 +86,9 @@ def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
-def get(params: dict[str, str]) -> dict:
+def get(params: dict[str, str], api: str = API) -> dict:
     q = urllib.parse.urlencode({"format": "json", "formatversion": "2", **params})
-    req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": UA})
+    req = urllib.request.Request(f"{api}?{q}", headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
@@ -70,6 +98,64 @@ def strip_tags(html: str | None) -> str | None:
         return None
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]*>", "", html)).strip()
     return text or None
+
+
+def credit_of(ext: dict) -> dict[str, str | None]:
+    return {
+        "artist": strip_tags(ext.get("Artist", {}).get("value")),
+        "license": strip_tags(ext.get("LicenseShortName", {}).get("value")),
+        "licenseUrl": strip_tags(ext.get("LicenseUrl", {}).get("value")),
+    }
+
+
+def save(name: str, file: str, src: str, credit: dict) -> dict:
+    req = urllib.request.Request(src, headers={"User-Agent": UA})
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                img = Image.open(io.BytesIO(r.read())).convert("RGB")
+            break
+        except urllib.error.HTTPError as e:
+            # 업로드 서버는 몰아 받으면 429 를 낸다 — 물러났다가 다시.
+            if e.code != 429 or attempt == 4:
+                raise
+            time.sleep(10 * (attempt + 1))
+    slug = slugify(name)
+    img.save(OUT_DIR / f"{slug}.webp", "WEBP", quality=QUALITY, method=6)
+    time.sleep(0.2)  # 업로드 서버에 예의
+    return {
+        "src": f"/wrestlers/{slug}.webp",
+        "filePage": f"{COMMONS_FILE}{urllib.parse.quote(file.replace(' ', '_'))}",
+        **credit,
+    }
+
+
+def fetch_pinned(names: list[str]) -> tuple[dict[str, dict], list[str]]:
+    """`PINNED` 의 파일을 Commons 에서 바로 받는다."""
+    manifest: dict[str, dict] = {}
+    missing: list[str] = []
+    files = {f"File:{PINNED[n]}": n for n in names}
+    data = get(
+        {
+            "action": "query",
+            "prop": "imageinfo",
+            "iiprop": "url|extmetadata",
+            "iiurlwidth": str(SIZE),
+            "iiextmetadatafilter": "Artist|LicenseShortName|LicenseUrl",
+            "titles": "|".join(files),
+        },
+        api=COMMONS_API,
+    )["query"]
+    forward = {s["from"]: s["to"] for s in data.get("normalized", [])}
+    pages = {p["title"]: p for p in data.get("pages", [])}
+    for title, name in files.items():
+        info = (pages.get(forward.get(title, title), {}).get("imageinfo") or [{}])[0]
+        credit = credit_of(info.get("extmetadata", {}))
+        if not credit["license"] or not info.get("thumburl"):
+            missing.append(name)
+            continue
+        manifest[name] = save(name, PINNED[name], info["thumburl"], credit)
+    return manifest, missing
 
 
 def main(titles_path: str) -> None:
@@ -99,8 +185,7 @@ def main(titles_path: str) -> None:
 
         hits: dict[str, tuple[str, str]] = {}
         for name, title in chunk:
-            if name in EXCLUDE:
-                missing.append(name)
+            if name in PINNED:
                 continue
             cur = title
             for _ in range(3):
@@ -126,11 +211,7 @@ def main(titles_path: str) -> None:
             for p in info.get("pages", []):
                 ext = (p.get("imageinfo") or [{}])[0].get("extmetadata", {})
                 key = p["title"].removeprefix("File:").replace(" ", "_")
-                meta[key] = {
-                    "artist": strip_tags(ext.get("Artist", {}).get("value")),
-                    "license": strip_tags(ext.get("LicenseShortName", {}).get("value")),
-                    "licenseUrl": strip_tags(ext.get("LicenseUrl", {}).get("value")),
-                }
+                meta[key] = credit_of(ext)
 
         for name, (file, src) in hits.items():
             credit = meta.get(file.replace(" ", "_"), {})
@@ -138,17 +219,11 @@ def main(titles_path: str) -> None:
                 # 라이선스를 확인 못 한 사진은 표기 조건을 지킬 수 없다 → 받지 않는다.
                 missing.append(name)
                 continue
-            req = urllib.request.Request(src, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                img = Image.open(io.BytesIO(r.read())).convert("RGB")
-            slug = slugify(name)
-            img.save(OUT_DIR / f"{slug}.webp", "WEBP", quality=QUALITY, method=6)
-            manifest[name] = {
-                "src": f"/wrestlers/{slug}.webp",
-                "filePage": f"{COMMONS_FILE}{urllib.parse.quote(file)}",
-                **credit,
-            }
-            time.sleep(0.2)  # 업로드 서버에 예의
+            manifest[name] = save(name, file, src, credit)
+
+    pinned, pinned_missing = fetch_pinned([n for n, _ in pairs if n in PINNED])
+    manifest.update(pinned)
+    missing += pinned_missing
 
     MANIFEST.write_text(
         json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=2) + "\n",
