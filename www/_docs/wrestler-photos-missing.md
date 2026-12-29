@@ -12,14 +12,14 @@
 위키 문서의 대표 사진(`pageimages`)이 비자유라 빠졌을 뿐, 공용에 본인 사진이 따로 있다.
 넣기 전에 **본인인지, 라이선스가 자유인지** 파일 페이지에서 확인한다.
 
-| 선수 | 후보 파일 (Commons) | 찾은 경로 |
-|---|---|---|
-| Angel | `Garza Jr BFG 17 crop.jpg`, `Angel Garza, WrestleMania XL.jpg` | 위키데이터 P18 · 분류 |
-| Liv Morgan | `Liv_Morgan_August_2024_(cropped).jpg`, `Liv_Morgan_Jan_2023_(cropped).jpg` | 파일 이름 접두 |
-| Lizzy Rain | `Lizzy_Rain_in_September_2026.webp` | 파일 이름 접두 |
-| Lola Vice | `Lola_Vice_2026.jpg` | 파일 이름 접두 |
-| Lucien Price | `Lucien_Price_self_portrait.jpg` | 파일 이름 접두 |
-| Kali Armstrong | `Category:Kali Armstrong` 안의 해군 사진들 | 분류 — **동명이인 가능성 큼, 확인 필요** |
+| 선수           | 후보 파일 (Commons)                                                         | 찾은 경로                                |
+| -------------- | --------------------------------------------------------------------------- | ---------------------------------------- |
+| Angel          | `Garza Jr BFG 17 crop.jpg`, `Angel Garza, WrestleMania XL.jpg`              | 위키데이터 P18 · 분류                    |
+| Liv Morgan     | `Liv_Morgan_August_2024_(cropped).jpg`, `Liv_Morgan_Jan_2023_(cropped).jpg` | 파일 이름 접두                           |
+| Lizzy Rain     | `Lizzy_Rain_in_September_2026.webp`                                         | 파일 이름 접두                           |
+| Lola Vice      | `Lola_Vice_2026.jpg`                                                        | 파일 이름 접두                           |
+| Lucien Price   | `Lucien_Price_self_portrait.jpg`                                            | 파일 이름 접두                           |
+| Kali Armstrong | `Category:Kali Armstrong` 안의 해군 사진들                                  | 분류 — **동명이인 가능성 큼, 확인 필요** |
 
 - Angel·Liv Morgan은 받은 뒤 걸러 낸 경우다(Angel=천사 조각상, Liv Morgan=1938년 사진).
   `fetch_wrestler_photos.py`의 `EXCLUDE`에 들어 있으니, 넣을 때는 파일을 직접 지정해야 한다.
