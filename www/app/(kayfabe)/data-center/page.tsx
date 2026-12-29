@@ -143,10 +143,7 @@ export default function DataCenterPage() {
   }, []);
 
   return (
-    <DataCenterShell
-      title="데이터 센터"
-      description="KAYFABE가 실제로 들고 있는 데이터입니다. 선수·경기·대회·벨트를 DB에서 직접 셉니다."
-    >
+    <DataCenterShell title="데이터 센터" description="선수·경기·대회·벨트를 한눈에.">
       {loading ? (
         <LoadingBlock rows={4} />
       ) : !overview ? (
@@ -184,7 +181,7 @@ export default function DataCenterPage() {
           <section aria-labelledby="title-history">
             <SectionHeading
               id="title-history"
-              title="벨트는 누가 들었나"
+              title="벨트 기록"
               className="mb-4"
               action={
                 <Link
@@ -199,21 +196,6 @@ export default function DataCenterPage() {
               <DataUnavailable what="타이틀 기록" />
             ) : (
               <>
-                <p className="mb-3 text-sm text-muted-foreground">
-                  이 사이트에서 가장 깊은 기록입니다 — 타이틀이 오간{" "}
-                  <span className="font-semibold tabular-nums text-foreground">
-                    {titles.totalAcquisitions}
-                  </span>
-                  건을 벨트{" "}
-                  <span className="font-semibold tabular-nums text-foreground">
-                    {titles.beltCount}
-                  </span>
-                  개 · 챔피언{" "}
-                  <span className="font-semibold tabular-nums text-foreground">
-                    {titles.holderCount}
-                  </span>
-                  명으로 셌습니다. 폐지된 벨트도 기록에 남아 있어 현역 수보다 많습니다.
-                </p>
                 <div className="grid gap-8 lg:grid-cols-2">
                   <TitleRankList
                     title="가장 많이 두른 사람"
@@ -245,7 +227,7 @@ export default function DataCenterPage() {
           <section aria-labelledby="recent-matches">
             <SectionHeading
               id="recent-matches"
-              title="최근에 무슨 경기가 있었나"
+              title="최근 경기"
               className="mb-4"
               action={
                 <Link
@@ -270,7 +252,7 @@ export default function DataCenterPage() {
           <section aria-labelledby="top-wrestlers">
             <SectionHeading
               id="top-wrestlers"
-              title="누가 제일 많이 이겼나"
+              title="승률 상위"
               className="mb-4"
               action={
                 <Link
@@ -331,7 +313,7 @@ export default function DataCenterPage() {
           <section aria-labelledby="ple-analytics">
             <SectionHeading
               id="ple-analytics"
-              title="대회마다 몇 경기였나"
+              title="대회별 경기"
               className="mb-4"
               action={
                 <Link
@@ -376,7 +358,7 @@ export default function DataCenterPage() {
           />
 
           <section aria-labelledby="charts-link">
-            <SectionHeading id="charts-link" title="그림으로 보고 싶다면" />
+            <SectionHeading id="charts-link" title="차트" />
             <p className="mt-1 text-sm text-muted-foreground">
               브랜드 분포 · 경기 형식 · 타이틀전 비율 · 승률 순위를 차트로 봅니다.
             </p>

@@ -53,3 +53,37 @@ export function photosForSide(side: string): { name: string; photo: WrestlerPhot
       return photo ? [{ name, photo }] : [];
     });
 }
+
+/**
+ * 글(기사 제목 등)에 나온 선수 중 사진이 있는 사람 — 나온 순서대로, 최대 `max` 명.
+ *
+ * 대소문자를 가려 찾는다(링네임은 고유명사다). 긴 이름부터 맞춰 「Jey Uso」 안의 「Uso」
+ * 같은 겹침을 막는다. 흔한 낱말과 같은 링네임은 오탐이 많아 뺀다.
+ */
+const COMMON_WORD_NAMES = new Set(["Angel"]);
+const SORTED_NAMES = [...new Set([...Object.keys(BY_NAME), ...Object.keys(WWE_BY_NAME)])]
+  .filter((name) => !COMMON_WORD_NAMES.has(name))
+  .sort((a, b) => b.length - a.length);
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+export function photosInText(text: string, max = 2): { name: string; photo: WrestlerPhoto }[] {
+  const taken: [number, number][] = [];
+  const found: { name: string; photo: WrestlerPhoto; at: number }[] = [];
+  for (const name of SORTED_NAMES) {
+    const match = new RegExp(`(^|[^\\p{L}])${escapeRegExp(name)}(?![\\p{L}])`, "u").exec(text);
+    if (!match) continue;
+    const start = match.index + match[1].length;
+    const end = start + name.length;
+    if (taken.some(([a, b]) => start < b && end > a)) continue;
+    taken.push([start, end]);
+    const photo = wrestlerPhoto(name);
+    if (photo) found.push({ name, photo, at: start });
+  }
+  return found
+    .sort((a, b) => a.at - b.at)
+    .slice(0, max)
+    .map(({ name, photo }) => ({ name, photo }));
+}

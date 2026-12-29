@@ -9,7 +9,7 @@ export default function ResultsPage() {
     <main className="mx-auto w-full max-w-6xl min-w-0 px-4 py-8 text-foreground sm:py-10">
       <PageHeader
         title="PLE 경기 결과"
-        description="대회를 고르면 경기별 확정 결과를 볼 수 있습니다. 결과는 예측 채점과 순위에 반영됩니다."
+        description="대회별 확정 결과. 예측 채점과 순위가 여기서 나온다."
         action={
           <Link
             href="/ple"

@@ -72,10 +72,7 @@ export default function DataCenterAnalyticsPage() {
   }));
 
   return (
-    <DataCenterShell
-      title="차트"
-      description="DB에 있는 것만 셉니다. 표본이 얇은 지표는 순위에서 빼고, 없는 축은 그리지 않습니다."
-    >
+    <DataCenterShell title="차트" description="브랜드·경기 형식·승률을 그림으로.">
       <div className="flex flex-col gap-6">
         <ChartFrame
           title="브랜드별 선수 분포"
@@ -155,7 +152,7 @@ export default function DataCenterAnalyticsPage() {
         <section aria-labelledby="rate-table">
           <h2
             id="rate-table"
-            className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+            className="mb-4 border-t-2 border-foreground pt-3 font-sport text-2xl leading-none text-foreground sm:text-3xl"
           >
             승률 표
           </h2>
@@ -201,7 +198,7 @@ export default function DataCenterAnalyticsPage() {
           <section aria-labelledby="first-belt-age">
             <h2
               id="first-belt-age"
-              className="mb-1 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+              className="mb-1 border-t-2 border-foreground pt-3 font-sport text-2xl leading-none text-foreground sm:text-3xl"
             >
               첫 벨트 연령
             </h2>

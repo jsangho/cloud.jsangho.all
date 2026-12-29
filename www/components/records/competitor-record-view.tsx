@@ -1,123 +1,77 @@
 "use client";
 
-import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
-import { wrestlerPhoto } from "@/lib/wrestler-photos";
+import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
+import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
+import { SectionHeading } from "@/components/section-heading";
+import { WrestlerWikiIntro } from "@/components/records/wrestler-wiki-intro";
+import { PleLogoPlate } from "@/components/wwe-logos";
 import { cn } from "@/lib/utils";
-import { WrestlerFormChart } from "@/components/records/wrestler-form-chart";
 import { resolveCompetitorInfo } from "@/lib/wrestler-info";
+import { wrestlerPhoto } from "@/lib/wrestler-photos";
+import { beltImage } from "@/lib/wwe-assets";
 import type { CompetitorProfile, CompetitorMatchRecord } from "@/lib/records-api";
 import type { TitleAcquisition } from "@/lib/title-history-api";
 import { formatChampionshipDate } from "@/lib/wwe-current-champions";
 
-const RESULT_LABEL: Record<string, string> = {
-  win: "승",
-  loss: "패",
-  "no-contest": "무효",
-  pending: "예정",
-};
-
 /**
- * 커리어 연대표 한 칸. 타이틀 획득과 PLE 경기를 같은 모양으로 눕혀 한 줄에 섞는다.
- * `on`이 null이면 "날짜 미상"이고, 그 자체로 정상이다.
+ * 선수 기록 상세 (2026-12-29 재구성 — 사용자 「세부 페이지가 아직 AI 티가 난다」).
+ *
+ * 걷어 낸 것: 구역마다 붙던 회색 설명 문장, 같은 숫자를 두 번 세우던 타일 줄, 대회 하나에
+ * 막대 하나뿐이던 PLE별 차트, 경기마다 달리던 형식·슬러그 칩. 그 자리를 **사진·벨트 사진·
+ * 대회 로고**가 맡고, 경기는 한 줄로 눕힌다. 숫자는 그대로다 — 새로 지어낸 값은 없다.
  */
+
+type Result = CompetitorMatchRecord["result"];
+
+/** 커리어 연대표 한 칸. 타이틀 획득과 PLE 경기를 같은 모양으로 눕혀 한 줄에 섞는다. */
 type CareerEntry = {
   kind: "title" | "match";
   on: string | null;
   label: string;
   at: string;
-  result?: "win" | "loss" | "no-contest" | "pending";
+  result?: Result;
   key: string;
 };
 
-type FilterResult = "all" | CompetitorMatchRecord["result"];
+type FilterResult = "all" | Result;
 type FilterFormat = "all" | "singles" | "multi";
 
 type CompetitorRecordViewState = {
   q: string;
   result: FilterResult;
   format: FilterFormat;
-  titleHistoryOpen: boolean;
+  timelineOpen: boolean;
 };
 
 const initialState: CompetitorRecordViewState = {
   q: "",
   result: "all",
   format: "all",
-  titleHistoryOpen: false,
+  timelineOpen: false,
 };
 
-function pct(n: number): string {
-  const v = Math.round(n * 100);
-  return `${v}%`;
-}
+const RESULT_LABEL: Record<Result, string> = {
+  win: "승",
+  loss: "패",
+  "no-contest": "무효",
+  pending: "예정",
+};
 
-function winRate(wins: number, losses: number): string {
-  const denom = wins + losses;
-  if (denom <= 0) return "-";
-  return pct(wins / denom);
-}
-
-function badgeClass(result: CompetitorMatchRecord["result"]) {
-  switch (result) {
-    case "win":
-      return "border-chart-win/50 text-chart-win";
-    case "loss":
-      return "border-live/50 text-live";
-    case "pending":
-      return "border-border text-muted-foreground";
-    case "no-contest":
-      return "border-border text-muted-foreground";
-  }
-}
-
-function accentClass(result: CompetitorMatchRecord["result"]) {
-  switch (result) {
-    case "win":
-      return "border-l-chart-win";
-    case "loss":
-      return "border-l-live";
-    case "pending":
-      return "border-l-border";
-    case "no-contest":
-      return "border-l-border";
-  }
-}
-
-function labelFor(result: CompetitorMatchRecord["result"]) {
-  switch (result) {
-    case "win":
-      return "승";
-    case "loss":
-      return "패";
-    case "pending":
-      return "대기";
-    case "no-contest":
-      return "무효";
-  }
-}
+/** 다인전 상대를 몇 명까지 얼굴로 세울지 — 럼블 30명을 다 늘어놓지 않는다. */
+const MAX_FACES = 4;
 
 function groupByPle(matches: CompetitorMatchRecord[]) {
   const map = new Map<string, CompetitorMatchRecord[]>();
   for (const m of matches) {
     const key = `${m.slug}::${m.pleLabel}`;
-    const cur = map.get(key) ?? [];
-    cur.push(m);
-    map.set(key, cur);
+    map.set(key, [...(map.get(key) ?? []), m]);
   }
   return Array.from(map.entries()).map(([key, items]) => {
     const [slug, pleLabel] = key.split("::") as [string, string];
-    return { slug, pleLabel, items };
+    return { slug, pleLabel, date: items[0]?.eventDate ?? null, items };
   });
-}
-
-function participantIncludesCompetitor(participantName: string, competitorName: string): boolean {
-  const info = resolveCompetitorInfo(participantName);
-  if (info.members.length > 0) {
-    return info.members.some((m) => m.ringName === competitorName);
-  }
-  return participantName === competitorName;
 }
 
 function isTitleMatchTitle(title: string): boolean {
@@ -126,163 +80,211 @@ function isTitleMatchTitle(title: string): boolean {
   return /championship|챔피언십/i.test(title);
 }
 
-function ProfileStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="border-l-2 border-border pl-2.5">
-      <span className="text-xs text-muted-foreground">{label}</span>{" "}
-      <span className="text-xs font-semibold text-foreground">{value}</span>
-    </div>
-  );
-}
-
-function CompetitorProfileHeader({
-  name,
-  realName,
-  birthDate,
-  heightCm,
-  weightKg,
-}: {
-  name: string;
-  realName?: string | null;
-  birthDate?: string | null;
-  heightCm?: number | null;
-  weightKg?: number | null;
-}) {
-  const info = resolveCompetitorInfo(name);
-  const members = info.members.map((m) => m.ringName).filter(Boolean);
-  const hasProfileStats = !!(realName || birthDate || heightCm || weightKg);
-  // 팀·자유 사진 없는 선수는 사진 칸을 아예 두지 않는다 — 큰 빈 원은 자리만 차지한다.
-  const photo = wrestlerPhoto(name);
-
-  return (
-    <section>
-      {/* 사진이 이 화면의 얼굴이다 — 크게 세운다(2026-12-29 사용자). 좁은 화면에선 위아래로. */}
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:gap-8">
-        {photo && <WrestlerAvatar photo={photo} className="size-40 sm:size-56" />}
-        <div className="min-w-0 sm:pb-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <h1 className="font-sport text-5xl leading-none text-foreground sm:text-6xl">
-              {info.ringName}
-            </h1>
-            <span className="rounded-md border border-border px-2 py-0.5 text-xs font-semibold text-muted-foreground">
-              {info.kindLabel}
-            </span>
-          </div>
-
-          {members.length > 1 ? (
-            <p className="mt-1.5 text-xs font-medium leading-relaxed text-muted-foreground">
-              멤버 {members.join(" · ")}
-            </p>
-          ) : null}
-
-          {hasProfileStats ? (
-            <div className="mt-3 flex flex-wrap gap-2">
-              {realName ? <ProfileStat label="실제이름" value={realName} /> : null}
-              {birthDate ? (
-                <ProfileStat label="생년월일" value={formatChampionshipDate(birthDate)} />
-              ) : null}
-              {heightCm ? <ProfileStat label="키" value={`${heightCm}cm`} /> : null}
-              {weightKg ? <ProfileStat label="몸무게" value={`${weightKg}kg`} /> : null}
-            </div>
-          ) : null}
-        </div>
-      </div>
-      {photo && <PhotoCredits items={[{ name: info.ringName, photo }]} className="mt-3" />}
-    </section>
-  );
-}
-
-function NameChip({ name, highlight }: { name: string; highlight?: boolean }) {
+/** 승패 표시 — 색만으로 말하지 않게 글자를 함께 둔다(DESIGN §2 적중/실패 짝의 조건). */
+function ResultMark({ result }: { result: Result }) {
   return (
     <span
       className={cn(
-        "inline-flex rounded-lg border px-2 py-0.5 text-xs font-semibold",
-        highlight
-          ? "border-brand-300 dark:border-brand-600/50 bg-brand-50 dark:bg-brand-950/30 text-brand-800 dark:text-brand-100"
-          : "border-border text-foreground",
+        "flex size-10 shrink-0 items-center justify-center rounded-md text-sm font-bold",
+        result === "win" && "bg-chart-win text-white",
+        result === "loss" && "bg-live text-white",
+        (result === "pending" || result === "no-contest") &&
+          "border border-border text-muted-foreground",
       )}
     >
-      {name}
+      {RESULT_LABEL[result]}
     </span>
   );
 }
 
-function MatchRecordCard({
-  match,
-  competitorName,
+function Tape({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="px-5 py-4 sm:px-8">
+      <p className="text-xs text-muted-foreground">{label}</p>
+      <p className="mt-1 text-base font-semibold tabular-nums">{value}</p>
+    </div>
+  );
+}
+
+function Hero({
+  profile,
+  beltCounts,
 }: {
-  match: CompetitorMatchRecord;
-  competitorName: string;
+  profile: CompetitorProfile;
+  beltCounts: [string, number][];
 }) {
-  const opponents = match.opponents ?? [];
-  const showParticipants = match.format === "multi" && (match.participants?.length ?? 0) > 0;
-  const isTitle = isTitleMatchTitle(match.title);
+  const info = resolveCompetitorInfo(profile.name);
+  const members = info.members.map((m) => m.ringName).filter(Boolean);
+  const photo = wrestlerPhoto(profile.name);
+  const { wins, losses, noContest, championAppearances } = profile.summary;
+  const decided = wins + losses;
+
+  const tape = [
+    profile.realName && { label: "본명", value: profile.realName },
+    profile.birthDate && {
+      label: "생년월일",
+      value: formatChampionshipDate(profile.birthDate),
+    },
+    profile.heightCm && { label: "키", value: `${profile.heightCm}cm` },
+    profile.weightKg && { label: "몸무게", value: `${profile.weightKg}kg` },
+  ].filter((x): x is { label: string; value: string } => Boolean(x));
 
   return (
-    <li className={cn("border-b border-l-4 border-border py-4 pl-4", accentClass(match.result))}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1 space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md border border-border px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
-              {match.format}
-            </span>
-            {isTitle ? (
-              <span className="rounded-md border border-brand-300 dark:border-brand-700/60 bg-brand-50 dark:bg-brand-950/30 px-2 py-0.5 text-xs font-bold text-brand-700 dark:text-brand-200">
-                타이틀
-              </span>
-            ) : null}
-            {match.wasChampion ? (
-              <span className="rounded-md border border-brand-300 dark:border-brand-700/50 bg-brand-50 dark:bg-brand-950/30 px-2 py-0.5 text-xs font-bold text-brand-700 dark:text-brand-200">
-                챔피언
-              </span>
-            ) : null}
-          </div>
-
-          <h3 className="text-base font-bold leading-snug text-foreground">{match.title}</h3>
-
-          {opponents.length > 0 ? (
-            <div>
-              <p className="mb-1.5 text-xs font-bold text-muted-foreground">상대</p>
-              <div className="flex flex-wrap gap-1.5">
-                {opponents.map((name) => (
-                  <NameChip key={name} name={name} />
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          {showParticipants ? (
-            <div>
-              <p className="mb-1.5 text-xs font-bold text-muted-foreground">참가자</p>
-              <div className="flex flex-wrap gap-1.5">
-                {(match.participants ?? []).map((name) => (
-                  <NameChip
-                    key={name}
-                    name={name}
-                    highlight={participantIncludesCompetitor(name, competitorName)}
-                  />
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          {match.winnerName ? (
-            <p className="text-xs font-medium text-muted-foreground">
-              승자 <span className="font-semibold text-chart-win">{match.winnerName}</span>
+    /* 선수 사진·벨트 사진이 주인공인 면이라 어둡게 둔다(DESIGN §2 구역 예외 — 세부 페이지 히어로). */
+    <section className="dark overflow-hidden rounded-2xl bg-card text-foreground">
+      <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:gap-10 sm:p-10">
+        {photo && (
+          <WrestlerAvatar
+            photo={photo}
+            className="size-44 shrink-0 ring-4 ring-border sm:size-60"
+          />
+        )}
+        <div className="min-w-0">
+          {members.length > 1 && (
+            <p className="text-sm text-muted-foreground">
+              {info.kindLabel} · {members.join(" · ")}
             </p>
-          ) : null}
-        </div>
-
-        <span
-          className={cn(
-            "shrink-0 rounded-full border px-3 py-1 text-xs font-bold",
-            badgeClass(match.result),
           )}
-        >
-          {labelFor(match.result)}
-        </span>
+          <h1 className="font-sport mt-1 text-6xl leading-[0.9] sm:text-8xl">{info.ringName}</h1>
+
+          <div className="mt-6 flex flex-wrap items-end gap-x-10 gap-y-4">
+            <p className="text-5xl font-bold tabular-nums leading-none sm:text-6xl">
+              {wins}
+              <span className="ml-1 text-xl font-semibold text-muted-foreground">승</span>
+              <span className="ml-3">{losses}</span>
+              <span className="ml-1 text-xl font-semibold text-muted-foreground">패</span>
+              {noContest > 0 && (
+                <>
+                  <span className="ml-3">{noContest}</span>
+                  <span className="ml-1 text-xl font-semibold text-muted-foreground">무효</span>
+                </>
+              )}
+            </p>
+            {decided > 0 && (
+              <p className="text-sm text-muted-foreground">
+                승률{" "}
+                <span className="text-2xl font-bold tabular-nums text-foreground">
+                  {Math.round((wins / decided) * 100)}%
+                </span>{" "}
+                <span className="tabular-nums">
+                  ({wins}/{decided})
+                </span>
+              </p>
+            )}
+            {championAppearances > 0 && (
+              <p className="text-sm text-muted-foreground">
+                챔피언으로 출전{" "}
+                <span className="text-2xl font-bold tabular-nums text-foreground">
+                  {championAppearances}
+                </span>
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {tape.length > 0 && (
+        <div className="grid grid-cols-2 divide-x divide-border border-t border-border sm:grid-cols-4">
+          {tape.map((t) => (
+            <Tape key={t.label} label={t.label} value={t.value} />
+          ))}
+        </div>
+      )}
+
+      {beltCounts.length > 0 && (
+        <ul className="flex flex-wrap gap-x-8 gap-y-4 border-t border-border px-5 py-5 sm:px-8">
+          {beltCounts.map(([belt, count]) => {
+            const image = beltImage(belt, "row");
+            return (
+              <li key={belt} className="flex items-center gap-3">
+                {image && (
+                  // eslint-disable-next-line @next/next/no-img-element -- 정적 벨트 사진, images.unoptimized 설정
+                  <img src={image} alt="" aria-hidden className="h-9 w-auto" />
+                )}
+                <span className="text-sm">
+                  <Link
+                    href={`/data-center/championships/${encodeURIComponent(belt)}`}
+                    className="underline-offset-4 hover:underline"
+                  >
+                    {belt}
+                  </Link>
+                  <span className="ml-1.5 font-bold tabular-nums text-brand-link">×{count}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function MatchRow({ match }: { match: CompetitorMatchRecord }) {
+  const opponents = match.opponents ?? [];
+  const faces = opponents.slice(0, MAX_FACES);
+  const rest = opponents.length - faces.length;
+
+  return (
+    <li className="flex items-center gap-4 border-b border-border py-3.5">
+      <ResultMark result={match.result} />
+      <div className="min-w-0 flex-1">
+        <p className="font-semibold leading-snug text-foreground">
+          {match.title}
+          {isTitleMatchTitle(match.title) && (
+            <span className="ml-2 text-xs font-semibold text-brand-link">
+              {match.wasChampion ? "방어전" : "타이틀전"}
+            </span>
+          )}
+        </p>
+        {opponents.length > 0 && (
+          <div className="mt-1.5 flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
+            <span className="shrink-0 text-xs">vs</span>
+            <span className="flex shrink-0 -space-x-2">
+              {faces.map((name) => (
+                <WrestlerAvatar
+                  key={name}
+                  photo={wrestlerPhoto(name)}
+                  className="size-7 ring-2 ring-background"
+                />
+              ))}
+            </span>
+            <span className="truncate">
+              {faces.join(", ")}
+              {rest > 0 && ` 외 ${rest}명`}
+            </span>
+          </div>
+        )}
+        {match.result === "loss" && match.winnerName && (
+          <p className="mt-1 text-xs text-muted-foreground">승자 {match.winnerName}</p>
+        )}
       </div>
     </li>
+  );
+}
+
+function Chip({
+  active,
+  onClick,
+  children,
+}: {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={cn(
+        "inline-flex h-8 items-center rounded-full border px-3.5 text-sm font-medium tabular-nums transition-colors",
+        active
+          ? "border-foreground bg-foreground text-background"
+          : "border-border bg-card text-muted-foreground hover:bg-card-2 hover:text-foreground",
+      )}
+    >
+      {children}
+    </button>
   );
 }
 
@@ -296,26 +298,20 @@ export function CompetitorRecordView({
   const [state, setState] = useState<CompetitorRecordViewState>(initialState);
   const patchState = (patch: Partial<CompetitorRecordViewState>) =>
     setState((prev) => ({ ...prev, ...patch }));
-  const titleBeltCounts = useMemo(() => {
+
+  const beltCounts = useMemo(() => {
     const map = new Map<string, number>();
-    for (const h of titleHistory) {
-      map.set(h.beltName, (map.get(h.beltName) ?? 0) + 1);
-    }
+    for (const h of titleHistory) map.set(h.beltName, (map.get(h.beltName) ?? 0) + 1);
     return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
   }, [titleHistory]);
 
   /**
-   * 커리어 연대표 — **타이틀 획득과 PLE 경기를 한 줄로 합친다.**
-   *
-   * 합치는 이유는 타이틀만으로는 대부분이 빈칸이기 때문이다. 현 로스터 169명 중
-   * 타이틀 이력이 있는 건 66명뿐이고, 나머지 103명은 경기 기록만 있다
-   * (2026-10-20 실측).
-   *
-   * 날짜가 없는 항목은 **맨 뒤 `미상` 묶음**으로 보낸다 — 추측해 끼우면 연대표가
-   * 거짓 순서를 말한다. 같은 날에 둘이 겹치면 **타이틀을 먼저** 놓는다(그날의
-   * 사건 중 타이틀 교체가 더 큰 일이다).
+   * 커리어 연대표 — **타이틀 획득과 PLE 경기를 한 줄로 합친다.** 타이틀만으로는 대부분이
+   * 빈칸이라서다(현 로스터 169명 중 타이틀 이력 66명 · 2026-10-20 실측). 날짜가 없는
+   * 항목은 맨 뒤 `미상` 묶음으로 보낸다 — 추측해 끼우면 연대표가 거짓 순서를 말한다.
+   * 같은 날에 둘이 겹치면 타이틀을 먼저 놓는다.
    */
-  const careerTimeline = useMemo(() => {
+  const timeline = useMemo(() => {
     const entries: CareerEntry[] = [
       ...titleHistory.map((h) => ({
         kind: "title" as const,
@@ -337,9 +333,8 @@ export function CompetitorRecordView({
       if (a.on === b.on) return a.kind === b.kind ? 0 : a.kind === "title" ? -1 : 1;
       if (!a.on) return 1;
       if (!b.on) return -1;
-      return a.on < b.on ? -1 : 1;
+      return a.on < b.on ? 1 : -1;
     });
-
     const groups: { year: string; items: CareerEntry[] }[] = [];
     for (const e of entries) {
       const year = e.on ? e.on.slice(0, 4) : "미상";
@@ -350,326 +345,193 @@ export function CompetitorRecordView({
     return groups;
   }, [titleHistory, profile.matches]);
 
-  const titleTimeline = careerTimeline;
-
-  const titleSpan = useMemo(() => {
-    const years = titleTimeline.filter((g) => g.year !== "미상").map((g) => g.year);
-    if (years.length === 0) return null;
-    const first = years[0];
-    const last = years[years.length - 1];
-    return first === last ? first : `${first}~${last}`;
-  }, [titleTimeline]);
-
   const filtered = useMemo(() => {
     const q = state.q.trim().toLowerCase();
     return profile.matches.filter((m) => {
       if (state.result !== "all" && m.result !== state.result) return false;
       if (state.format !== "all" && m.format !== state.format) return false;
       if (!q) return true;
-      const hay = [
-        m.pleLabel,
-        m.slug,
-        m.title,
-        m.matchKey,
-        ...(m.opponents ?? []),
-        ...(m.participants ?? []),
-      ]
+      return [m.pleLabel, m.title, ...(m.opponents ?? []), ...(m.participants ?? [])]
         .join(" ")
-        .toLowerCase();
-      return hay.includes(q);
+        .toLowerCase()
+        .includes(q);
     });
   }, [profile.matches, state.format, state.q, state.result]);
 
-  const singles = useMemo(() => filtered.filter((m) => m.format === "singles"), [filtered]);
-  const multi = useMemo(() => filtered.filter((m) => m.format === "multi"), [filtered]);
-
   const grouped = useMemo(() => groupByPle(filtered), [filtered]);
+  const { summary } = profile;
+
+  const resultChips: { value: FilterResult; label: string; count: number }[] = [
+    { value: "all", label: "전체", count: summary.total },
+    { value: "win", label: "승", count: summary.wins },
+    { value: "loss", label: "패", count: summary.losses },
+    { value: "no-contest", label: "무효", count: summary.noContest },
+    { value: "pending", label: "예정", count: summary.pending },
+  ];
+  const formatChips: { value: FilterFormat; label: string; count: number }[] = [
+    { value: "singles", label: "싱글", count: summary.singlesTotal },
+    { value: "multi", label: "다인·태그", count: summary.multiTotal },
+  ];
+
+  const photo = wrestlerPhoto(profile.name);
+  const credited = [
+    ...new Set([
+      profile.name,
+      ...profile.matches.flatMap((m) => (m.opponents ?? []).slice(0, MAX_FACES)),
+    ]),
+  ].flatMap((name) => {
+    const p = wrestlerPhoto(name);
+    return p ? [{ name, photo: p }] : [];
+  });
 
   return (
-    <div className="space-y-12">
-      <CompetitorProfileHeader
-        name={profile.name}
-        realName={profile.realName}
-        birthDate={profile.birthDate}
-        heightCm={profile.heightCm}
-        weightKg={profile.weightKg}
-      />
+    <div className="flex flex-col gap-14">
+      <Hero profile={profile} beltCounts={beltCounts} />
 
-      <section className="border-t-2 border-foreground pt-3">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="text-lg font-bold text-foreground sm:text-xl">역대 벨트 획득</h2>
-            <p className="mt-0.5 text-xs font-medium text-muted-foreground">
-              벨트 {titleHistory.length}회 · 경기 {profile.matches.length}건
-              {titleSpan ? ` · ${titleSpan}` : ""}
-            </p>
-          </div>
-        </div>
+      <WrestlerWikiIntro name={profile.name} />
 
-        {titleHistory.length === 0 ? (
-          <div className="mt-3 py-6 text-sm text-muted-foreground">벨트 획득 기록이 없습니다.</div>
-        ) : (
-          <div className="mt-4 space-y-4">
-            <div className="border-t border-border pt-3">
-              <p className="text-xs font-bold text-muted-foreground">벨트별 획득</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {titleBeltCounts.map(([belt, count]) => (
-                  <span
-                    key={belt}
-                    className="inline-flex items-center gap-2 rounded-lg border border-brand-200 dark:border-brand-800/40 bg-brand-50 dark:bg-brand-950/20 px-2.5 py-1 text-xs font-semibold text-brand-800 dark:text-brand-100"
-                  >
-                    <span className="text-brand-800 dark:text-brand-100">{belt}</span>
-                    <span className="rounded-md bg-brand-100 dark:bg-brand-900/30 px-1.5 py-0.5 text-xs font-bold text-brand-700 dark:text-brand-200">
-                      {count}
-                    </span>
-                  </span>
-                ))}
-              </div>
-            </div>
+      <section aria-label="경기 기록">
+        <SectionHeading
+          action={
+            <span className="text-sm tabular-nums text-muted-foreground">{`${filtered.length}경기`}</span>
+          }
+          title="경기 기록"
+          className="mb-4"
+        />
 
-            <div className="border-t border-border pt-3">
-              <button
-                type="button"
-                onClick={() => patchState({ titleHistoryOpen: !state.titleHistoryOpen })}
-                aria-expanded={state.titleHistoryOpen}
-                aria-controls="title-acquisition-history"
-                className="flex w-full items-center justify-between gap-2 rounded-lg text-left transition-colors hover:bg-surface-2"
+        <div className="mb-2 flex flex-wrap items-center gap-2">
+          {resultChips
+            .filter((c) => c.value === "all" || c.count > 0)
+            .map((c) => (
+              <Chip
+                key={c.value}
+                active={state.result === c.value}
+                onClick={() => patchState({ result: c.value })}
               >
-                <span className="text-xs font-bold text-muted-foreground">
-                  커리어 연대표
-                  <span className="ml-1.5 font-semibold text-muted-foreground">
-                    ({titleHistory.length})
-                  </span>
-                </span>
-                <ChevronDown
-                  className={cn(
-                    "h-4 w-4 shrink-0 text-brand-700/70 dark:text-brand-200/70 transition-transform duration-200",
-                    state.titleHistoryOpen && "rotate-180",
-                  )}
-                  aria-hidden
-                />
-              </button>
-              {state.titleHistoryOpen ? (
-                <div id="title-acquisition-history" className="mt-3 space-y-4">
-                  {titleTimeline.map((group) => (
-                    <div key={group.year} className="flex gap-3">
-                      <div className="w-12 shrink-0 pt-0.5 text-right">
-                        <span className="text-xs font-bold text-brand-700 dark:text-brand-200">
-                          {group.year}
-                        </span>
-                        <span className="mt-0.5 block text-xs font-semibold text-muted-foreground">
-                          {group.items.length}회
-                        </span>
-                      </div>
-                      <ul className="flex-1 space-y-2 border-l border-border pl-3">
-                        {group.items.map((e) => (
-                          <li
-                            key={e.key}
-                            className={cn(
-                              "rounded-lg border px-3 py-2",
-                              e.kind === "title"
-                                ? "border-brand-300 dark:border-brand-700/50 bg-brand-50 dark:bg-brand-950/20"
-                                : "border-border bg-card",
-                            )}
-                          >
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="flex min-w-0 items-center gap-1.5">
-                                <span
-                                  className={cn(
-                                    "shrink-0 rounded px-1.5 py-0.5 text-xs font-bold",
-                                    e.kind === "title"
-                                      ? "bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-200"
-                                      : "bg-surface-2 text-muted-foreground",
-                                  )}
-                                >
-                                  {e.kind === "title"
-                                    ? "벨트"
-                                    : RESULT_LABEL[e.result ?? "pending"]}
-                                </span>
-                                <span className="truncate text-sm font-semibold text-foreground">
-                                  {e.label}
-                                </span>
-                              </span>
-                              <span className="text-xs font-medium text-muted-foreground">
-                                {e.at}
-                              </span>
-                            </div>
-                            {e.on ? (
-                              <div className="mt-0.5 text-xs font-medium text-muted-foreground">
-                                {e.on}
-                              </div>
-                            ) : null}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </div>
-        )}
-      </section>
-
-      <section className="border-t-2 border-foreground pt-3">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="min-w-0">
-            <h2 className="text-lg font-bold text-foreground sm:text-xl">요약</h2>
-            <p className="mt-0.5 text-xs font-medium text-muted-foreground">
-              승률은 (승 / (승+패)) 기준입니다. (무효/대기는 제외)
-            </p>
-          </div>
-
-          <div className="text-xs font-semibold text-muted-foreground">
-            승률{" "}
-            <span className="text-foreground">
-              {winRate(profile.summary.wins, profile.summary.losses)}
-            </span>
-          </div>
-        </div>
-
-        <div className="mt-3 grid grid-cols-3 gap-x-6 gap-y-4 sm:grid-cols-6">
-          <div className="border-t border-border pt-2">
-            <div className="text-xs font-medium text-muted-foreground">총</div>
-            <div className="text-3xl font-bold tabular-nums text-foreground">
-              {profile.summary.total}
-            </div>
-          </div>
-          <div className="border-t border-border pt-2">
-            <div className="text-xs font-medium text-chart-win">승</div>
-            <div className="text-3xl font-bold tabular-nums text-chart-win">
-              {profile.summary.wins}
-            </div>
-          </div>
-          <div className="border-t border-border pt-2">
-            <div className="text-xs font-medium text-live">패</div>
-            <div className="text-3xl font-bold tabular-nums text-live">
-              {profile.summary.losses}
-            </div>
-          </div>
-          <div className="border-t border-border pt-2">
-            <div className="text-xs font-medium text-muted-foreground">무효</div>
-            <div className="text-3xl font-bold tabular-nums text-foreground">
-              {profile.summary.noContest}
-            </div>
-          </div>
-          <div className="border-t border-border pt-2">
-            <div className="text-xs font-medium text-muted-foreground">대기</div>
-            <div className="text-3xl font-bold tabular-nums text-foreground">
-              {profile.summary.pending}
-            </div>
-          </div>
-          <div className="border-t border-border pt-2">
-            <div className="text-xs font-medium text-muted-foreground">챔피언 출전</div>
-            <div className="text-3xl font-bold tabular-nums text-foreground">
-              {profile.summary.championAppearances}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4">
-          <div className="border-t border-border pt-2">
-            <div className="text-xs font-medium text-muted-foreground">Singles</div>
-            <div className="text-3xl font-bold tabular-nums text-foreground">
-              {profile.summary.singlesTotal}{" "}
-              <span className="text-xs font-semibold text-muted-foreground">
-                (필터 결과: {singles.length})
-              </span>
-            </div>
-          </div>
-          <div className="border-t border-border pt-2">
-            <div className="text-xs font-medium text-muted-foreground">Multi</div>
-            <div className="text-3xl font-bold tabular-nums text-foreground">
-              {profile.summary.multiTotal}{" "}
-              <span className="text-xs font-semibold text-muted-foreground">
-                (필터 결과: {multi.length})
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/*
-       * PLE별 성적 (Phase 2 §6). **데이터가 얇으면 컴포넌트가 스스로 안 그린다** —
-       * 대회 하나짜리 막대는 성적이 아니라 장식이라 그 판단을 차트 쪽에 뒀다.
-       */}
-      <WrestlerFormChart matches={profile.matches} />
-
-      <section className="border-t-2 border-foreground pt-3">
-        <h2 className="text-lg font-bold text-foreground sm:text-xl">필터</h2>
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-          <input
-            type="search"
-            value={state.q}
-            onChange={(e) => patchState({ q: e.target.value })}
-            placeholder="검색 (PLE/경기/상대/키워드)"
-            className={cn(
-              "h-10 w-full rounded-lg border border-border bg-card px-3 text-sm text-foreground",
-              "placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-link/50",
-            )}
-          />
-          <select
-            value={state.result}
-            onChange={(e) => patchState({ result: e.target.value as FilterResult })}
-            className="h-10 w-full rounded-lg border border-border bg-card px-3 text-sm text-foreground"
-          >
-            <option value="all">결과: 전체</option>
-            <option value="win">승</option>
-            <option value="loss">패</option>
-            <option value="no-contest">무효</option>
-            <option value="pending">대기</option>
-          </select>
-          <select
-            value={state.format}
-            onChange={(e) => patchState({ format: e.target.value as FilterFormat })}
-            className="h-10 w-full rounded-lg border border-border bg-card px-3 text-sm text-foreground"
-          >
-            <option value="all">타입: 전체</option>
-            <option value="singles">Singles</option>
-            <option value="multi">Multi</option>
-          </select>
-        </div>
-      </section>
-
-      <section className="border-t-2 border-foreground pt-3">
-        <div className="mb-4">
-          <h2 className="text-lg font-bold text-foreground sm:text-xl">경기 기록</h2>
-          <p className="mt-0.5 text-xs font-medium text-muted-foreground">
-            필터 결과 {filtered.length}건
-          </p>
+                {c.label} {c.count}
+              </Chip>
+            ))}
+          <span className="mx-1 h-5 w-px bg-border" aria-hidden />
+          {formatChips
+            .filter((c) => c.count > 0)
+            .map((c) => (
+              <Chip
+                key={c.value}
+                active={state.format === c.value}
+                onClick={() => patchState({ format: state.format === c.value ? "all" : c.value })}
+              >
+                {c.label} {c.count}
+              </Chip>
+            ))}
+          <label className="relative ml-auto w-full sm:w-56">
+            <span className="sr-only">경기 검색</span>
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden
+            />
+            <input
+              type="search"
+              value={state.q}
+              onChange={(e) => patchState({ q: e.target.value })}
+              placeholder="대회·상대 검색"
+              className="h-8 w-full rounded-full border border-border bg-card pl-9 pr-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-brand-link/50"
+            />
+          </label>
         </div>
 
         {filtered.length === 0 ? (
-          <div className="py-8 text-center text-sm text-muted-foreground">
-            표시할 기록이 없습니다.
-          </div>
+          <p className="py-10 text-center text-sm text-muted-foreground">
+            조건에 맞는 경기가 없습니다.
+          </p>
         ) : (
-          <div className="space-y-6">
-            {grouped.map((g) => (
-              <div key={`${g.slug}:${g.pleLabel}`}>
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="text-sm font-bold text-foreground">{g.pleLabel}</span>
-                  <span className="rounded-md border border-border px-2 py-0.5 text-xs font-bold text-muted-foreground">
-                    {g.slug}
+          grouped.map((g) => (
+            <div key={`${g.slug}:${g.pleLabel}`} className="mt-6">
+              <Link
+                href={`/results/${encodeURIComponent(g.slug)}`}
+                className="group flex items-center gap-3 border-b border-foreground/70 pb-2"
+              >
+                <PleLogoPlate slug={g.slug} className="h-9 w-20 px-2 py-1" imgClassName="h-6" />
+                <span className="font-sport text-xl leading-none text-foreground group-hover:underline">
+                  {g.pleLabel}
+                </span>
+                {g.date && (
+                  <span className="ml-auto text-xs tabular-nums text-muted-foreground">
+                    {g.date.replaceAll("-", ".")}
                   </span>
-                  <span className="text-xs font-medium text-muted-foreground">
-                    {g.items.length}경기
-                  </span>
-                </div>
-                <ul className="border-t border-border">
-                  {g.items.map((m) => (
-                    <MatchRecordCard
-                      key={`${m.slug}:${m.matchKey}`}
-                      match={m}
-                      competitorName={profile.name}
-                    />
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+                )}
+              </Link>
+              <ul>
+                {g.items.map((m) => (
+                  <MatchRow key={`${m.slug}:${m.matchKey}`} match={m} />
+                ))}
+              </ul>
+            </div>
+          ))
         )}
       </section>
+
+      {timeline.length > 0 && (
+        <section aria-label="커리어 연대표">
+          <SectionHeading title="커리어" className="mb-4" />
+          <ol className={cn("relative", !state.timelineOpen && "max-h-96 overflow-hidden")}>
+            {timeline.map((group) => (
+              <li key={group.year} className="flex gap-5 pb-5">
+                <span className="font-sport w-14 shrink-0 text-2xl leading-none text-muted-foreground">
+                  {group.year}
+                </span>
+                <ul className="flex-1 border-l border-border pl-5">
+                  {group.items.map((e) => (
+                    <li key={e.key} className="flex items-baseline gap-3 py-1.5">
+                      <span
+                        className={cn(
+                          "w-8 shrink-0 text-xs font-bold",
+                          e.kind === "title"
+                            ? "text-brand-link"
+                            : e.result === "win"
+                              ? "text-chart-win"
+                              : e.result === "loss"
+                                ? "text-live"
+                                : "text-muted-foreground",
+                        )}
+                      >
+                        {e.kind === "title" ? "벨트" : RESULT_LABEL[e.result ?? "pending"]}
+                      </span>
+                      <span
+                        className={cn(
+                          "min-w-0 flex-1 text-sm",
+                          e.kind === "title" ? "font-semibold text-foreground" : "text-foreground",
+                        )}
+                      >
+                        {e.label}
+                      </span>
+                      <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">
+                        {e.at}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+            {!state.timelineOpen && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background" />
+            )}
+          </ol>
+          <button
+            type="button"
+            onClick={() => patchState({ timelineOpen: !state.timelineOpen })}
+            aria-expanded={state.timelineOpen}
+            className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand-link"
+          >
+            {state.timelineOpen ? "접기" : "전부 보기"}
+            <ChevronDown
+              className={cn("size-4 transition-transform", state.timelineOpen && "rotate-180")}
+              aria-hidden
+            />
+          </button>
+        </section>
+      )}
+
+      {photo && <PhotoCredits items={credited} className="leading-relaxed" />}
     </div>
   );
 }

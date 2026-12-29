@@ -68,10 +68,7 @@ export default function DataCenterWrestlersPage() {
   const differsTotal = state.page?.hometownDiffersTotal ?? 0;
 
   return (
-    <DataCenterShell
-      title="선수"
-      description="DB에 등록된 선수와 그 전적입니다. 승·패는 실제 경기 카드에서 세고, 판정이 끝나지 않았으면 승률을 비웁니다. 방송이 부르는 연고지가 실제 출생지와 다른 선수는 두 지명을 함께 적습니다."
-    >
+    <DataCenterShell title="선수" description="현 로스터와 PLE 전적.">
       <div className="mb-5 flex flex-col gap-3">
         <label className="relative block">
           <span className="sr-only">선수 검색</span>

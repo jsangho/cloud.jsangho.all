@@ -70,10 +70,7 @@ export default function DataCenterChampionshipsPage() {
   });
 
   return (
-    <DataCenterShell
-      title="벨트"
-      description="현 챔피언과 벨트별 획득 기록입니다. 재위 기간은 원본이 자유 텍스트라 계산하지 않습니다."
-    >
+    <DataCenterShell title="벨트" description="현 챔피언과 벨트별 획득 기록.">
       {loading ? (
         <LoadingBlock rows={4} />
       ) : (
@@ -99,7 +96,7 @@ export default function DataCenterChampionshipsPage() {
           <section aria-labelledby="current-champions">
             <h2
               id="current-champions"
-              className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+              className="mb-4 border-t-2 border-foreground pt-3 font-sport text-2xl leading-none text-foreground sm:text-3xl"
             >
               현 챔피언
               {board && (
@@ -175,7 +172,7 @@ export default function DataCenterChampionshipsPage() {
               <section aria-labelledby="most-reigns">
                 <h2
                   id="most-reigns"
-                  className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+                  className="mb-4 border-t-2 border-foreground pt-3 font-sport text-2xl leading-none text-foreground sm:text-3xl"
                 >
                   최다 획득
                 </h2>
@@ -208,7 +205,7 @@ export default function DataCenterChampionshipsPage() {
               <section aria-labelledby="belt-table">
                 <h2
                   id="belt-table"
-                  className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
+                  className="mb-4 border-t-2 border-foreground pt-3 font-sport text-2xl leading-none text-foreground sm:text-3xl"
                 >
                   벨트별 획득 횟수
                   <span className="ml-2 text-xs font-normal text-muted-foreground">

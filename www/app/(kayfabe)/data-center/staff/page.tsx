@@ -46,10 +46,7 @@ export default function DataCenterStaffPage() {
   }, []);
 
   return (
-    <DataCenterShell
-      title="관계자"
-      description="링 밖에서 일하는 사람들입니다. 경영진·해설·링아나운서·심판·프로듀서를 담았고, 선수 명부와는 다른 표입니다."
-    >
+    <DataCenterShell title="관계자" description="경영진·해설·링 아나운서·심판·프로듀서.">
       {state.status === "loading" ? (
         <LoadingBlock rows={6} />
       ) : state.status === "error" ? (

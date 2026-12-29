@@ -8,7 +8,6 @@ import {
   DataCenterShell,
   DataUnavailable,
   LoadingBlock,
-  StatTile,
 } from "@/components/data-center/data-center-shell";
 import { BeltReignHistory } from "@/components/data-center/belt-reign-history";
 import {
@@ -21,6 +20,7 @@ import { fetchChampionshipBoard } from "@/lib/championship-api";
 import type { BrandRoster, ChampionshipBoard, TitleReign } from "@/lib/championship-api";
 import { formatChampionshipDate, TIER_LABELS } from "@/lib/wwe-current-champions";
 import { BeltRecords } from "@/components/data-center/belt-records";
+import { SectionHeading } from "@/components/section-heading";
 import { BrandMark } from "@/components/wwe-logos";
 import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
 import { wrestlerPhoto } from "@/lib/wrestler-photos";
@@ -142,208 +142,192 @@ export default function BeltDetailPage() {
         </div>
       ) : (
         <div className="flex flex-col gap-8">
-          <section aria-labelledby="current-champion">
-            <h2
-              id="current-champion"
-              className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
-            >
-              현 챔피언
-            </h2>
+          <section aria-label="현 챔피언">
             {!current ? (
               <DataUnavailable what="현 챔피언 보드" />
             ) : (
               /* 벨트 사진이 투명 배경 금속이라 어두운 판 위에 세운다(DESIGN §2 구역 예외 — 홈
                  「현재 챔피언」 대표 카드와 같은 이유·같은 방법). */
-              <div className="dark grid grid-cols-1 items-center gap-6 rounded-2xl bg-card p-5 text-foreground sm:p-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-                <div className="flex flex-col items-center gap-4">
-                  {beltImage(beltName, "hero") && (
-                    // eslint-disable-next-line @next/next/no-img-element -- 정적 벨트 사진, images.unoptimized 설정
-                    <img
-                      src={beltImage(beltName, "hero")}
-                      alt=""
-                      aria-hidden
-                      className="h-auto w-full max-w-lg"
-                    />
-                  )}
-                  <BrandMark
-                    brand={current.brand.id === "global" ? null : current.brand.id}
-                    className="h-8"
-                  />
-                </div>
-                <div className="flex flex-col items-center text-center md:items-start md:text-left">
-                  {current.reign.champions.length > 0 && (
-                    <div className="flex -space-x-4">
-                      {current.reign.champions.map((name) => (
-                        <WrestlerAvatar
-                          key={name}
-                          photo={wrestlerPhoto(name)}
-                          className="size-28 ring-4 ring-card sm:size-36"
-                        />
-                      ))}
-                    </div>
-                  )}
-                  <p className="mt-4 text-xs font-semibold tracking-widest text-brand-link">
-                    현 챔피언
-                  </p>
-                  <p className="mt-1 font-sport text-3xl leading-tight sm:text-4xl">
-                    {current.reign.champions.length === 0 && (
-                      <span className="text-muted-foreground">공석</span>
+              <div className="dark overflow-hidden rounded-2xl bg-card text-foreground">
+                <div className="grid grid-cols-1 items-center gap-6 p-5 sm:p-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+                  <div className="flex flex-col items-center gap-4">
+                    {beltImage(beltName, "hero") && (
+                      // eslint-disable-next-line @next/next/no-img-element -- 정적 벨트 사진, images.unoptimized 설정
+                      <img
+                        src={beltImage(beltName, "hero")}
+                        alt=""
+                        aria-hidden
+                        className="h-auto w-full max-w-lg"
+                      />
                     )}
-                    {current.reign.champions.map((name, index) => (
-                      <span key={name}>
-                        {index > 0 && " & "}
-                        <Link
-                          href={`/records/${encodeURIComponent(name)}`}
-                          className="underline-offset-4 hover:underline"
-                        >
-                          {name}
-                        </Link>
-                      </span>
-                    ))}
-                  </p>
-                  {current.reign.teamName && (
-                    <p className="mt-1 text-sm text-muted-foreground">{current.reign.teamName}</p>
-                  )}
-                  {currentDays !== null && (
-                    <p className="mt-3 text-4xl font-bold tabular-nums">
-                      {currentDays.toLocaleString("ko-KR")}
-                      <span className="ml-1 text-base font-medium text-muted-foreground">일째</span>
+                    <BrandMark
+                      brand={current.brand.id === "global" ? null : current.brand.id}
+                      className="h-8"
+                    />
+                  </div>
+                  <div className="flex flex-col items-center text-center md:items-start md:text-left">
+                    {current.reign.champions.length > 0 && (
+                      <div className="flex -space-x-4">
+                        {current.reign.champions.map((name) => (
+                          <WrestlerAvatar
+                            key={name}
+                            photo={wrestlerPhoto(name)}
+                            className="size-28 ring-4 ring-card sm:size-36"
+                          />
+                        ))}
+                      </div>
+                    )}
+                    <p className="mt-4 text-xs font-semibold tracking-widest text-brand-link">
+                      현 챔피언
                     </p>
-                  )}
-                  <p className="mt-2 text-xs tabular-nums text-muted-foreground">
-                    {formatChampionshipDate(current.reign.wonAt)}
-                    {current.reign.champions.length === 0 && "부터 공석"}
-                    {current.reign.wonEvent && ` · ${current.reign.wonEvent}`}
-                  </p>
+                    <p className="mt-1 font-sport text-4xl leading-none sm:text-5xl">
+                      {current.reign.champions.length === 0 && (
+                        <span className="text-muted-foreground">공석</span>
+                      )}
+                      {current.reign.champions.map((name, index) => (
+                        <span key={name}>
+                          {index > 0 && " & "}
+                          <Link
+                            href={`/records/${encodeURIComponent(name)}`}
+                            className="underline-offset-4 hover:underline"
+                          >
+                            {name}
+                          </Link>
+                        </span>
+                      ))}
+                    </p>
+                    {current.reign.teamName && (
+                      <p className="mt-1 text-sm text-muted-foreground">{current.reign.teamName}</p>
+                    )}
+                    {currentDays !== null && (
+                      <p className="mt-3 text-4xl font-bold tabular-nums">
+                        {currentDays.toLocaleString("ko-KR")}
+                        <span className="ml-1 text-base font-medium text-muted-foreground">
+                          일째
+                        </span>
+                      </p>
+                    )}
+                    <p className="mt-2 text-xs tabular-nums text-muted-foreground">
+                      {formatChampionshipDate(current.reign.wonAt)}
+                      {current.reign.champions.length === 0 && "부터 공석"}
+                      {current.reign.wonEvent && ` · ${current.reign.wonEvent}`}
+                    </p>
+                  </div>
                 </div>
+                {/* 벨트 전체 숫자 — 따로 타일 줄을 세우지 않고 히어로 아랫단에 붙인다. */}
+                {detail && detail.reigns > 0 && (
+                  <dl className="grid grid-cols-3 divide-x divide-border border-t border-border">
+                    {[
+                      { label: "통산 획득", value: `${detail.reigns}회` },
+                      { label: "보유자", value: `${detail.holderCount}명` },
+                      {
+                        label: "최다 보유",
+                        value: topHolder ? `${topHolder.name} ${topHolder.reigns}회` : "—",
+                      },
+                    ].map((cell) => (
+                      <div key={cell.label} className="min-w-0 px-5 py-4 sm:px-8">
+                        <dt className="text-xs text-muted-foreground">{cell.label}</dt>
+                        <dd className="mt-1 truncate text-base font-semibold tabular-nums">
+                          {cell.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </div>
             )}
           </section>
 
-          {!detail ? (
-            <DataUnavailable what="획득 기록" />
-          ) : (
-            <>
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-                <StatTile
-                  value={detail.reigns > 0 ? detail.reigns : null}
-                  label="획득"
-                  note={detail.reigns > 0 ? undefined : "이력 카탈로그에 기록 없음"}
-                  tone="gold"
-                />
-                <StatTile
-                  value={detail.holderCount > 0 ? detail.holderCount : null}
-                  label="보유자"
-                />
-                <StatTile
-                  value={topHolder?.name ?? null}
-                  label="최다 보유"
-                  note={topHolder ? `${topHolder.reigns}회` : undefined}
-                />
-              </div>
-
-              {detail.formerNames.length > 0 && (
-                <p className="rounded-xl border border-border bg-card px-4 py-3 text-xs text-muted-foreground">
-                  이 집계에는 옛 이름{" "}
-                  <span className="text-foreground">{detail.formerNames.join(" · ")}</span> 시절의
-                  획득이 함께 들어 있습니다. 각 기록은 그때 불리던 이름을 그대로 답니다.
-                </p>
-              )}
-
-              <section aria-labelledby="holders">
-                <h2
-                  id="holders"
-                  className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
-                >
-                  보유자
-                </h2>
-                {detail.holders.length === 0 ? (
-                  <div className="rounded-xl border border-dashed border-border bg-card/50 px-4 py-8 text-center">
-                    <p className="text-sm text-muted-foreground">
-                      획득 이력 카탈로그에 이 벨트의 기록이 아직 없습니다.
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      “0회 획득”이 아니라 데이터가 비어 있다는 뜻입니다 — 숫자를 지어내지 않습니다.
-                    </p>
-                  </div>
-                ) : (
-                  <ul className="flex flex-col gap-2">
-                    {detail.holders.map((holder, index) => (
-                      <li key={holder.name} className="rounded-xl border border-border bg-card">
-                        {/* **접어 둔다.** 13명 × 최대 14회를 한꺼번에 펴면 순위가 안 읽힌다 —
-                            이 목록이 먼저 답하는 질문은 "누가 몇 번"이고, 언제인지는 그다음이다.
-                            `<details>`를 쓰는 이유는 JS 없이도 열리고, 브라우저 안에서 찾기가
-                            닫힌 내용까지 뒤지기 때문이다. */}
-                        <details className="group">
-                          <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
-                            <span className="w-5 shrink-0 text-sm font-bold tabular-nums text-muted-foreground">
-                              {index + 1}
-                            </span>
-                            <WrestlerAvatar photo={wrestlerPhoto(holder.name)} className="size-9" />
-                            <Link
-                              href={`/records/${encodeURIComponent(holder.name)}`}
-                              className="min-w-0 flex-1 truncate text-sm text-brand-link underline-offset-4 hover:underline"
-                            >
-                              {holder.name}
-                            </Link>
-                            <span className="shrink-0 text-sm font-bold tabular-nums text-foreground">
-                              {holder.reigns}회
-                            </span>
-                            <ChevronDown
-                              aria-hidden
-                              className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-                            />
-                          </summary>
-                          <ul className="mx-4 mb-3 flex flex-col gap-1 border-t border-border pt-2">
-                            {holder.history.map((reign, reignIndex) => (
-                              <li
-                                key={`${reign.beltName}-${reign.wonAt}-${reignIndex}`}
-                                className="flex flex-wrap items-baseline gap-x-2 text-xs text-muted-foreground"
-                              >
-                                <span className="tabular-nums">{reign.wonAt}</span>
-                                {reign.beltName !== detail.beltName && (
-                                  <span className="text-muted-foreground/80">
-                                    ({reign.beltName})
-                                  </span>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                        </details>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <p className="mt-2 text-xs text-muted-foreground">
-                  획득 일자가 자유 텍스트라 시간순으로 세우지 않고 획득 횟수 순으로 세웁니다. 재위
-                  기간도 같은 이유로 계산하지 않습니다 — 날짜와 일수는 아래 「역대 재위」(위키 이력
-                  문서)에 있습니다.
-                </p>
-              </section>
-            </>
-          )}
-
           {reigns && (
             <section aria-labelledby="belt-records">
-              <h2
-                id="belt-records"
-                className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
-              >
-                기록
-              </h2>
+              <SectionHeading id="belt-records" title="기록" className="mb-4" />
               <BeltRecords data={reigns} />
             </section>
           )}
 
           <section aria-labelledby="reign-history">
-            <h2
+            <SectionHeading
               id="reign-history"
-              className="mb-4 border-t-2 border-foreground pt-3 text-lg font-bold text-foreground sm:text-xl"
-            >
-              역대 재위
-            </h2>
+              action={
+                <span className="text-sm tabular-nums text-muted-foreground">
+                  {reigns?.summary
+                    ? `${reigns.summary.reignCount}회 · ${reigns.summary.championCount}명`
+                    : undefined}
+                </span>
+              }
+              title="역대 재위"
+              className="mb-4"
+            />
             {!reigns ? <DataUnavailable what="역대 재위" /> : <BeltReignHistory data={reigns} />}
           </section>
+
+          {!detail ? (
+            <DataUnavailable what="획득 기록" />
+          ) : (
+            <section aria-labelledby="holders">
+              <SectionHeading
+                id="holders"
+                action={
+                  <span className="text-sm tabular-nums text-muted-foreground">{`${detail.holderCount}명`}</span>
+                }
+                title="최다 보유"
+                className="mb-4"
+              />
+              {detail.holders.length === 0 ? (
+                <p className="py-8 text-center text-sm text-muted-foreground">
+                  획득 이력 카탈로그에 이 벨트의 기록이 아직 없습니다.
+                </p>
+              ) : (
+                <ol className="divide-y divide-border">
+                  {detail.holders.map((holder, index) => (
+                    <li key={holder.name}>
+                      {/* 접어 둔다 — 먼저 답할 질문은 「누가 몇 번」이고 언제인지는 그다음이다. */}
+                      <details className="group">
+                        <summary className="flex cursor-pointer list-none items-center gap-4 py-3 [&::-webkit-details-marker]:hidden">
+                          <span className="font-sport w-6 shrink-0 text-xl leading-none text-muted-foreground">
+                            {index + 1}
+                          </span>
+                          <WrestlerAvatar photo={wrestlerPhoto(holder.name)} className="size-10" />
+                          <Link
+                            href={`/records/${encodeURIComponent(holder.name)}`}
+                            className="min-w-0 flex-1 truncate font-semibold text-foreground underline-offset-4 hover:underline"
+                          >
+                            {holder.name}
+                          </Link>
+                          <span className="shrink-0 text-lg font-bold tabular-nums text-foreground">
+                            {holder.reigns}
+                            <span className="ml-0.5 text-sm font-medium text-muted-foreground">
+                              회
+                            </span>
+                          </span>
+                          <ChevronDown
+                            aria-hidden
+                            className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+                          />
+                        </summary>
+                        <ul className="mb-3 ml-20 flex flex-col gap-1">
+                          {holder.history.map((reign, reignIndex) => (
+                            <li
+                              key={`${reign.beltName}-${reign.wonAt}-${reignIndex}`}
+                              className="text-xs tabular-nums text-muted-foreground"
+                            >
+                              {reign.wonAt}
+                              {reign.beltName !== detail.beltName && ` (${reign.beltName})`}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <p className="mt-3 text-xs text-muted-foreground">
+                획득 이력 카탈로그 기준 · 획득 횟수 순
+                {detail.formerNames.length > 0 &&
+                  ` · 옛 이름(${detail.formerNames.join(" · ")}) 시절 포함`}
+              </p>
+            </section>
+          )}
 
           <PhotoCredits items={credited} className="leading-relaxed" />
         </div>

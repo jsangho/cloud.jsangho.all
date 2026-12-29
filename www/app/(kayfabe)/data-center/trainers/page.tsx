@@ -44,10 +44,7 @@ export default function DataCenterTrainersPage() {
   }, []);
 
   return (
-    <DataCenterShell
-      title="트레이너"
-      description="선수를 길러 낸 사람과 학교입니다. 한 선수가 여러 명에게 배우므로 제자 수의 합은 선수 수보다 큽니다."
-    >
+    <DataCenterShell title="트레이너" description="선수를 길러 낸 사람과 학교.">
       {state.status === "loading" ? (
         <LoadingBlock rows={6} />
       ) : state.status === "error" ? (

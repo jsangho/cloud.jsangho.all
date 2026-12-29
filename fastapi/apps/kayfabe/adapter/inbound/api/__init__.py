@@ -20,6 +20,9 @@ from kayfabe.adapter.inbound.api.v1.title_acquisitions_router import (
 from kayfabe.adapter.inbound.api.v1.title_reigns_router import title_reigns_router
 from kayfabe.adapter.inbound.api.v1.wiki_pageviews_router import wiki_pageviews_router
 from kayfabe.adapter.inbound.api.v1.wrestler_chat_router import wrestler_chat_router
+from kayfabe.adapter.inbound.api.v1.wrestler_wiki_profile_router import (
+    wrestler_wiki_profile_router,
+)
 
 kayfabe_router = APIRouter(tags=["kayfabe"])
 kayfabe_router.include_router(ple_events_router)
@@ -28,6 +31,7 @@ kayfabe_router.include_router(result_verification_router)
 kayfabe_router.include_router(data_center_router)
 kayfabe_router.include_router(title_reigns_router)
 kayfabe_router.include_router(wiki_pageviews_router)
+kayfabe_router.include_router(wrestler_wiki_profile_router)
 kayfabe_router.include_router(headlines_router)
 kayfabe_router.include_router(sandbox_router)
 kayfabe_router.include_router(career_sandbox_router)

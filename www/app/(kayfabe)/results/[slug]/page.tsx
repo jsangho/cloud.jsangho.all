@@ -86,7 +86,7 @@ export default async function ResultsEventPage({ params }: Props) {
         <div className="mt-4 mb-8 flex flex-col-reverse gap-5 sm:flex-row sm:items-end sm:justify-between">
           <PageHeader
             title={ple.label}
-            description={`${formatPleMonth(ple.month)} PLE · 등록된 승자는 누구나 확인할 수 있습니다. 등록·수정은 관리자 인증 후에만 가능합니다.`}
+            description={`${formatPleMonth(ple.month)} PLE 결과`}
             className="min-w-0"
           />
           <PleLogoPlate

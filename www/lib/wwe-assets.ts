@@ -88,3 +88,28 @@ const PLE_LOGOS: Record<string, string> = {
 export function pleLogo(slug: string): string | undefined {
   return PLE_LOGOS[slug.replace(/-\d+$/, "")];
 }
+
+/** 글에 나온 대회 이름 → 로고. 대회 이름이 없으면 브랜드(RAW·SmackDown·NXT) 로고. */
+const PLE_WORDS: [RegExp, string][] = [
+  [/Royal Rumble/i, "royal-rumble"],
+  [/Elimination Chamber/i, "elimination-chamber"],
+  [/WrestleMania/i, "wrestlemania"],
+  [/Backlash/i, "backlash"],
+  [/Clash in Italy/i, "clash-in-italy"],
+  [/Night of Champions/i, "night-of-champions"],
+  [/SummerSlam/i, "summerslam"],
+  [/Money in the Bank/i, "money-in-the-bank"],
+  [/Crown Jewel/i, "crown-jewel"],
+  [/Survivor Series/i, "survivor-series"],
+];
+const BRAND_WORDS: [RegExp, string][] = [
+  [/SmackDown/i, "smackdown"],
+  [/\bNXT\b/, "nxt"],
+  [/\b(?:Raw|RAW)\b/, "raw"],
+];
+
+export function logoInText(text: string): string | undefined {
+  for (const [pattern, slug] of PLE_WORDS) if (pattern.test(text)) return pleLogo(slug);
+  for (const [pattern, brand] of BRAND_WORDS) if (pattern.test(text)) return brandLogo(brand);
+  return undefined;
+}

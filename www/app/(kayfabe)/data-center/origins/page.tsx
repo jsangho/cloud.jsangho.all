@@ -43,10 +43,7 @@ export default function DataCenterOriginsPage() {
   }, []);
 
   return (
-    <DataCenterShell
-      title="출신"
-      description="선수가 실제로 태어난 곳입니다. 지도나 옆 목록에서 지역을 누르면 그곳 출신이 누구인지 볼 수 있습니다."
-    >
+    <DataCenterShell title="출신" description="선수들이 태어난 곳.">
       {state.status === "loading" ? (
         <LoadingBlock rows={6} />
       ) : state.status === "error" ? (
@@ -152,7 +149,7 @@ function OriginSection({
   return (
     <section aria-labelledby={id} className="flex flex-col gap-4">
       <div className="border-t-2 border-foreground pt-3">
-        <h2 id={id} className="text-lg font-bold text-foreground sm:text-xl">
+        <h2 id={id} className="font-sport text-2xl leading-none text-foreground sm:text-3xl">
           {heading}
         </h2>
         <p className="mt-1 text-xs text-muted-foreground">{note}</p>

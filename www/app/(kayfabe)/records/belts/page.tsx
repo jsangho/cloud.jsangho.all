@@ -46,11 +46,7 @@ export default function RecordsBeltsPage() {
   return (
     <WweArenaShell>
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10">
-        <PageHeader
-          title="벨트"
-          description="벨트를 고르면 역대 챔피언·최장 재위·초대 챔피언 같은 기록을 볼 수 있습니다."
-          className="mb-4"
-        />
+        <PageHeader title="벨트" description="현존 벨트와 지금의 주인." className="mb-4" />
 
         <RecordsSubnav active="belts" />
 
@@ -71,7 +67,7 @@ export default function RecordsBeltsPage() {
                   <BrandMark brand={brand.id === "global" ? null : brand.id} className="h-7" />
                   <h2
                     id={`belts-${brand.id}`}
-                    className="text-lg font-bold text-foreground sm:text-xl"
+                    className="font-sport text-2xl leading-none text-foreground sm:text-3xl"
                   >
                     {brand.label}
                   </h2>

@@ -64,10 +64,7 @@ function MatchesContent() {
   const events = result?.events ?? [];
 
   return (
-    <DataCenterShell
-      title="경기"
-      description="DB에 기록된 PLE 경기입니다. 참가자는 카드에서 개인 이름으로 펼치고, 승자를 되짚지 못한 경기는 그렇게 적습니다."
-    >
+    <DataCenterShell title="경기" description="이번 시즌 PLE의 모든 경기.">
       <div className="mb-5 flex flex-col gap-3">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="relative block">
@@ -146,7 +143,7 @@ function MatchesContent() {
             <span className="tabular-nums text-foreground">{result.total}</span>경기 중{" "}
             {result.items.length}경기
           </p>
-          <ul className="flex flex-col gap-2">
+          <ul className="divide-y divide-border border-y border-border">
             {result.items.map((match) => (
               <li key={`${match.eventSlug}-${match.matchKey}`}>
                 <MatchRowCard match={match} />

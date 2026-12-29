@@ -1,0 +1,66 @@
+{{Short description|American professional wrestler and actor (born 1985)}}
+{{pp-vandalism|small=yes}}
+{{use American English|date=April 2024}}
+{{Use mdy dates|date=August 2026}}
+{{Infobox person
+| name               = Roman Reigns
+| image              = Roman Reigns RR25 (1) (headshot).jpg
+| caption            = Reigns in 2025
+| birth_name         = Leati Joseph Anoaʻi<!-- This is the correct formatting -->
+| birth_date         = {{birth date and age|1985|5|25}}
+| birth_place        = [[Pensacola, Florida]], U.S.
+| education          = 
+| occupation         = {{hlist|Professional wrestler|actor|football player}}
+| spouse             = {{marriage|Galina Becker<br />|2014}}
+| children           = 5<ref name=Children5>{{cite web |last=Sachdeva |first=Sidharth |title=Roman Reigns finally addresses rumors of having a sixth child during WWE absence |url=https://www.sportskeeda.com/wwe/news-roman-reigns-finally-addresses-rumors-sixth-child-wwe-absence |date=July 19, 2025 |website=[[Sachdeva]] |publisher=[[Nazara Technologies]] |access-date=July 20, 2025 |archive-date=July 19, 2025 |archive-url=https://web.archive.org/web/20250719235023/https://www.sportskeeda.com/wwe/news-roman-reigns-finally-addresses-rumors-sixth-child-wwe-absence |url-status=live }}</ref>
+| father             = [[Sika Anoaʻi]]<!-- This is the correct formatting -->
+| family             = [[Anoaʻi]]<!-- This is the correct formatting -->
+| module             = {{Infobox professional wrestler|child=yes
+|ring_names=Leakee<ref name="FCW">{{cite web|url=https://www.fcwwrestling.info/romanleakee1.html|title=Leakee|publisher=[[Florida Championship Wrestling]]|access-date=January 3, 2014|archive-url=https://web.archive.org/web/20120502052548/https://www.fcwwrestling.info/romanleakee1.html|archive-date=May 2, 2012}}</ref><br />Roman Leakee<ref name="Cagematch"/><br />'''Roman Reigns'''<ref name="WWE">{{cite web|url=https://www.wwe.com/superstars/roman-reigns|title=Roman Reigns|publisher=[[WWE]]|access-date=September 25, 2016|archive-date=June 1, 2023|archive-url=https://web.archive.org/web/20230601055849/https://www.wwe.com/superstars/roman-reigns|url-status=live}}</ref>
+|height=6 ft 3 in<ref name="WWE"/>
+|weight=265 lb<ref name="WWE"/>
+|billed=Pensacola, Florida<ref name="WWE"/>
+|trainer=[[Steve Keirn]]<ref name="Cagematch"/>
+|debut=August 19, 2010<ref name="Cagematch">{{cite web|url=https://www.cagematch.net/?id=2&nr=9967&gimmick=Roman+Reigns|title=Roman Reigns|publisher=Cagematch|access-date=January 12, 2022}}</ref>
+|retired=
+}}
+| module2            = {{Infobox gridiron football biography
+|embed=yes
+|image=
+|alt=
+|caption=
+|number=99
+|import=yes
+|position=[[Defensive tackle]]<ref name="Tech"/>
+|height_ft=6
+|height_in=3<ref name="Tech"/>
+|weight_lb=280<ref name="Tech"/>
+|high_school=[[Escambia High School|Escambia]] (Pensacola)
+|college=[[Georgia Tech Yellow Jackets football|Georgia Tech]] (2003–2006)
+|undrafted_year=2007
+|past_teams= 
+* [[Minnesota Vikings]] ({{NFL Year|2007}})*
+* [[Jacksonville Jaguars]] ({{NFL Year|2007}})*
+* [[Edmonton Eskimos]] ({{CFL Year|2008}})
+|career_highlights=
+* First-team [[List of All-Atlantic Coast Conference football teams|All-ACC]] ([[2006 All-Atlantic Coast Conference football team|2006]])
+|stat_league=CFL
+|stat_label1=Tackles
+|stat_value1=9<ref name="FormerEskimo"/>
+|stat_label2=Knockdowns
+|stat_value2=0<ref name="FormerEskimo"/>
+|stat_label3=Sacks
+|stat_value3=0<ref name="FormerEskimo"/>
+|stat_label4=Forced fumbles
+|stat_value4=1<ref name="FormerEskimo"/>
+}}
+| signature          = Roman Reigns Signature.png
+}}
+{{Professional wrestling sidebar}}
+'''Leati Joseph "Joe" Anoaʻi'''<!-- This is the correct formatting --> ({{IPA|sm|anoˈaʔi|lang}}; born May 25, 1985), better known by his [[ring name]] '''Roman Reigns''', is an American [[professional wrestler]], actor, and former [[gridiron football|football]] player. As a wrestler, he has been signed to [[WWE]] {{As of|since=y|lc=y|2010}}, where he performs on the [[Raw (WWE brand)|Raw]] [[WWE brand extension|brand]] and is the current [[World Heavyweight Championship (WWE)|World Heavyweight Champion]] in his first reign. He is also the leader of [[The Bloodline]] [[Stable (professional wrestling)|stable]]. Reigns' 1,316-day reign as [[WWE Universal Champion]] is the longest reign of the title's history, the fourth longest [[World championships in WWE#One-year reigns|world title reign in WWE history]], and the longest championship reign recognized by the company since 1988.{{efn|WWE also acknowledges the [[NWA Championship|NWA]] (pre-1993) and [[AWA World Heavyweight Championship|AWA]] titles as world championships, recognizing Reigns as the eight-longest reigning world champion in professional wrestling history.}}
+
+After playing American [[college football]] for [[Georgia Tech Yellow Jackets football|Georgia Tech]], Anoaʻi started a professional football career with brief off-season stints with the [[Minnesota Vikings]] and [[Jacksonville Jaguars]] of the [[National Football League]] (NFL) in 2007. He played a full season for the [[Canadian Football League]]'s (CFL) [[Edmonton Eskimos]] in 2008 before his release and retirement from football. A member of the [[Anoaʻi wrestling family]], Anoaʻi was signed by WWE in 2010 and made his main roster debut under the ring name Roman Reigns in 2012 as a member of [[The Shield (professional wrestling)|The Shield]] alongside [[Dean Ambrose]] and [[Seth Rollins]]; with Rollins, Reigns held the [[World Tag Team Championship (WWE)|WWE Tag Team Championship]] once. The trio teamed together until disbanding in 2014, after which, Reigns entered singles competition.
+
+From 2014 to 2020, WWE positioned Reigns as a heroic character and attempted to establish him as their next "face of the company", which was [[Public image of Roman Reigns|met with intense disapproval by audiences and critics]].<ref>{{cite web |last=Van Doom |first=Daniel |date=March 11, 2016 |title=This weekend WWE will face its toughest opponent: The wrestling audience |url=http://www.cnet.com/news/wwe-network-roadblock-how-to-watch |archive-url=https://web.archive.org/web/20160313184610/http://www.cnet.com/news/wwe-network-roadblock-how-to-watch |archive-date=March 13, 2016 |access-date=March 12, 2016 |publisher=[[CNET]]}}</ref> During this period, Reigns won numerous championships and accomplishments, including winning the [[WWE Championship]] three times, the WWE Universal Championship once,  and winning the [[Royal Rumble (2015)|Royal Rumble in 2015]]. After a hiatus, Reigns was repackaged as a villainous character between 2020 and 2024,<ref>{{cite web |date=September 3, 2020 |title=WWE Power Rankings – with Paul Heyman by his side, Roman Reigns makes an immediate impact |url=https://www.espn.com/wwe/story/_/id/29795933/wwe-power-rankings-paul-heyman-side-roman-reigns-charges-top |archive-url=https://web.archive.org/web/20201105204710/https://www.espn.com/wwe/story/_/id/29795933/wwe-power-rankings-paul-heyman-side-roman-reigns-charges-top |archive-date=November 5, 2020 |access-date=September 5, 2020 |website=[[ESPN]]}}</ref><ref>{{cite web |last=Brookhouse |first=Brent |date=October 14, 2020 |title=Big Dog to Tribal Chief: Roman Reigns talks WWE character transition, ongoing feud with cousin Jey Uso |url=https://www.cbssports.com/wwe/news/big-dog-to-tribal-chief-roman-reigns-talks-wwe-character-transition-ongoing-feud-with-cousin-jey-uso/ |archive-url=https://web.archive.org/web/20201101015923/https://www.cbssports.com/wwe/news/big-dog-to-tribal-chief-roman-reigns-talks-wwe-character-transition-ongoing-feud-with-cousin-jey-uso/ |archive-date=November 1, 2020 |access-date=October 17, 2020 |work=[[CBSSports.com]]}}</ref> which was generally met with acclaim by audiences and critics.<ref>{{Cite web |last=Matthews |first=Graham |date=April 22, 2021 |title=John Cena Shoots on Branching out of WWE, Roman Reigns, Vince McMahon and More |url=https://bleacherreport.com/articles/2940789-john-cena-shoots-on-branching-out-of-wwe-roman-reigns-vince-mcmahon-and-more |archive-url=https://web.archive.org/web/20210427030833/https://bleacherreport.com/articles/2940789-john-cena-shoots-on-branching-out-of-wwe-roman-reigns-vince-mcmahon-and-more |archive-date=April 27, 2021 |access-date=February 2, 2022 |website=[[Bleacher Report]]}}</ref><ref>{{Cite magazine |last=Barrasso |first=Justin |date=June 9, 2021 |title=The Undertaker Praises Roman Reigns's Work as Champion: 'I Think He's a Great Heel' |url=https://www.si.com/wrestling/2021/06/09/wwe-undertaker-roman-reigns-heel-turn |archive-url=https://web.archive.org/web/20210624073729/https://www.si.com/wrestling/2021/06/09/wwe-undertaker-roman-reigns-heel-turn |archive-date=June 24, 2021 |access-date=February 2, 2022 |magazine=[[Sports Illustrated]]}}</ref> Reigns then won his second Universal Championship and fourth WWE Championship, holding both simultaneously as the [[Undisputed WWE Universal Championship]]; upon losing the Undisputed title, the Universal Championship was retired with Reigns recognized as its final champion.{{efn|WWE had originally listed [[Cody Rhodes]] as both WWE and Universal Champion until April 20, 2025, when he lost the Undisputed title to [[John Cena]]. Upon Rhodes's defeat, the official title history for the Universal Championship was amended, removing Rhodes and officially recognizing Reigns as the final champion with the title's retirement being his loss at [[WrestleMania XL]].}} In [[Royal Rumble (2026)|2026]], Reigns won the [[Royal Rumble (2026)|Royal Rumble match]] for a second time, and, at [[WrestleMania 42]] won the [[World Heavyweight Championship (WWE)|World Heavyweight Championship]].
+
+Reigns has [[Main event|headlined]] numerous WWE [[List of WWE pay-per-view and livestreaming supercards|pay-per-view and livestreaming events]], including WWE's flagship event, [[WrestleMania]], a record 11 times. Reigns is also WWE's [[Triple Crown (professional wrestling)#WWE|28th Triple Crown Champion]] and [[Grand Slam (professional wrestling)#WWE|17th Grand Slam Champion]]. He was also ranked at No. 1 in ''[[Pro Wrestling Illustrated]]''{{'}}s annual ''[[PWI 500]]'' list of the top 500 singles wrestlers in 2016 and 2022,<ref>{{Cite web |last=Konuwa |first=Alfred |date=September 1, 2016 |title=WWE Superstar Roman Reigns Tops PWI 500, Twitter Loses Its Mind |url=https://www.forbes.com/sites/alfredkonuwa/2016/09/01/wwe-superstar-roman-reigns-tops-pwi-500-twitter-loses-its-mind/ |archive-url=https://web.archive.org/web/20160902142136/https://www.forbes.com/sites/alfredkonuwa/2016/09/01/wwe-superstar-roman-reigns-tops-pwi-500-twitter-loses-its-mind/ |archive-date=September 2, 2016 |access-date=March 7, 2022 |website=[[Forbes]]}}</ref><ref name=PWI2022>{{Cite web |last=Lambert |first=Jeremy |date=September 14, 2022 |title=Roman Reigns Tops 2022 PWI 500, Second Time At Number One |url=https://www.fightful.com/wrestling/roman-reigns-tops-2022-pwi-500-second-time-number-one |archive-url=https://web.archive.org/web/20220914152101/https://www.fightful.com/wrestling/roman-reigns-tops-2022-pwi-500-second-time-number-one |archive-date=September 14, 2022 |access-date=June 12, 2023 |website=Fightful.com}}</ref> and was named [[Sports Illustrated#Wrestler of the Year|Wrestler of the Year]] by ''[[Sports Illustrated]]'' in 2021.
