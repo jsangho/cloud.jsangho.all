@@ -105,8 +105,11 @@ function Leakage({ data }: { data: AiLabLeakage }) {
             : "못 쓰게 된 예측은 있지만, 특정 글 때문인 것은 없습니다 — 전부 다른 이유입니다."}
         </p>
       ) : (
-        <section aria-labelledby="documents-heading" className="flex flex-col gap-3">
-          <h2 id="documents-heading" className="font-sport text-base tracking-wide text-foreground">
+        <section
+          aria-labelledby="documents-heading"
+          className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
+        >
+          <h2 id="documents-heading" className="text-lg font-bold text-foreground sm:text-xl">
             문제가 된 글
           </h2>
           <ul className="flex flex-col gap-2">
@@ -135,11 +138,8 @@ function Leakage({ data }: { data: AiLabLeakage }) {
  */
 function Legend({ rules, unattributed }: { rules: RuleDefinition[]; unattributed: number }) {
   return (
-    <section
-      aria-labelledby="legend-heading"
-      className="rounded-xl border border-border bg-card px-4 py-4 sm:px-5"
-    >
-      <h2 id="legend-heading" className="font-sport text-base tracking-wide text-foreground">
+    <section aria-labelledby="legend-heading" className="border-t-2 border-foreground pt-3">
+      <h2 id="legend-heading" className="text-lg font-bold text-foreground sm:text-xl">
         글 탓으로 볼 수 있는 경우
       </h2>
       <ul className="mt-3 flex flex-col gap-2.5">
@@ -174,7 +174,7 @@ function DocumentCard({
   rules: Map<string, RuleDefinition>;
 }) {
   return (
-    <li className="rounded-xl border border-border bg-card px-4 py-3.5 sm:px-5">
+    <li className="border-b border-border pb-3.5">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1.5">
         <a
           href={doc.sourceUrl}

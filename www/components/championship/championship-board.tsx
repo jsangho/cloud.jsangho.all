@@ -67,7 +67,7 @@ function ChampionNames({ reign, tier }: { reign: TitleReign; tier: ChampionshipT
         {reign.champions.map((name, i) => (
           <span key={name} className="inline-flex items-center">
             {i > 0 ? (
-              <span className="mx-1 text-stone-500" aria-hidden>
+              <span className="mx-1 text-muted-foreground" aria-hidden>
                 &
               </span>
             ) : null}
@@ -118,7 +118,7 @@ function TitleCard({
         <div className="mb-3 flex items-start justify-between gap-2">
           <p
             className={cn(
-              "font-medium leading-snug text-stone-500 dark:text-stone-400",
+              "font-medium leading-snug text-muted-foreground dark:text-stone-400",
               isMain ? "text-xs sm:text-sm" : "text-xs",
             )}
           >
@@ -127,7 +127,7 @@ function TitleCard({
           {isMain ? (
             <Crown className="h-4 w-4 shrink-0 text-brand-400/80 sm:h-5 sm:w-5" aria-hidden />
           ) : isTag ? (
-            <Users className="h-3.5 w-3.5 shrink-0 text-stone-500" aria-hidden />
+            <Users className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
           ) : null}
         </div>
 
@@ -144,8 +144,8 @@ function TitleCard({
           ) : null}
           <div
             className={cn(
-              "font-bold tracking-tight text-stone-900 dark:text-white",
-              isMain && "font-kr-hero text-2xl sm:text-3xl md:text-4xl",
+              "font-bold tracking-tight text-foreground",
+              isMain && "font-sport text-2xl font-normal sm:text-3xl md:text-4xl",
               tier === "secondary" && "text-lg sm:text-xl",
               isTag && "text-base sm:text-lg",
               isOther && "text-sm sm:text-base",
@@ -155,7 +155,7 @@ function TitleCard({
           </div>
         </div>
 
-        <p className="mt-2 text-xs font-medium text-stone-500">
+        <p className="mt-2 text-xs font-medium text-muted-foreground">
           {formatChampionshipDate(reign.wonAt)}
           {reign.champions.length === 0 ? "부터 공석" : null}
           {reign.wonEvent ? <span className="text-stone-600"> · {reign.wonEvent}</span> : null}
@@ -204,13 +204,10 @@ function BrandSection({ brand }: { brand: BrandRoster }) {
 
   return (
     <section
-      className={cn(
-        "ple-section-glow rounded-2xl border bg-stone-50/55 dark:bg-stone-950/55 p-4 backdrop-blur-sm sm:rounded-2xl sm:p-6",
-        styles.border,
-      )}
+      className={cn("rounded-xl border bg-card p-4 sm:p-6", styles.border)}
       aria-labelledby={`brand-${brand.id}`}
     >
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-stone-200/60 dark:border-stone-800/60 pb-4">
+      <header className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
         <div>
           <p
             className={cn("font-sport text-xs font-bold uppercase tracking-[0.2em]", styles.label)}
@@ -219,11 +216,11 @@ function BrandSection({ brand }: { brand: BrandRoster }) {
           </p>
           <h2
             id={`brand-${brand.id}`}
-            className="mt-1 text-xl font-extrabold text-stone-900 dark:text-white sm:text-2xl"
+            className="mt-1 text-xl font-extrabold text-foreground sm:text-2xl"
           >
             {brand.label}
           </h2>
-          <p className="mt-1 text-xs font-medium text-stone-500">{brand.tagline}</p>
+          <p className="mt-1 text-xs font-medium text-muted-foreground">{brand.tagline}</p>
         </div>
         <span
           className={cn(
@@ -238,7 +235,7 @@ function BrandSection({ brand }: { brand: BrandRoster }) {
       <div className="space-y-6">
         {groups.map(({ tier, label, titles }) => (
           <div key={tier}>
-            <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-stone-500">
+            <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
               {label}
             </h3>
             <TierGrid tier={tier} titles={titles} accent={brand.accent} />
@@ -290,7 +287,7 @@ export function ChampionshipBoard() {
 
   if (state.loading) {
     return (
-      <div className="flex items-center justify-center gap-2 rounded-2xl border border-stone-300/50 dark:border-stone-700/50 bg-stone-100/50 dark:bg-stone-950/50 px-4 py-10 text-sm text-stone-500 dark:text-stone-400">
+      <div className="flex items-center justify-center gap-2 rounded-2xl border border-stone-300/50 dark:border-stone-700/50 bg-stone-100/50 dark:bg-stone-950/50 px-4 py-10 text-sm text-muted-foreground dark:text-stone-400">
         <Loader2 className="h-4 w-4 animate-spin text-brand-400/80" />
         불러오는 중…
       </div>
@@ -299,7 +296,7 @@ export function ChampionshipBoard() {
 
   if (state.unavailable || state.brands.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-stone-300/50 dark:border-stone-700/50 bg-stone-100/40 dark:bg-stone-950/40 px-4 py-10 text-center text-sm text-stone-500 dark:text-stone-400">
+      <div className="rounded-2xl border border-dashed border-stone-300/50 dark:border-stone-700/50 bg-stone-100/40 dark:bg-stone-950/40 px-4 py-10 text-center text-sm text-muted-foreground dark:text-stone-400">
         챔피언십 정보를 불러오지 못했습니다. 백엔드가 켜져 있는지 확인해 주세요.
       </div>
     );

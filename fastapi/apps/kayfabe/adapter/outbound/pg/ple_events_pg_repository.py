@@ -233,6 +233,7 @@ class PleEventsPgRepository(PleEventsRepository, EventStatusRepository):
             select(
                 AgentPredictionModel.pick.label("pick"),
                 AgentPredictionModel.pick_name.label("pick_name"),
+                AgentPredictionModel.win_probability.label("win_probability"),
                 PleMatchModel.winner_pick.label("winner_pick"),
                 PleMatchModel.winner_name.label("winner_name"),
                 PleMatchModel.match_key.label("match_key"),
@@ -292,6 +293,7 @@ class PleEventsPgRepository(PleEventsRepository, EventStatusRepository):
                 ai_pick_name=row.pick_name or "",
                 winner_name=row.winner_name,
                 correct=row.pick == row.winner_pick,
+                win_probability=row.win_probability,
             )
             for row in recent_rows.all()
         ]

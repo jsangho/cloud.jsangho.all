@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Search, TrendingUp } from "lucide-react";
+import { Search } from "lucide-react";
+import { SectionHeading } from "@/components/section-heading";
 import { HeadlineItem } from "@/components/news/headline-item";
 import {
   fetchPageviewRisers,
@@ -10,6 +11,8 @@ import {
   type PageviewRisers,
   type RiserTag,
 } from "@/lib/data-center-api";
+import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
+import { wrestlerPhoto, type WrestlerPhoto } from "@/lib/wrestler-photos";
 import { cn } from "@/lib/utils";
 
 /**
@@ -48,30 +51,76 @@ function TagChip({ tag }: { tag: RiserTag }) {
   );
 }
 
-function RiserRow({ riser, rank }: { riser: PageviewRiser; rank: number }) {
+type ViewsBarProps = {
+  previous: number;
+  current: number;
+  /** 다섯 명 중 가장 큰 이번 주 조회수 — 막대 길이의 분모. */
+  max: number;
+};
+
+/**
+ * 두 주 조회수를 한 막대에 겹친다 — 옅은 칸이 앞선 7일, 진한 꼬리가 늘어난 몫이다.
+ * 배수(×11.5)만 보면 1,100→12,673과 12,802→43,278이 어느 쪽이 큰 관심인지 안 읽힌다.
+ * 다섯 명이 **같은 분모**(최댓값)를 써서 줄끼리 길이가 비교된다(§16 가로 막대).
+ */
+function ViewsBar({ previous, current, max }: ViewsBarProps) {
+  if (max <= 0) return null;
+  const pct = (n: number) => `${Math.max(1, Math.round((n / max) * 100))}%`;
+  return (
+    <span
+      className="relative block h-1.5 w-full overflow-hidden rounded-full bg-surface-2"
+      aria-hidden
+    >
+      <span
+        className="absolute inset-y-0 left-0 rounded-full bg-data"
+        style={{ width: pct(current) }}
+      />
+      <span
+        className="absolute inset-y-0 left-0 rounded-full bg-data-200 dark:bg-data-700"
+        style={{ width: pct(previous) }}
+      />
+    </span>
+  );
+}
+
+type RiserRowProps = {
+  riser: PageviewRiser;
+  rank: number;
+  maxViews: number;
+  photo: WrestlerPhoto | null;
+};
+
+function RiserRow({ riser, rank, maxViews, photo }: RiserRowProps) {
   const tags = riser.tags ?? [];
   const headlines = (riser.headlines ?? []).slice(0, HEADLINES_SHOWN);
   const hasEvidence = tags.length > 0 || headlines.length > 0;
+  const views = `${riser.previousViews.toLocaleString()} → ${riser.currentViews.toLocaleString()}`;
 
   return (
-    <li className="py-2.5">
+    <li className="py-3">
       <div className="flex items-center gap-3">
-        <span className="w-4 text-right text-sm tabular-nums text-muted-foreground">{rank}</span>
+        <span className="w-5 text-right font-sport text-xl tabular-nums text-muted-foreground">
+          {rank}
+        </span>
+        <WrestlerAvatar photo={photo} className="size-11" />
         <Link
           href={`/records/${encodeURIComponent(riser.wrestlerName)}`}
-          className="min-w-0 flex-1 truncate text-sm font-medium text-foreground hover:underline"
+          className="min-w-0 flex-1 truncate text-base font-semibold text-foreground hover:underline"
         >
           {riser.wrestlerName}
         </Link>
-        <span className="text-xs tabular-nums text-muted-foreground">
-          {riser.previousViews.toLocaleString()} → {riser.currentViews.toLocaleString()}
-        </span>
-        <span className="w-14 text-right text-sm font-bold tabular-nums text-data">
+        {/* 폰에서는 이름이 숫자에 밀려 잘렸다 — 조회수는 막대 위 줄로 내린다. */}
+        <span className="hidden text-xs tabular-nums text-muted-foreground sm:inline">{views}</span>
+        <span className="w-16 text-right text-lg font-bold tabular-nums text-data">
           ×{riser.ratio.toFixed(1)}
         </span>
       </div>
 
-      <div className="mt-1.5 space-y-1 pl-7">
+      <div className="mt-1.5 space-y-1 pl-[5.25rem] max-sm:pl-0">
+        <p className="text-xs tabular-nums text-muted-foreground sm:hidden">{views}</p>
+        <div className="pb-0.5 sm:pr-[4.75rem]">
+          <ViewsBar previous={riser.previousViews} current={riser.currentViews} max={maxViews} />
+        </div>
         {tags.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {tags.map((tag) => (
@@ -103,9 +152,11 @@ export function PageviewRisersCard({ className }: { className?: string }) {
 
   useEffect(() => {
     let cancelled = false;
-    void fetchPageviewRisers(5).then((result) => {
-      if (!cancelled) setData(result);
-    });
+    void (async () => {
+      const result = await fetchPageviewRisers(5);
+      if (cancelled) return;
+      setData(result);
+    })();
     return () => {
       cancelled = true;
     };
@@ -113,23 +164,36 @@ export function PageviewRisersCard({ className }: { className?: string }) {
 
   if (!data || data.risers.length === 0) return null;
 
+  const maxViews = Math.max(...data.risers.map((riser) => riser.currentViews));
+  // 사진은 저장소에 받아 둔 자유 라이선스 사진이다(lib/wrestler-photos.ts).
+  const photoOf = (riser: PageviewRiser) => wrestlerPhoto(riser.wrestlerName);
+  const credited = data.risers.flatMap((riser) => {
+    const photo = photoOf(riser);
+    return photo ? [{ name: riser.wrestlerName, photo }] : [];
+  });
+
   return (
-    <div className={cn("rounded-2xl border border-border bg-card p-5 sm:p-6", className)}>
-      <div className="mb-2">
-        <h3 className="flex items-center gap-1.5 text-lg font-bold text-foreground">
-          <TrendingUp className="size-4 shrink-0 text-data" aria-hidden />
-          이번 주 주목도 급상승
-        </h3>
-        <p className="mt-0.5 text-xs text-muted-foreground">
-          위키백과 조회수 · {data.currentStart}~{data.currentEnd} vs 앞선 7일 · 비교 {data.compared}
-          명 · 기사는 그 주 레슬링 매체 헤드라인(기계 번역)
-        </p>
-      </div>
+    <section className={className} aria-labelledby="home-risers-title">
+      <SectionHeading
+        id="home-risers-title"
+        title="이번 주 주목도 급상승"
+        note={`위키백과 조회수 · ${data.currentStart}~${data.currentEnd} vs 앞선 7일 · 비교 ${data.compared}명`}
+      />
       <ol className="divide-y divide-border">
         {data.risers.map((riser, i) => (
-          <RiserRow key={riser.wrestlerName} riser={riser} rank={i + 1} />
+          <RiserRow
+            key={riser.wrestlerName}
+            riser={riser}
+            rank={i + 1}
+            maxViews={maxViews}
+            photo={photoOf(riser)}
+          />
         ))}
       </ol>
-    </div>
+      <p className="mt-2 border-t border-border pt-2 text-xs text-muted-foreground">
+        막대의 옅은 칸은 앞선 7일, 진한 칸은 이번 주 · 기사는 그 주 레슬링 매체 헤드라인(기계 번역)
+      </p>
+      <PhotoCredits items={credited} className="mt-1" />
+    </section>
   );
 }

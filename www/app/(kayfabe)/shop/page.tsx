@@ -4,6 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Loader2, ShoppingBag } from "lucide-react";
 import { useAuth } from "@/context/auth-context";
 import { cn } from "@/lib/utils";
+import { PageHeader } from "@/components/page-header";
+import { SectionHeading } from "@/components/section-heading";
 import { WweArenaShell } from "@/components/wwe-arena-shell";
 import {
   fetchInventory,
@@ -63,16 +65,15 @@ function WalletStrip({ wallet }: { wallet: Wallet }) {
   ];
 
   return (
-    <div className="rankings-panel mb-6 grid grid-cols-3 gap-2 rounded-2xl px-4 py-4 sm:rounded-2xl sm:px-6">
+    // 홈 KPI 점수판과 같은 한 줄 — 상자 대신 위아래 선과 칸 사이 가는 선(2026-12-28 통일).
+    <div className="mb-8 grid grid-cols-3 gap-px border-y border-border bg-border lg:max-w-xl">
       {cells.map((cell) => (
-        <div key={cell.label} className="text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-stone-500">{cell.label}</p>
+        <div key={cell.label} className="bg-background px-4 py-3">
+          <p className="text-sm font-medium text-muted-foreground">{cell.label}</p>
           <p
             className={cn(
-              "mt-1 text-lg font-bold tabular-nums sm:text-xl",
-              cell.highlight
-                ? "text-brand-600 dark:text-brand-300"
-                : "text-stone-700 dark:text-stone-200",
+              "mt-1 text-2xl font-bold tabular-nums sm:text-3xl",
+              cell.highlight ? "text-brand-link" : "text-foreground",
             )}
           >
             {formatPoints(cell.value)}
@@ -98,15 +99,13 @@ function ItemCard({
   onBuy: () => void;
 }) {
   return (
-    <li className="rankings-panel flex flex-col gap-3 rounded-2xl px-4 py-4">
+    <li className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-wider text-stone-500">
+          <p className="text-xs font-medium text-muted-foreground">
             {categoryLabel(item.category)}
           </p>
-          <h3 className="mt-1 truncate text-base font-bold text-stone-900 dark:text-stone-50">
-            {item.name}
-          </h3>
+          <h3 className="mt-1 truncate font-sport text-xl text-foreground">{item.name}</h3>
         </div>
         <span className="shrink-0 rounded-full border border-brand-500/35 bg-brand-500/10 px-2 py-1 text-xs font-bold tabular-nums text-brand-700 dark:text-brand-200">
           {formatPoints(item.price)} P
@@ -114,9 +113,7 @@ function ItemCard({
       </div>
 
       {item.description && (
-        <p className="text-sm leading-relaxed text-stone-500 dark:text-stone-400">
-          {item.description}
-        </p>
+        <p className="text-sm leading-relaxed text-muted-foreground">{item.description}</p>
       )}
 
       <button
@@ -124,10 +121,10 @@ function ItemCard({
         onClick={onBuy}
         disabled={owned || disabled || pending}
         className={cn(
-          "mt-auto inline-flex h-9 items-center justify-center gap-1.5 rounded-xl px-4 text-sm font-semibold transition",
+          "mt-auto inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition",
           owned || disabled
-            ? "cursor-not-allowed border border-stone-300/70 dark:border-stone-700/70 text-muted-foreground"
-            : "bg-brand-500 text-stone-950 hover:bg-brand-400",
+            ? "cursor-not-allowed border border-border text-muted-foreground"
+            : "bg-primary text-primary-foreground hover:bg-brand-hover",
         )}
       >
         {pending && <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />}
@@ -135,7 +132,9 @@ function ItemCard({
       </button>
 
       {item.isConsumable && !owned && (
-        <p className="text-xs text-stone-500">소모성 아이템은 사용할 경기를 고른 뒤 구매합니다.</p>
+        <p className="text-xs text-muted-foreground">
+          소모성 아이템은 사용할 경기를 고른 뒤 구매합니다.
+        </p>
       )}
     </li>
   );
@@ -151,12 +150,10 @@ function InventoryRow({
   onToggle: () => void;
 }) {
   return (
-    <li className="flex items-center justify-between gap-3 border-b border-stone-200/35 dark:border-stone-800/35 py-3">
+    <li className="flex items-center justify-between gap-3 border-b border-border py-3">
       <div className="min-w-0">
-        <p className="truncate text-sm font-semibold text-stone-800 dark:text-stone-100">
-          {entry.itemName}
-        </p>
-        <p className="text-xs text-stone-500">
+        <p className="truncate text-sm font-semibold text-foreground">{entry.itemName}</p>
+        <p className="text-xs text-muted-foreground">
           {categoryLabel(entry.category)}
           {entry.contextKey && ` · ${entry.contextKey}`}
         </p>
@@ -169,7 +166,7 @@ function InventoryRow({
           "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition",
           entry.isEquipped
             ? "border-brand-500/40 bg-brand-500/10 text-brand-700 dark:text-brand-200"
-            : "border-stone-300/70 dark:border-stone-700/70 text-stone-500 hover:text-stone-800 dark:hover:text-stone-200",
+            : "border-border text-muted-foreground hover:text-foreground",
         )}
       >
         {pending && <Loader2 className="h-3 w-3 animate-spin" aria-hidden />}
@@ -278,22 +275,12 @@ export default function ShopPage() {
 
   return (
     <WweArenaShell>
-      <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-10">
-        <header className="relative mb-8 text-center sm:mb-10">
-          <div
-            aria-hidden
-            className="hero-title-backdrop mx-auto"
-            style={{ height: "8rem", width: "min(100%, 22rem)" }}
-          />
-          <h1 className="font-kr-hero relative z-10 text-2xl text-stone-900 dark:text-white sm:text-3xl md:text-4xl">
-            상점
-          </h1>
-          <p className="relative z-10 mx-auto mt-3 max-w-lg text-sm font-medium leading-relaxed text-muted-foreground sm:text-base">
-            예측으로 모은{" "}
-            <span className="font-semibold text-stone-700 dark:text-stone-200">포인트</span>를
-            아이템으로 교환하세요.
-          </p>
-        </header>
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10">
+        <PageHeader
+          title="상점"
+          description="예측으로 모은 포인트를 아이템으로 교환하세요."
+          className="mb-8"
+        />
 
         {wallet && <WalletStrip wallet={wallet} />}
 
@@ -301,10 +288,10 @@ export default function ShopPage() {
           <p
             role="status"
             className={cn(
-              "mb-6 rounded-xl px-4 py-3 text-sm font-medium",
+              "mb-6 py-1 pl-3 text-sm font-medium",
               notice.kind === "ok"
-                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
-                : "bg-red-500/10 text-red-700 dark:text-red-300",
+                ? "border-l-2 border-chart-win text-foreground"
+                : "border-l-2 border-live text-live",
             )}
           >
             {notice.message}
@@ -312,17 +299,17 @@ export default function ShopPage() {
         )}
 
         {!isReady || loading ? (
-          <div className="rankings-panel flex items-center justify-center gap-2 rounded-2xl px-4 py-16 text-sm text-muted-foreground sm:rounded-2xl">
+          <div className="flex items-center justify-center gap-2 border-y border-border py-16 text-sm text-muted-foreground">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
             불러오는 중…
           </div>
         ) : unavailable ? (
-          <div className="rankings-panel rounded-2xl px-4 py-16 text-center text-sm text-muted-foreground sm:rounded-2xl">
+          <div className="border-y border-border py-16 text-center text-sm text-muted-foreground">
             상점 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.
           </div>
         ) : items.length === 0 ? (
-          <div className="rankings-panel ple-section-glow flex flex-col items-center gap-3 rounded-2xl px-4 py-16 text-center sm:rounded-2xl">
-            <ShoppingBag className="h-8 w-8 text-brand-400/80" aria-hidden />
+          <div className="flex flex-col items-center gap-3 border-y border-border py-16 text-center">
+            <ShoppingBag className="h-8 w-8 text-muted-foreground" aria-hidden />
             <p className="text-sm font-medium text-muted-foreground">
               판매 중인 상품이 아직 없습니다. 준비되면 이곳에 표시됩니다.
             </p>
@@ -344,15 +331,13 @@ export default function ShopPage() {
         )}
 
         {!user && isReady && (
-          <p className="mt-6 text-center text-sm text-stone-500">구매하려면 로그인이 필요합니다.</p>
+          <p className="mt-6 text-sm text-muted-foreground">구매하려면 로그인이 필요합니다.</p>
         )}
 
         {user && inventory.length > 0 && (
-          <section className="mt-10">
-            <h2 className="mb-2 text-sm font-bold tracking-tight text-stone-700 dark:text-stone-200">
-              보유 아이템
-            </h2>
-            <ul className="rankings-panel rounded-2xl px-4 py-1 sm:rounded-2xl sm:px-6">
+          <section className="mt-12" aria-labelledby="shop-inventory">
+            <SectionHeading id="shop-inventory" title="보유 아이템" className="mb-1" />
+            <ul>
               {inventory.map((entry) => (
                 <InventoryRow
                   key={entry.id}

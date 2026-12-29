@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { SectionHeading } from "@/components/section-heading";
 import { BirthdayCard } from "@/components/data-center/birthday-card";
 import {
   DataCenterShell,
@@ -55,8 +56,10 @@ function TitleRankList({ title, rows }: { title: string; rows: TitleRankRow[] })
   if (rows.length === 0) return null;
 
   return (
-    <div className="rounded-xl border border-border bg-card p-4">
-      <h3 className="mb-2 text-sm font-semibold text-foreground">{title}</h3>
+    <div>
+      <h3 className="border-b border-foreground/70 pb-2 text-sm font-semibold text-foreground">
+        {title}
+      </h3>
       <ol className="flex flex-col">
         {rows.map((row, index) => {
           const body = (
@@ -130,7 +133,7 @@ export default function DataCenterPage() {
       ) : !overview ? (
         <DataUnavailable what="데이터 센터 요약" />
       ) : (
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-12">
           <section aria-label="핵심 수치">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               <StatTile value={overview.counts.wrestlers} label="선수" note="DB에 등록된 인원" />
@@ -160,17 +163,19 @@ export default function DataCenterPage() {
           </section>
 
           <section aria-labelledby="title-history">
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="title-history" className="font-sport text-lg text-foreground">
-                벨트는 누가 들었나
-              </h2>
-              <Link
-                href="/data-center/championships"
-                className="text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
-              >
-                벨트 전체 보기 →
-              </Link>
-            </div>
+            <SectionHeading
+              id="title-history"
+              title="벨트는 누가 들었나"
+              className="mb-4"
+              action={
+                <Link
+                  href="/data-center/championships"
+                  className="text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
+                >
+                  벨트 전체 보기 →
+                </Link>
+              }
+            />
             {!titles ? (
               <DataUnavailable what="타이틀 기록" />
             ) : (
@@ -190,7 +195,7 @@ export default function DataCenterPage() {
                   </span>
                   명으로 셌습니다. 폐지된 벨트도 기록에 남아 있어 현역 수보다 많습니다.
                 </p>
-                <div className="grid gap-3 lg:grid-cols-2">
+                <div className="grid gap-8 lg:grid-cols-2">
                   <TitleRankList
                     title="가장 많이 두른 사람"
                     rows={titles.topHolders.slice(0, 5).map((h) => ({
@@ -216,17 +221,19 @@ export default function DataCenterPage() {
           </section>
 
           <section aria-labelledby="recent-matches">
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="recent-matches" className="font-sport text-lg text-foreground">
-                최근에 무슨 경기가 있었나
-              </h2>
-              <Link
-                href="/data-center/matches"
-                className="text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
-              >
-                경기 전체 보기 →
-              </Link>
-            </div>
+            <SectionHeading
+              id="recent-matches"
+              title="최근에 무슨 경기가 있었나"
+              className="mb-4"
+              action={
+                <Link
+                  href="/data-center/matches"
+                  className="text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
+                >
+                  경기 전체 보기 →
+                </Link>
+              }
+            />
             {overview.recentMatches.length === 0 ? (
               <p className="text-sm text-muted-foreground">아직 끝난 경기가 없습니다.</p>
             ) : (
@@ -239,17 +246,19 @@ export default function DataCenterPage() {
           <BirthdayCard />
 
           <section aria-labelledby="top-wrestlers">
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="top-wrestlers" className="font-sport text-lg text-foreground">
-                누가 제일 많이 이겼나
-              </h2>
-              <Link
-                href="/data-center/wrestlers"
-                className="text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
-              >
-                선수 전체 보기 →
-              </Link>
-            </div>
+            <SectionHeading
+              id="top-wrestlers"
+              title="누가 제일 많이 이겼나"
+              className="mb-4"
+              action={
+                <Link
+                  href="/data-center/wrestlers"
+                  className="text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
+                >
+                  선수 전체 보기 →
+                </Link>
+              }
+            />
             {!analytics || analytics.topWinRates.length === 0 ? (
               <p className="text-sm text-muted-foreground">
                 아직 순위를 낼 만큼 경기가 쌓이지 않았습니다.
@@ -260,12 +269,12 @@ export default function DataCenterPage() {
                  * **분모를 값 옆에 붙인다** (DESIGN.md §14 「표본이 작은 채로 낼 때」).
                  * 「100%」만 적으면 5경기짜리와 50경기짜리가 화면에서 똑같이 생긴다.
                  */}
-                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
                   {analytics.topWinRates.slice(0, 6).map((row, index) => (
                     <li key={row.name}>
                       <Link
                         href={`/records/${encodeURIComponent(row.name)}`}
-                        className="flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 transition-colors hover:bg-card-2"
+                        className="flex items-center gap-3 border-b border-border py-2.5 transition-colors hover:text-brand-link"
                       >
                         <span className="w-5 shrink-0 text-sm font-bold tabular-nums text-muted-foreground">
                           {index + 1}
@@ -297,26 +306,25 @@ export default function DataCenterPage() {
           </section>
 
           <section aria-labelledby="ple-analytics">
-            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="ple-analytics" className="font-sport text-lg text-foreground">
-                대회마다 몇 경기였나
-              </h2>
-              <Link
-                href="/data-center/ple"
-                className="text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
-              >
-                대회 전체 보기 →
-              </Link>
-            </div>
+            <SectionHeading
+              id="ple-analytics"
+              title="대회마다 몇 경기였나"
+              className="mb-4"
+              action={
+                <Link
+                  href="/data-center/ple"
+                  className="text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
+                >
+                  대회 전체 보기 →
+                </Link>
+              }
+            />
             {!analytics ? (
               <DataUnavailable what="대회 통계" />
             ) : (
-              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              <ul className="grid grid-cols-2 gap-x-8 sm:grid-cols-3 lg:grid-cols-4">
                 {analytics.events.map((event) => (
-                  <li
-                    key={event.slug}
-                    className="rounded-xl border border-border bg-card px-4 py-3"
-                  >
+                  <li key={event.slug} className="border-b border-border py-3">
                     <p className="truncate text-sm text-foreground">{event.label}</p>
                     <p className="mt-1 text-lg font-bold tabular-nums text-foreground">
                       {event.matches}
@@ -331,14 +339,14 @@ export default function DataCenterPage() {
             )}
           </section>
 
-          <section className="rounded-xl border border-data-500/30 bg-data-surface p-5">
-            <h2 className="font-sport text-lg text-foreground">그림으로 보고 싶다면</h2>
+          <section aria-labelledby="charts-link">
+            <SectionHeading id="charts-link" title="그림으로 보고 싶다면" />
             <p className="mt-1 text-sm text-muted-foreground">
               브랜드 분포 · 경기 형식 · 타이틀전 비율 · 승률 순위를 차트로 봅니다.
             </p>
             <Link
               href="/data-center/analytics"
-              className="mt-4 inline-flex h-9 items-center rounded-lg border border-data-500/50 px-4 text-sm font-semibold text-data transition-colors hover:bg-card-2"
+              className="mt-4 inline-flex h-9 items-center rounded-full border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:bg-card"
             >
               차트 보기
             </Link>

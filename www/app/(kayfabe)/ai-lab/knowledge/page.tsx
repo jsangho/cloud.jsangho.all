@@ -94,8 +94,11 @@ function Knowledge({ data }: { data: AiLabKnowledge }) {
           모아 둔 문서가 없습니다 — 읽을 자료가 없으면 분석기는 의견 없음만 냅니다.
         </p>
       ) : (
-        <section aria-labelledby="documents-heading" className="flex flex-col gap-3">
-          <h2 id="documents-heading" className="font-sport text-base tracking-wide text-foreground">
+        <section
+          aria-labelledby="documents-heading"
+          className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
+        >
+          <h2 id="documents-heading" className="text-lg font-bold text-foreground sm:text-xl">
             모아 둔 문서
           </h2>
           <ul className="flex flex-col gap-2">
@@ -125,12 +128,9 @@ function CorpusUsage({ totals }: { totals: AiLabKnowledge["totals"] }) {
   const percent = totals.usedDocumentRate === null ? 0 : totals.usedDocumentRate * 100;
 
   return (
-    <section
-      aria-labelledby="usage-heading"
-      className="rounded-xl border border-border bg-card px-4 py-4 sm:px-5"
-    >
+    <section aria-labelledby="usage-heading" className="border-t-2 border-foreground pt-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id="usage-heading" className="font-sport text-base tracking-wide text-foreground">
+        <h2 id="usage-heading" className="text-lg font-bold text-foreground sm:text-xl">
           그중 실제로 쓰인 문서
         </h2>
         <p className="text-sm tabular-nums text-foreground">
@@ -179,15 +179,18 @@ function CorpusUsage({ totals }: { totals: AiLabKnowledge["totals"] }) {
 
 function Domains({ domains }: { domains: AiLabKnowledge["domains"] }) {
   return (
-    <section aria-labelledby="domains-heading" className="flex flex-col gap-3">
-      <h2 id="domains-heading" className="font-sport text-base tracking-wide text-foreground">
+    <section
+      aria-labelledby="domains-heading"
+      className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
+    >
+      <h2 id="domains-heading" className="text-lg font-bold text-foreground sm:text-xl">
         어느 사이트에서 가져왔나
       </h2>
       <ul className="flex flex-col gap-2">
         {domains.map((domain) => (
           <li
             key={domain.domain}
-            className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 rounded-xl border border-border bg-card px-4 py-3"
+            className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border pb-3"
           >
             <span className="text-sm text-foreground">{domain.domain}</span>
             <span className="text-xs tabular-nums text-muted-foreground">
@@ -207,7 +210,7 @@ function DocumentRow({ doc }: { doc: KnowledgeDocument }) {
   const collected = isoDate(doc.lastCollectedAt);
 
   return (
-    <li className="rounded-xl border border-border bg-card px-4 py-3">
+    <li className="border-b border-border pb-3">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-foreground">

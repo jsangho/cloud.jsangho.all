@@ -110,7 +110,7 @@ function Eligibility({ data }: { data: AiLabEvaluation }) {
       className="flex flex-col gap-4 border-t border-border pt-6"
     >
       <div>
-        <h2 id="eligibility-heading" className="font-sport text-base tracking-wide text-foreground">
+        <h2 id="eligibility-heading" className="text-lg font-bold text-foreground sm:text-xl">
           성적에 넣을 수 있는 예측
         </h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
@@ -142,7 +142,7 @@ function Eligibility({ data }: { data: AiLabEvaluation }) {
 
       <ul className="flex flex-col gap-2">
         {rules.map((rule) => (
-          <li key={rule.code} className="rounded-xl border border-border bg-card px-4 py-3">
+          <li key={rule.code} className="border-b border-border pb-3">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
               <p className="text-sm font-medium text-foreground">
                 {rule.label}{" "}
@@ -194,7 +194,7 @@ function EligiblePerformanceBlock({
   }
 
   return (
-    <div className="rounded-xl border border-border bg-card px-4 py-4 sm:px-5">
+    <div className="border-t-2 border-foreground pt-3">
       <p className="text-sm text-foreground">
         채점한 예측 {performance.sample}건 ·{" "}
         <span className="tabular-nums">
@@ -309,8 +309,8 @@ function Synthesis({ data }: { data: AiLabPerformance }) {
 function InferentialLock({ inferential }: { inferential: AiLabPerformance["inferential"] }) {
   if (inferential.available) {
     return (
-      <section className="rounded-xl border border-border bg-card px-4 py-4 sm:px-5">
-        <h2 className="font-sport text-base tracking-wide text-foreground">더 깊은 통계</h2>
+      <section className="border-t-2 border-foreground pt-3">
+        <h2 className="text-lg font-bold text-foreground sm:text-xl">더 깊은 통계</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           앞의 점검을 통과했습니다. &ldquo;승률 70%라고 할 때 실제로 70% 맞는가&rdquo; 같은 통계를
           낼 조건이 갖춰졌습니다.
@@ -320,12 +320,9 @@ function InferentialLock({ inferential }: { inferential: AiLabPerformance["infer
   }
 
   return (
-    <section
-      aria-labelledby="lock-heading"
-      className="rounded-xl border border-border bg-card px-4 py-4 sm:px-5"
-    >
+    <section aria-labelledby="lock-heading" className="border-t-2 border-foreground pt-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h2 id="lock-heading" className="font-sport text-base tracking-wide text-foreground">
+        <h2 id="lock-heading" className="text-lg font-bold text-foreground sm:text-xl">
           더 깊은 통계
         </h2>
         <span className="rounded border border-border px-1.5 py-0.5 text-xs text-muted-foreground">
@@ -361,9 +358,12 @@ function InferentialLock({ inferential }: { inferential: AiLabPerformance["infer
  */
 function Consensus({ levels }: { levels: ConsensusLevel[] }) {
   return (
-    <section aria-labelledby="consensus-heading" className="flex flex-col gap-3">
+    <section
+      aria-labelledby="consensus-heading"
+      className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
+    >
       <div>
-        <h2 id="consensus-heading" className="font-sport text-base tracking-wide text-foreground">
+        <h2 id="consensus-heading" className="text-lg font-bold text-foreground sm:text-xl">
           몇 명이 답해서 몇 명이 같은 편이었나
         </h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
@@ -377,10 +377,7 @@ function Consensus({ levels }: { levels: ConsensusLevel[] }) {
       ) : (
         <ul className="flex flex-col gap-2">
           {levels.map((level) => (
-            <li
-              key={`${level.answered}-${level.agreed}`}
-              className="rounded-xl border border-border bg-card px-4 py-3"
-            >
+            <li key={`${level.answered}-${level.agreed}`} className="border-b border-border pb-3">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <p className="text-sm text-foreground">
                   <span className="tabular-nums">{level.answered}</span>명이 답해{" "}
@@ -417,10 +414,7 @@ function Contributions({ contributions }: { contributions: AgentContribution[] }
   return (
     <section aria-labelledby="contributions-heading" className="flex flex-col gap-3">
       <div>
-        <h2
-          id="contributions-heading"
-          className="font-sport text-base tracking-wide text-foreground"
-        >
+        <h2 id="contributions-heading" className="text-lg font-bold text-foreground sm:text-xl">
           각 분석기가 숫자를 실제로 움직였나
         </h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
@@ -434,7 +428,7 @@ function Contributions({ contributions }: { contributions: AgentContribution[] }
       ) : (
         <ul className="flex flex-col gap-2">
           {contributions.map((item) => (
-            <li key={item.agent} className="rounded-xl border border-border bg-card px-4 py-3">
+            <li key={item.agent} className="border-b border-border pb-3">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="font-sport text-base text-data">{agentLabel(item.agent)}</h3>
                 {item.constant === true && (
@@ -469,9 +463,12 @@ function Contributions({ contributions }: { contributions: AgentContribution[] }
 
 function Items({ items }: { items: PerformanceItem[] }) {
   return (
-    <section aria-labelledby="items-heading" className="flex flex-col gap-3">
+    <section
+      aria-labelledby="items-heading"
+      className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
+    >
       <div>
-        <h2 id="items-heading" className="font-sport text-base tracking-wide text-foreground">
+        <h2 id="items-heading" className="text-lg font-bold text-foreground sm:text-xl">
           예측 하나하나
         </h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
@@ -497,7 +494,7 @@ function ItemRow({ item }: { item: PerformanceItem }) {
   const thinEvidence = item.winProbability >= 1 && item.coverage < 1;
 
   return (
-    <li className="rounded-xl border border-border bg-card px-4 py-3">
+    <li className="border-b border-border pb-3">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground">{item.eventLabel}</p>

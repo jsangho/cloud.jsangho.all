@@ -166,9 +166,10 @@ export function ChartFrame({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-xl border border-border bg-card p-4 sm:p-5", className)}>
+    // 상자 없이 잉크 선으로 연다 — 모든 화면의 구역 문법이다(2026-12-28 통일).
+    <section className={cn("border-t-2 border-foreground pt-3", className)}>
       <header className="mb-3">
-        <h3 className="font-sport text-base text-foreground">{title}</h3>
+        <h3 className="text-lg font-bold text-foreground sm:text-xl">{title}</h3>
         {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
       </header>
       {/* 넓은 차트는 **자기 안에서** 가로로 스크롤한다 — 페이지가 밀리면 안 된다. */}

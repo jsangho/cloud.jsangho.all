@@ -26,7 +26,7 @@ function formatDays(days: number): string {
 
 function ReignRow({ reign }: { reign: TitleReignRow }) {
   return (
-    <li className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 px-4 py-2.5">
+    <li className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-2.5">
       <span className="w-24 shrink-0 text-xs tabular-nums text-muted-foreground">
         {formatWonOn(reign.wonOn)}
       </span>
@@ -110,7 +110,7 @@ export function BeltReignHistory({ data }: { data: BeltReigns }) {
         />
       </div>
 
-      <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+      <ul className="divide-y divide-border border-y border-border">
         {visible.map((reign) => (
           <ReignRow key={reign.order} reign={reign} />
         ))}

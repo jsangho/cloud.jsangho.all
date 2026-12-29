@@ -78,6 +78,8 @@ export function HeadlineItem({
             {headline.show ? ` · ${headline.show}` : ""}
           </span>
         )}
+        {/* 제목에 이름이 없는 기사 — 지나가는 언급일 수 있어 따로 밝힌다(가면 선수 기사 등). */}
+        {headline.matchedIn === "body" && <span>본문에서 언급 ·</span>}
         <span className="tabular-nums">
           {shortSource(headline.source)} · {headlineTime(headline.publishedAt, !compact)}
         </span>

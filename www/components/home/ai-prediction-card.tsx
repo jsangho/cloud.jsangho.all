@@ -13,10 +13,13 @@ import {
 } from "@/lib/ple-ai-predictions";
 import { getPleMatches } from "@/lib/wwe-ple-matches";
 import { isPleListed } from "@/lib/wwe-ple";
-import { cn } from "@/lib/utils";
+import { SectionHeading } from "@/components/section-heading";
 
 /**
- * 히어로 오른쪽의 AI 예측 카드 (KAYFABE 2.0 §2·§5).
+ * 홈 상단 오른쪽의 AI 예측 (KAYFABE 2.0 §2·§5).
+ *
+ * **상자 없이 잉크 선으로 연다** (2026-12-28) — 홈 하단과 같은 지면 문법이다. 두 선수는
+ * 테일 오브 더 테이프처럼 좌우로 마주 서고, 승률은 그 아래 한 줄 막대로 갈린다.
  *
  * **새 데이터를 만들지 않는다.** 이미 있는 `/ple_events/events`로 대회를 고르고
  * `/ple_events/{slug}/ai-predictions`로 그 대회의 예측을 받는다. 근거(에이전트별
@@ -93,49 +96,36 @@ export function AiPredictionCard({ className }: { className?: string }) {
   }, []);
 
   if (state.status === "loading") {
-    // **빈 상자를 두지 않는다.** 테두리만 있는 흰 칸은 로딩이 아니라 고장으로
-    // 읽힌다 — 이 카드는 대회 목록과 예측을 두 번 왕복해서 받으므로 그 시간이
-    // 짧지 않다. 자리표시는 완성된 카드와 같은 뼈대를 그린다.
+    // 완성된 모양과 같은 뼈대 — 대회 목록과 예측을 두 번 왕복해서 받으므로 짧지 않다.
     return (
-      <div
-        className={cn(
-          "flex min-h-[19rem] flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6",
-          className,
-        )}
-        role="status"
-        aria-label="AI 예측을 불러오는 중"
-      >
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-data">AI Prediction</p>
-        <div className="flex animate-pulse flex-col gap-3">
-          <div className="h-3 w-2/3 rounded-full bg-surface-2" />
-          <div className="h-14 rounded-xl border border-data-500/20 bg-data-surface" />
-          <div className="mx-auto h-3 w-6 rounded-full bg-surface-2" />
-          <div className="h-14 rounded-xl border border-border bg-card-2" />
+      <section className={className} role="status" aria-label="AI 예측을 불러오는 중">
+        <SectionHeading title="AI 예측" note="불러오는 중…" />
+        <div className="mt-5 flex animate-pulse flex-col gap-4">
+          <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-3">
+            <div className="h-14 rounded-lg bg-surface-2" />
+            <div className="h-4 w-6 rounded-full bg-surface-2" />
+            <div className="h-14 rounded-lg bg-surface-2" />
+          </div>
+          <div className="h-2 rounded-full bg-surface-2" />
         </div>
-        <div className="mt-auto h-3 w-1/3 animate-pulse rounded-full bg-surface-2" />
-      </div>
+      </section>
     );
   }
 
   if (state.status === "empty") {
     return (
-      <div
-        className={cn(
-          "flex min-h-[19rem] flex-col justify-center gap-3 rounded-2xl border border-border bg-card p-6 text-center",
-          className,
-        )}
-      >
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-data">AI Prediction</p>
-        <p className="text-sm text-muted-foreground">
-          아직 채점할 AI 예측이 없습니다. 대회가 열리면 여기에 승률과 근거가 섭니다.
+      <section className={className}>
+        <SectionHeading title="AI 예측" />
+        <p className="mt-4 text-sm text-muted-foreground">
+          아직 채점할 AI 예측이 없습니다. 대회가 열리면 여기에 승률과 근거가 섭니다.{" "}
+          <Link
+            href="/ple"
+            className="font-semibold text-brand-link underline-offset-4 hover:underline"
+          >
+            PLE 목록 보기
+          </Link>
         </p>
-        <Link
-          href="/ple"
-          className="mx-auto text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
-        >
-          PLE 목록 보기
-        </Link>
-      </div>
+      </section>
     );
   }
 
@@ -148,62 +138,72 @@ export function AiPredictionCard({ className }: { className?: string }) {
   const fallback = isBookmakerFallback(prediction);
 
   return (
-    <div
-      className={cn(
-        "flex min-h-[19rem] flex-col gap-4 rounded-2xl border border-border bg-card p-5 sm:p-6",
-        className,
-      )}
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-data">
-            AI Prediction
-          </p>
-          <p className="mt-1 truncate text-sm text-muted-foreground">
-            {past && <span className="mr-1 text-xs">지난 대회 ·</span>}
-            {eventLabel} · {matchTitle}
-          </p>
-        </div>
-        <span className="shrink-0 rounded-md border border-data-500/40 bg-data-surface px-2 py-1 text-xs font-semibold text-data">
-          {fallback ? "배당 기반" : "멀티 에이전트"}
-        </span>
-      </div>
-
-      <div className="flex flex-col gap-3">
-        <div className="flex items-baseline justify-between gap-3 rounded-xl border border-data-500/30 bg-data-surface px-4 py-3">
-          <span className="min-w-0 truncate font-sport text-lg text-foreground">
-            {prediction.pickName}
-          </span>
-          <span className="shrink-0 text-2xl font-bold tabular-nums text-data">{mine}%</span>
-        </div>
-
-        {other ? (
+    <section className={className} aria-labelledby="home-ai-pick-title">
+      <SectionHeading
+        id="home-ai-pick-title"
+        title="AI 예측"
+        note={
           <>
-            <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              vs
-            </p>
-            <div className="flex items-baseline justify-between gap-3 rounded-xl border border-border bg-card-2 px-4 py-3">
-              <span className="min-w-0 truncate font-sport text-lg text-muted-foreground">
-                {other.name}
-              </span>
-              <span className="shrink-0 text-2xl font-bold tabular-nums text-muted-foreground">
-                {toPercent(other.probability)}%
-              </span>
-            </div>
+            {past && "지난 대회 · "}
+            {eventLabel} · {matchTitle}
           </>
-        ) : (
-          <p className="text-xs text-muted-foreground">
+        }
+        action={
+          <span className="text-xs font-semibold text-data">
+            {fallback ? "배당 기반" : "멀티 에이전트"}
+          </span>
+        }
+      />
+
+      {other ? (
+        <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-3">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold text-data">AI 픽</p>
+            <p className="mt-1 truncate font-sport text-2xl leading-tight text-foreground sm:text-3xl">
+              {prediction.pickName}
+            </p>
+            <p className="mt-1 text-4xl font-bold tabular-nums text-data">{mine}%</p>
+          </div>
+          <p className="pb-3 font-sport text-lg text-muted-foreground">VS</p>
+          <div className="min-w-0 text-right">
+            <p className="truncate font-sport text-2xl leading-tight text-muted-foreground sm:text-3xl">
+              {other.name}
+            </p>
+            <p className="mt-1 text-4xl font-bold tabular-nums text-muted-foreground">
+              {toPercent(other.probability)}%
+            </p>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-5">
+          <p className="text-xs font-semibold text-data">AI 픽</p>
+          <div className="mt-1 flex items-baseline justify-between gap-3">
+            <p className="min-w-0 truncate font-sport text-2xl text-foreground sm:text-3xl">
+              {prediction.pickName}
+            </p>
+            <p className="shrink-0 text-4xl font-bold tabular-nums text-data">{mine}%</p>
+          </div>
+          <p className="mt-1 text-xs text-muted-foreground">
             여러 명이 붙는 경기라 나머지 승률은 한 사람 몫으로 나누지 않습니다.
           </p>
-        )}
+        </div>
+      )}
+
+      {/* 승률 막대 — 왼쪽이 AI 픽. 다인전도 픽 몫만 칠하고 나머지는 비워 둔다. */}
+      <div
+        className="mt-4 flex h-2 overflow-hidden rounded-full bg-border"
+        role="img"
+        aria-label={`AI 픽 승률 ${mine}%`}
+      >
+        <div className="h-full bg-data" style={{ width: `${mine}%` }} />
       </div>
 
-      <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-muted-foreground">
           확신도 <span className="tabular-nums">{toPercent(prediction.confidence)}%</span>
         </p>
         <AiReportDialog slug={slug} matchTitle={matchTitle} prediction={prediction} />
       </div>
-    </div>
+    </section>
   );
 }

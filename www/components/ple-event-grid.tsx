@@ -6,7 +6,7 @@ import {
   formatPleMonth,
   formatPleSchedule,
   getPleStatusBadge,
-  getPleThemeClass,
+  getPleAccentVar,
   isPleTbd,
   pickFeaturedPle,
   type PleEvent,
@@ -14,6 +14,12 @@ import {
   WWE_PLE_LISTED,
 } from "@/lib/wwe-ple";
 import { cn } from "@/lib/utils";
+
+/** 대회 고유색 왼쪽 띠 — 색 정체성이 없는 대회는 띠도 없다(새 색을 만들지 않는다). */
+function accentStyle(slug: string): { borderLeftColor: string } | undefined {
+  const accent = getPleAccentVar(slug);
+  return accent ? { borderLeftColor: `rgb(var(${accent}))` } : undefined;
+}
 
 type PleEventGridProps = {
   variant?: "compact" | "large";
@@ -83,10 +89,11 @@ export function PleEventGrid({
         <Link
           href={`${hrefPrefix}/${featuredPle.slug}`}
           onClick={onNavigate}
+          style={accentStyle(featuredPle.slug)}
           className={cn(
-            "ple-hero-card group relative mb-4 flex min-h-[10rem] w-full flex-col justify-end rounded-2xl border p-5 text-left sm:min-h-[12rem] sm:p-7",
-            "border-stone-300/60 dark:border-stone-700/60 bg-stone-50/60 dark:bg-stone-900/60",
-            getPleThemeClass(featuredPle.slug),
+            // 평평한 카드 + 대회색 왼쪽 띠 — PLE 목록 카드와 같은 문법이다(2026-12-28 통일).
+            "group relative mb-4 flex min-h-[10rem] w-full flex-col justify-end rounded-2xl border border-border bg-card p-5 text-left transition-colors hover:bg-card-2 sm:min-h-[12rem] sm:p-7",
+            getPleAccentVar(featuredPle.slug) && "border-l-4",
           )}
         >
           <span className="ple-hero-tag absolute left-5 top-5 sm:left-7 sm:top-7">
@@ -102,10 +109,10 @@ export function PleEventGrid({
           >
             {(badges[featuredPle.slug] ?? getPleStatusBadge(featuredPle)).label}
           </span>
-          <span className="font-sport text-4xl font-bold uppercase tracking-[-0.03em] text-stone-800 dark:text-white sm:text-5xl">
+          <span className="font-sport text-4xl uppercase text-foreground sm:text-5xl">
             {featuredPle.label}
           </span>
-          <span className="mt-2 block text-sm text-stone-600 dark:text-stone-300 sm:text-base">
+          <span className="mt-2 block text-sm text-muted-foreground sm:text-base">
             {formatPleSchedule(featuredPle)}
             <span className="ple-chevron" aria-hidden />
             {featuredPle.highlight}
@@ -123,7 +130,6 @@ export function PleEventGrid({
       >
         {gridEvents.map((ple) => {
           const tbd = isPleTbd(ple);
-          const themeClass = getPleThemeClass(ple.slug);
           const badge = badges[ple.slug] ?? getPleStatusBadge(ple);
 
           return (
@@ -134,12 +140,12 @@ export function PleEventGrid({
               <Link
                 href={`${hrefPrefix}/${ple.slug}`}
                 onClick={onNavigate}
+                style={tbd ? undefined : accentStyle(ple.slug)}
                 className={cn(
-                  "ple-card group relative flex h-full w-full min-w-0 flex-col rounded-xl border text-left",
-                  tbd
-                    ? "ple-card--tbd border-stone-300/80 dark:border-stone-800/80 bg-stone-100/40 dark:bg-stone-950/40"
-                    : "border-stone-300/60 dark:border-stone-700/60 bg-stone-50/55 dark:bg-stone-900/55",
-                  !tbd && themeClass,
+                  // 평평한 카드 + 대회색 왼쪽 띠 — PLE 목록 카드와 같은 문법이다(2026-12-28 통일).
+                  "group relative flex h-full w-full min-w-0 flex-col rounded-xl border border-border bg-card text-left transition-colors hover:bg-card-2",
+                  tbd && "opacity-70",
+                  !tbd && getPleAccentVar(ple.slug) && "border-l-4",
                   isLarge
                     ? "px-4 pb-3.5 pt-10 sm:px-4 sm:pb-4 sm:pt-11"
                     : "px-2.5 py-2 text-xs sm:px-3 sm:text-sm",
@@ -161,9 +167,7 @@ export function PleEventGrid({
                 <span
                   className={cn(
                     "block font-bold leading-tight tracking-tight",
-                    tbd
-                      ? "text-stone-400 dark:text-stone-600"
-                      : "text-stone-800 dark:text-stone-50",
+                    "text-foreground",
                     isLarge ? "font-sport text-xl sm:text-2xl" : "font-semibold",
                   )}
                 >
@@ -173,7 +177,7 @@ export function PleEventGrid({
                 <span
                   className={cn(
                     "mt-1.5 block leading-snug",
-                    tbd ? "text-xs text-stone-700" : "text-xs text-stone-500 sm:text-sm",
+                    "text-xs text-muted-foreground sm:text-sm",
                   )}
                 >
                   {formatPleSchedule(ple)}
@@ -181,10 +185,7 @@ export function PleEventGrid({
 
                 {isLarge && (
                   <span
-                    className={cn(
-                      "mt-2.5 block text-xs leading-snug",
-                      tbd ? "text-stone-800" : "text-stone-500",
-                    )}
+                    className={cn("mt-2.5 block text-xs leading-snug", "text-muted-foreground")}
                   >
                     {ple.highlight}
                   </span>

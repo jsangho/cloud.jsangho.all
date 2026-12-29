@@ -32,7 +32,7 @@ export function IntegrityBanner({
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         {/* 예전 제목은 `Evaluation Integrity`였다. 이 상자는 화면에서 **가장 먼저
             읽혀야 하는 블록**인데 제목부터 읽히지 않으면 그냥 넘어간다. */}
-        <h2 id="integrity-heading" className="font-sport text-base tracking-wide text-foreground">
+        <h2 id="integrity-heading" className="text-lg font-bold text-foreground sm:text-xl">
           이 숫자를 믿어도 되나
         </h2>
         {!integrity.generalizable && (

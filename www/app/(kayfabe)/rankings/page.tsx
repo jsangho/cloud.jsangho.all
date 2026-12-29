@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "@/context/auth-context";
 import { cn } from "@/lib/utils";
+import { PageHeader } from "@/components/page-header";
+import { SectionHeading } from "@/components/section-heading";
 import { WweArenaShell } from "@/components/wwe-arena-shell";
 import {
   nicknameColorClass,
@@ -183,21 +185,12 @@ export default function RankingsPage() {
 
   return (
     <WweArenaShell>
-      <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-10">
-        <header className="relative mb-8 text-center sm:mb-10">
-          <div
-            aria-hidden
-            className="hero-title-backdrop mx-auto"
-            style={{ height: "8rem", width: "min(100%, 22rem)" }}
-          />
-          <h1 className="font-kr-hero relative z-10 text-2xl text-stone-900 dark:text-white sm:text-3xl md:text-4xl">
-            순위표
-          </h1>
-          <p className="relative z-10 mx-auto mt-3 max-w-2xl text-sm font-medium leading-relaxed tracking-tight text-stone-600 dark:text-stone-400 sm:text-base">
-            닉네임 · 점수 · 예측 성공 확률(%) 기준으로 표시합니다.
-            <br className="hidden sm:inline" /> 로그인 후 예측한 회원만 집계됩니다.
-          </p>
-        </header>
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10">
+        <PageHeader
+          title="순위표"
+          description="닉네임 · 점수 · 예측 성공 확률(%) 기준으로 표시합니다. 로그인 후 예측한 회원만 집계됩니다."
+          className="mb-10"
+        />
 
         {!isReady || state.loading ? (
           <div className="flex items-center justify-center gap-2 py-16 text-sm text-muted-foreground">
@@ -205,7 +198,7 @@ export default function RankingsPage() {
             불러오는 중…
           </div>
         ) : state.unavailable ? (
-          <div className="rankings-panel rounded-2xl px-4 py-8 text-center text-sm text-muted-foreground sm:rounded-2xl">
+          <div className="border-y border-border py-8 text-center text-sm text-muted-foreground">
             순위를 불러오지 못했습니다. 백엔드가 실행 중인지 확인해 주세요.
           </div>
         ) : (
@@ -215,25 +208,22 @@ export default function RankingsPage() {
            * 페이지처럼 읽혔다. 표 · 참가자 수 · 내 순위 · 다음 행동을 한 카드에 세운다.
            * 행이나 숫자를 채워 넣지 않는다 — 몇 명인지를 그대로 적는다.
            */
-          <section className="rankings-panel ple-section-glow rounded-2xl p-4 sm:rounded-2xl sm:p-6">
-            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 sm:mb-5">
-              <p className="font-sport text-sm font-semibold tracking-[-0.04em] text-stone-500 dark:text-stone-400">
-                <span className="text-stone-900 dark:text-white">TOP</span> 20
-              </p>
-              {/* 20명을 못 채웠으면 응답 행 수가 곧 전체 참가자 수다. */}
-              {state.rows.length > 0 && state.rows.length < RANKINGS_LIMIT && (
-                <p className="text-xs text-muted-foreground">
-                  아직 순위에 오른 참가자가{" "}
-                  <span className="font-semibold tabular-nums text-foreground">
-                    {state.rows.length}
-                  </span>
-                  명입니다.
-                </p>
-              )}
-            </div>
+          // 상자 없이 잉크 선으로 연다 — 모든 화면의 구역 문법이다(2026-12-28 통일).
+          <section aria-labelledby="rankings-top" className="lg:max-w-3xl">
+            <SectionHeading
+              id="rankings-top"
+              title="TOP 20"
+              className="mb-4"
+              // 20명을 못 채웠으면 응답 행 수가 곧 전체 참가자 수다.
+              note={
+                state.rows.length > 0 && state.rows.length < RANKINGS_LIMIT
+                  ? `아직 순위에 오른 참가자가 ${state.rows.length}명입니다.`
+                  : undefined
+              }
+            />
 
             {state.rows.length === 0 ? (
-              <p className="rounded-xl border border-dashed border-stone-300/45 dark:border-stone-700/45 bg-stone-100/30 dark:bg-stone-950/30 px-4 py-8 text-center text-sm text-stone-500 dark:text-stone-400">
+              <p className="py-8 text-center text-sm text-muted-foreground">
                 아직 순위에 올라온 유저가 없습니다. PLE에서 예측하고 결과가 확정되면 표시됩니다.
               </p>
             ) : (
@@ -248,7 +238,7 @@ export default function RankingsPage() {
               </div>
             )}
 
-            <div className="mt-5 flex flex-col gap-3 border-t border-stone-200/50 pt-4 dark:border-stone-700/50 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-5 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-muted-foreground">
                 {!user ? (
                   <>

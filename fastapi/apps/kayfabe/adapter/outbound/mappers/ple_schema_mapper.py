@@ -218,6 +218,7 @@ def ai_stats_to_schema(dto: PleAiStatsResponse) -> PleAiStatsSchema:
                 aiPickName=r.ai_pick_name,
                 winnerName=r.winner_name,
                 correct=r.correct,
+                winProbability=r.win_probability,
             )
             for r in dto.recent
         ],

@@ -57,6 +57,9 @@ async function fetchRosterCount(): Promise<number | null> {
 export type KayfabeKpi = {
   events: number;
   matches: number;
+  /** 서버 `status`가 `finished`인 대회 수와 그 대회들의 경기 수 — 날짜로 짐작하지 않는다. */
+  finishedEvents: number;
+  finishedMatches: number;
   wrestlers: number | null;
 };
 
@@ -69,9 +72,12 @@ export type KayfabeKpi = {
 export async function fetchKayfabeKpi(): Promise<KayfabeKpi | null> {
   const [events, wrestlers] = await Promise.all([fetchPleEvents(), fetchRosterCount()]);
   if (events.length === 0) return null;
+  const finished = events.filter((e) => e.status === "finished");
   return {
     events: events.length,
     matches: events.reduce((sum, e) => sum + (e.matchCount ?? 0), 0),
+    finishedEvents: finished.length,
+    finishedMatches: finished.reduce((sum, e) => sum + (e.matchCount ?? 0), 0),
     wrestlers,
   };
 }

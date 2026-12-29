@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
  */
 export function MatchCompactList({ matches }: { matches: readonly DataCenterMatch[] }) {
   return (
-    <ul className="divide-y divide-border rounded-xl border border-border bg-card">
+    <ul className="divide-y divide-border border-y border-border">
       {matches.map((match) => (
         <li key={`${match.eventSlug}-${match.matchKey}`}>
           <MatchCompactRow match={match} />
@@ -36,7 +36,7 @@ function MatchCompactRow({ match }: { match: DataCenterMatch }) {
   const finished = match.status === "finished";
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 px-4 py-2 md:py-2.5 md:grid-cols-[9.5rem_minmax(0,1fr)_minmax(0,1.3fr)_auto] md:items-center">
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 py-2 md:py-2.5 md:grid-cols-[9.5rem_minmax(0,1fr)_minmax(0,1.3fr)_auto] md:items-center">
       {/* 대회 · 연월 */}
       <div className="flex min-w-0 items-baseline gap-2">
         <Link

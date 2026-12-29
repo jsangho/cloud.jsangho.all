@@ -119,8 +119,11 @@ function Readiness({ data }: { data: AiLabReadiness }) {
             : "다가오는 대회가 없습니다."}
         </p>
       ) : (
-        <section aria-labelledby="events-heading" className="flex flex-col gap-3">
-          <h2 id="events-heading" className="font-sport text-base tracking-wide text-foreground">
+        <section
+          aria-labelledby="events-heading"
+          className="flex flex-col gap-3 border-t-2 border-foreground pt-3"
+        >
+          <h2 id="events-heading" className="text-lg font-bold text-foreground sm:text-xl">
             다가오는 대회
           </h2>
           <ul className="flex flex-col gap-2">
@@ -149,11 +152,8 @@ function Readiness({ data }: { data: AiLabReadiness }) {
  */
 function Legend({ rules }: { rules: RuleDefinition[] }) {
   return (
-    <section
-      aria-labelledby="legend-heading"
-      className="rounded-xl border border-border bg-card px-4 py-4 sm:px-5"
-    >
-      <h2 id="legend-heading" className="font-sport text-base tracking-wide text-foreground">
+    <section aria-labelledby="legend-heading" className="border-t-2 border-foreground pt-3">
+      <h2 id="legend-heading" className="text-lg font-bold text-foreground sm:text-xl">
         미리 볼 수 있는 경우
       </h2>
       <ul className="mt-3 flex flex-col gap-2.5">
@@ -186,11 +186,8 @@ function Legend({ rules }: { rules: RuleDefinition[] }) {
  */
 function CorpusCard({ corpus }: { corpus: AiLabReadiness["corpus"] }) {
   return (
-    <section
-      aria-labelledby="corpus-heading"
-      className="rounded-xl border border-border bg-card px-4 py-4 sm:px-5"
-    >
-      <h2 id="corpus-heading" className="font-sport text-base tracking-wide text-foreground">
+    <section aria-labelledby="corpus-heading" className="border-t-2 border-foreground pt-3">
+      <h2 id="corpus-heading" className="text-lg font-bold text-foreground sm:text-xl">
         대회와 상관없는 문제
       </h2>
       <dl className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -241,7 +238,7 @@ function eventStatusLabel(status: string): string {
 
 function EventCard({ event }: { event: ReadinessEvent }) {
   return (
-    <li className="rounded-xl border border-border bg-card px-4 py-3.5 sm:px-5">
+    <li className="border-b border-border pb-3.5">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1.5">
         <div className="min-w-0">
           <p className="truncate text-sm font-medium text-foreground">{event.label}</p>

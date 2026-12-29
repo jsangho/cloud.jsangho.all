@@ -107,10 +107,12 @@ export default function CareerPage() {
 
   return (
     <WweArenaShell>
-      <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:py-10">
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10 *:max-w-2xl">
         <header className="mb-6">
-          <h1 className="font-sport text-2xl text-foreground sm:text-3xl">선수 키우기</h1>
-          <p className="mt-2 rounded-xl border border-dashed border-border px-3 py-2 text-xs leading-relaxed text-muted-foreground">
+          <h1 className="font-sport text-4xl leading-none text-foreground sm:text-5xl">
+            선수 키우기
+          </h1>
+          <p className="mt-3 border-l-2 border-border pl-3 text-xs leading-relaxed text-muted-foreground">
             NXT에서 시작해 월드 챔피언을 거쳐 <strong className="text-foreground">은퇴</strong>까지
             한 시즌(주차 수는 서버가 정합니다). 월챔은 끝이 아니라 중간 목표이고, 점수는{" "}
             <strong className="text-foreground">역대 재위 수</strong>입니다. 인기도가 승률·승격·도전

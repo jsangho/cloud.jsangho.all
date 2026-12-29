@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SectionHeading } from "@/components/section-heading";
 import { AiLabShell } from "@/components/ai-lab/ai-lab-shell";
 import { IntegrityBanner } from "@/components/ai-lab/integrity-banner";
 import { SynthesisVersion } from "@/components/ai-lab/synthesis-version";
@@ -67,7 +68,7 @@ function Overview({ data }: { data: AiLabOverview }) {
   const { predictions: p, integrity, system, agents, recent } = data;
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-12">
       <IntegrityBanner integrity={integrity} totals={p} />
 
       <section>
@@ -108,7 +109,7 @@ function Overview({ data }: { data: AiLabOverview }) {
 
       <section>
         <SectionTitle>지금 무엇이 돌고 있나</SectionTitle>
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col divide-y divide-border border-y border-border">
           {system.map((item) => (
             <SystemRow key={item.key} item={item} />
           ))}
@@ -123,13 +124,11 @@ function Overview({ data }: { data: AiLabOverview }) {
       <section>
         <SectionTitle>누가 의견을 냈나</SectionTitle>
         {agents.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-border bg-card/50 px-4 py-6 text-center text-sm text-muted-foreground">
-            아직 의견을 낸 분석기가 없습니다.
-          </p>
+          <p className="py-4 text-sm text-muted-foreground">아직 의견을 낸 분석기가 없습니다.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             {agents.map((agent) => (
-              <div key={agent.agent} className="rounded-xl border border-border bg-card px-4 py-3">
+              <div key={agent.agent} className="border-t border-border pt-3">
                 <p className="font-sport text-base text-data">{agentLabel(agent.agent)}</p>
                 <p className="mt-1 text-2xl font-bold tabular-nums text-foreground">
                   {agent.withPick}
@@ -151,15 +150,13 @@ function Overview({ data }: { data: AiLabOverview }) {
       <section>
         <SectionTitle>최근 예측</SectionTitle>
         {recent.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-border bg-card/50 px-4 py-6 text-center text-sm text-muted-foreground">
-            저장된 예측이 없습니다.
-          </p>
+          <p className="py-4 text-sm text-muted-foreground">저장된 예측이 없습니다.</p>
         ) : (
-          <ul className="flex flex-col gap-2">
+          <ul className="flex flex-col divide-y divide-border border-y border-border">
             {recent.map((row) => (
               <li
                 key={`${row.eventSlug}-${row.matchKey}`}
-                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl border border-border bg-card px-4 py-3"
+                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3"
               >
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-foreground">{row.pickName}</p>
@@ -194,7 +191,7 @@ const STATE_STYLE: Record<SystemState, { dot: string; text: string; label: strin
 function SystemRow({ item }: { item: SystemComponent }) {
   const style = STATE_STYLE[item.state] ?? STATE_STYLE.unknown;
   return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-border bg-card px-4 py-3">
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3">
       <span className="flex shrink-0 items-center gap-2">
         <span aria-hidden className={cn("h-2 w-2 rounded-full", style.dot)} />
         <span className="text-sm font-medium text-foreground">{item.label}</span>
@@ -254,6 +251,7 @@ function ResultBadge({
   );
 }
 
+/** 구역 제목 — 모든 화면과 같은 잉크 선 문법이다(2026-12-28 통일). */
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-3 font-sport text-base tracking-wide text-foreground">{children}</h2>;
+  return <SectionHeading title={children} className="mb-4" />;
 }

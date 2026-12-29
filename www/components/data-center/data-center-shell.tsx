@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { PageHeader, PageTabs } from "@/components/page-header";
 import { WweArenaShell } from "@/components/wwe-arena-shell";
 import { cn } from "@/lib/utils";
 
@@ -52,53 +52,18 @@ export function DataCenterShell({
   return (
     <WweArenaShell>
       <div className="mx-auto w-full max-w-6xl min-w-0 px-4 py-8 sm:py-10">
-        <header className="mb-5">
-          {/* 예전 이 자리는 파란 `DATA CENTER` eyebrow였다. 모든 화면에 같은 영어
-              대문자가 서 있어 "여기가 기계 쪽 화면"이라는 인상을 먼저 줬다.
-              돌아갈 곳이 있는 화면에서만 상위 링크를 세운다. */}
-          {!isRoot && (
-            <Link
-              href={ROOT_HREF}
-              className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              <span aria-hidden>←</span>
-              {ROOT_LABEL}
-            </Link>
-          )}
-          <h1 className={cn("font-sport text-3xl text-foreground sm:text-4xl", !isRoot && "mt-2")}>
-            {title}
-          </h1>
-          {description && (
-            <p className="mt-2 max-w-2xl text-sm text-muted-foreground sm:text-base">
-              {description}
-            </p>
-          )}
-        </header>
-
-        {/* 탭 — 모바일에서는 가로로 스크롤한다(줄바꿈보다 자리를 덜 먹는다). */}
-        <nav aria-label="데이터 센터 메뉴" className="-mx-4 mb-6 overflow-x-auto px-4 pb-1">
-          <ul className="flex min-w-max items-center gap-1.5">
-            {DATA_CENTER_TABS.map((tab) => {
-              const active = isActive(pathname, tab.href);
-              return (
-                <li key={tab.href}>
-                  <Link
-                    href={tab.href}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "inline-flex h-8 items-center rounded-lg border px-3 text-sm font-medium transition-colors",
-                      active
-                        ? "border-data-500/50 bg-data-surface text-data"
-                        : "border-border bg-card text-muted-foreground hover:bg-card-2 hover:text-foreground",
-                    )}
-                  >
-                    {tab.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        <PageHeader
+          title={title}
+          description={description}
+          back={isRoot ? undefined : { href: ROOT_HREF, label: ROOT_LABEL }}
+          className="mb-4"
+        />
+        <PageTabs
+          tabs={DATA_CENTER_TABS}
+          isActive={(href) => isActive(pathname, href)}
+          label="데이터 센터 메뉴"
+          className="mb-8"
+        />
 
         {children}
       </div>
@@ -119,10 +84,11 @@ export function StatTile({
   tone?: "default" | "data" | "gold";
 }) {
   return (
-    <div className="flex flex-col justify-center rounded-xl border border-border bg-card px-4 py-3 sm:px-5 sm:py-4">
+    // 상자 없이 위에 가는 선 하나 — 홈 KPI 점수판과 같은 문법이다(2026-12-28 통일).
+    <div className="flex flex-col justify-start border-t border-border pt-3 pb-1">
       <p
         className={cn(
-          "text-2xl font-bold tabular-nums sm:text-3xl",
+          "text-3xl font-bold tabular-nums sm:text-4xl",
           tone === "data" && "text-data",
           tone === "gold" && "text-brand-link",
           tone === "default" && "text-foreground",
@@ -155,7 +121,7 @@ export function LoadingBlock({ rows = 3 }: { rows?: number }) {
   return (
     <div className="flex flex-col gap-3" aria-hidden>
       {Array.from({ length: rows }, (_, i) => (
-        <div key={i} className="h-16 animate-pulse rounded-xl border border-border bg-card" />
+        <div key={i} className="h-16 animate-pulse rounded-lg bg-surface-2" />
       ))}
     </div>
   );

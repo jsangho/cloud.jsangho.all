@@ -1,5 +1,7 @@
 "use client";
 
+import { PageHeader } from "@/components/page-header";
+import { SectionHeading } from "@/components/section-heading";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -93,37 +95,30 @@ export default function MyInfoPage() {
   const { statsLoading, stats, statsUnavailable } = statsState;
 
   return (
-    <main className="mx-auto max-w-lg px-4 py-10">
-      <div className="rounded-2xl border border-stone-300/70 dark:border-stone-700/70 bg-stone-50/80 dark:bg-stone-950/58 p-6 backdrop-blur-xl sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-stone-500">KayFabe</p>
-        <h1 className="mt-3 text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-50">
-          내 정보
-        </h1>
-        <dl className="mt-8 space-y-4 text-sm">
+    <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10">
+      <div className="max-w-2xl">
+        <PageHeader title="내 정보" className="mb-6" />
+        <dl className="divide-y divide-border border-y border-border text-sm">
           <InfoRow label="닉네임" value={user.nickname} />
           <InfoRow label="이메일" value={user.email ?? "미제공"} />
           <InfoRow label="역할" value={user.role} />
           <InfoRow label="로그인 방식" value={oauthProviderLabel(user.oauthProvider)} />
         </dl>
 
-        <section className="mt-6 border-t border-stone-200/70 dark:border-stone-700/70 pt-6">
-          <h2 className="text-sm font-bold tracking-tight text-stone-700 dark:text-stone-200">
-            PLE 승부예측
-          </h2>
-          <p className="mt-1 text-xs text-stone-500">
-            결과가 확정된 경기만 점수·성공률에 반영됩니다.
-          </p>
+        <section className="mt-12" aria-labelledby="my-ple-stats">
+          <SectionHeading
+            id="my-ple-stats"
+            title="PLE 승부예측"
+            note="결과가 확정된 경기만 점수·성공률에 반영됩니다."
+          />
           {statsLoading ? (
             <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3" aria-hidden>
               {[0, 1, 2].map((i) => (
-                <div
-                  key={i}
-                  className="h-[5.5rem] animate-pulse rounded-xl border border-stone-200/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70"
-                />
+                <div key={i} className="h-[5.5rem] animate-pulse rounded-lg bg-surface-2" />
               ))}
             </div>
           ) : statsUnavailable ? (
-            <p className="mt-4 text-sm text-stone-500">
+            <p className="mt-4 text-sm text-muted-foreground">
               순위 정보를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.
             </p>
           ) : stats ? (
@@ -140,23 +135,23 @@ export default function MyInfoPage() {
               </div>
               {/* 내비의 P(상점 잔액)와 숫자가 다른 이유를 화면에서 설명한다 —
                   잔액은 적중 배점에 지급·환급을 더하고 지출을 뺀 값이다. */}
-              <p className="mt-3 text-xs text-stone-500">
+              <p className="mt-3 text-xs text-muted-foreground">
                 상단 내비의 P는 상점에서 쓰는 잔액입니다. 적중 배점에 지급·환급을 더하고 지출을 뺀
                 값이라 위 숫자와 다릅니다.
               </p>
             </>
           ) : (
-            <p className="mt-4 rounded-2xl border border-dashed border-stone-300/60 dark:border-stone-600/60 bg-stone-100/40 dark:bg-stone-900/40 px-4 py-3 text-sm text-stone-500 dark:text-stone-400">
+            <p className="mt-4 text-sm text-muted-foreground">
               아직 채점된 예측이 없습니다. PLE 페이지에서 예측하고 결과가 나오면 점수가 쌓입니다.
             </p>
           )}
         </section>
 
         <div className="mt-8 flex flex-col gap-2 sm:flex-row">
-          <Button variant="outline" asChild className="flex-1 border-stone-600/70">
+          <Button variant="outline" asChild className="flex-1 rounded-full">
             <Link href="/rankings">순위표 보기</Link>
           </Button>
-          <Button variant="outline" asChild className="flex-1 border-stone-600/70">
+          <Button variant="outline" asChild className="flex-1 rounded-full">
             <Link href="/">홈으로 돌아가기</Link>
           </Button>
         </div>
@@ -167,9 +162,9 @@ export default function MyInfoPage() {
 
 function InfoRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-stone-200/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-4 py-3">
-      <dt className="text-stone-500">{label}</dt>
-      <dd className="mt-1 font-medium text-stone-800 dark:text-stone-100">{value}</dd>
+    <div className="flex items-baseline justify-between gap-4 py-3">
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="font-medium text-foreground">{value}</dd>
     </div>
   );
 }
@@ -196,29 +191,26 @@ function StatTile({
   accent?: boolean;
 }) {
   return (
-    <div className="flex flex-col justify-center rounded-xl border border-stone-200/80 dark:border-stone-700/80 bg-stone-100/70 dark:bg-stone-900/70 px-3 py-3 sm:px-4">
+    <div className="flex flex-col justify-start border-t border-border pt-3">
       <p
         className={
           accent
             ? "text-2xl font-bold tabular-nums text-brand-600 dark:text-brand-300/90 sm:text-3xl"
-            : "text-2xl font-bold tabular-nums text-stone-900 dark:text-stone-50 sm:text-3xl"
+            : "text-2xl font-bold tabular-nums text-foreground sm:text-3xl"
         }
       >
         {value}
       </p>
-      <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-stone-500">{label}</p>
+      <p className="mt-1 text-xs font-medium text-muted-foreground">{label}</p>
       {meter != null && (
-        <div
-          className="mt-2 h-1.5 w-full overflow-hidden rounded-sm bg-stone-200 dark:bg-stone-800"
-          aria-hidden
-        >
+        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-sm bg-surface-2" aria-hidden>
           <div
             className="h-full rounded-sm bg-chart-win"
             style={{ width: `${Math.round(clamp01(meter) * 100)}%` }}
           />
         </div>
       )}
-      {note && <p className="mt-1 text-xs text-stone-500">{note}</p>}
+      {note && <p className="mt-1 text-xs text-muted-foreground">{note}</p>}
     </div>
   );
 }
