@@ -10,6 +10,8 @@
 ## 0. 자유 사진이 없는 선수는 wwe.com 프로필 사진을 핫링크한다 (2026-12-29 사용자 결정)
 
 자유 사진을 끝내 못 구한 34명 **전원**은 WWE 공식 사진을 보여 준다(30명은 wwe.com 프로필, 4명은 아래 수동 지정).
+
+**2026-12-29 추가 — 기록 목록(162명)에만 있고 명부에 없던 7명.** Angelo Dawkins·Brock Lesnar·Montez Ford 는 위키백과 자유 사진(Montez Ford 는 무대 사진이 아니라 정장 사진), Cutler James·Kale Dixon·NARAKU·Skylar Raye 는 wwe.com 프로필이다. 기록 목록 162명 전원에 사진이 있다.
 **파일을 받아 올리지 않는다** — 주소만 `www/lib/wrestler-photos-wwe.json` 에 두고 화면이
 wwe.com 서버의 이미지를 그대로 부른다(`referrerPolicy="no-referrer"`). 출처 줄은 「사진: WWE.com」,
 이름은 선수의 wwe.com 프로필로 간다. 생성: `scripts/fetch_wwe_profile_photos.py`.

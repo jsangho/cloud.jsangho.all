@@ -14,6 +14,8 @@ import {
 import { getPleMatches } from "@/lib/wwe-ple-matches";
 import { isPleListed } from "@/lib/wwe-ple";
 import { SectionHeading } from "@/components/section-heading";
+import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
+import { wrestlerPhoto } from "@/lib/wrestler-photos";
 
 /**
  * 홈 상단 오른쪽의 AI 예측 (KAYFABE 2.0 §2·§5).
@@ -136,6 +138,13 @@ export function AiPredictionCard({ className }: { className?: string }) {
   const mine = toPercent(prediction.winProbability);
   const other = opponentShare(slug, prediction);
   const fallback = isBookmakerFallback(prediction);
+  // 두 선수가 사진으로 마주 선다 — 사진이 없는 쪽(팀 이름 등)은 빈 원으로 자리만 지킨다.
+  const pickPhoto = wrestlerPhoto(prediction.pickName);
+  const otherPhoto = other ? wrestlerPhoto(other.name) : null;
+  const credited = [
+    ...(pickPhoto ? [{ name: prediction.pickName, photo: pickPhoto }] : []),
+    ...(other && otherPhoto ? [{ name: other.name, photo: otherPhoto }] : []),
+  ];
 
   return (
     <section className={className} aria-labelledby="home-ai-pick-title">
@@ -158,6 +167,10 @@ export function AiPredictionCard({ className }: { className?: string }) {
       {other ? (
         <div className="mt-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-3">
           <div className="min-w-0">
+            <WrestlerAvatar
+              photo={pickPhoto}
+              className="mb-3 size-20 ring-2 ring-data ring-offset-2 ring-offset-card sm:size-24"
+            />
             <p className="text-xs font-semibold text-data">AI 픽</p>
             <p className="mt-1 truncate font-sport text-2xl leading-tight text-foreground sm:text-3xl">
               {prediction.pickName}
@@ -165,8 +178,16 @@ export function AiPredictionCard({ className }: { className?: string }) {
             <p className="mt-1 text-4xl font-bold tabular-nums text-data">{mine}%</p>
           </div>
           <p className="pb-3 font-sport text-lg text-muted-foreground">VS</p>
-          <div className="min-w-0 text-right">
-            <p className="truncate font-sport text-2xl leading-tight text-muted-foreground sm:text-3xl">
+          <div className="flex min-w-0 flex-col items-end text-right">
+            <WrestlerAvatar
+              photo={otherPhoto}
+              className="mb-3 size-20 opacity-80 grayscale sm:size-24"
+            />
+            {/* 「AI 픽」 줄과 높이를 맞춘다 — 이름이 같은 선에 서야 마주 본다. */}
+            <p aria-hidden className="text-xs">
+              &nbsp;
+            </p>
+            <p className="max-w-full truncate font-sport text-2xl leading-tight text-muted-foreground sm:text-3xl">
               {other.name}
             </p>
             <p className="mt-1 text-4xl font-bold tabular-nums text-muted-foreground">
@@ -176,6 +197,12 @@ export function AiPredictionCard({ className }: { className?: string }) {
         </div>
       ) : (
         <div className="mt-5">
+          {pickPhoto && (
+            <WrestlerAvatar
+              photo={pickPhoto}
+              className="mb-3 size-20 ring-2 ring-data ring-offset-2 ring-offset-card sm:size-24"
+            />
+          )}
           <p className="text-xs font-semibold text-data">AI 픽</p>
           <div className="mt-1 flex items-baseline justify-between gap-3">
             <p className="min-w-0 truncate font-sport text-2xl text-foreground sm:text-3xl">
@@ -204,6 +231,7 @@ export function AiPredictionCard({ className }: { className?: string }) {
         </p>
         <AiReportDialog slug={slug} matchTitle={matchTitle} prediction={prediction} />
       </div>
+      {credited.length > 0 && <PhotoCredits items={credited} className="mt-3 leading-relaxed" />}
     </section>
   );
 }

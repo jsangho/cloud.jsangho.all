@@ -156,9 +156,10 @@ function CompetitorProfileHeader({
 
   return (
     <section>
-      <div className="flex items-center gap-5">
-        {photo && <WrestlerAvatar photo={photo} className="size-24 sm:size-28" />}
-        <div className="min-w-0">
+      {/* 사진이 이 화면의 얼굴이다 — 크게 세운다(2026-12-29 사용자). 좁은 화면에선 위아래로. */}
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:gap-8">
+        {photo && <WrestlerAvatar photo={photo} className="size-40 sm:size-56" />}
+        <div className="min-w-0 sm:pb-2">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="font-sport text-5xl leading-none text-foreground sm:text-6xl">
               {info.ringName}

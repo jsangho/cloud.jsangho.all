@@ -34,6 +34,13 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
   },
+  "Angelo Dawkins": {
+    "src": "/wrestlers/angelo-dawkins.webp",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Angelo_Dawkins%2C_WrestleMania_XL.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
   "Arianna Grace": {
     "src": "/wrestlers/arianna-grace.webp",
     "filePage": "https://commons.wikimedia.org/wiki/File:Arianna_Grace_Dec_25.jpg",
@@ -131,6 +138,13 @@
     "artist": "Miguel Discart",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  "Brock Lesnar": {
+    "src": "/wrestlers/brock-lesnar.webp",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Brock_Lesnar_At_SummerSlam_2023_%28cropped%29.jpg",
+    "artist": "Diego Serrano",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
   },
   "Bron Breakker": {
     "src": "/wrestlers/bron-breakker.webp",
@@ -551,6 +565,13 @@
     "artist": "Diego Serrano",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "Montez Ford": {
+    "src": "/wrestlers/montez-ford.webp",
+    "filePage": "https://commons.wikimedia.org/wiki/File:Montez_Ford_Army_250_Celebration_%28headshot%29.jpg",
+    "artist": "Sgt. Austin Robertson",
+    "license": "Public domain",
+    "licenseUrl": null
   },
   "Myles Borne": {
     "src": "/wrestlers/myles-borne.webp",
