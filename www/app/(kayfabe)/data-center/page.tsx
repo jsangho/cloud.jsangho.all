@@ -1,5 +1,8 @@
 "use client";
 
+import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
+import { wrestlerPhoto } from "@/lib/wrestler-photos";
+import { beltImage } from "@/lib/wwe-assets";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SectionHeading } from "@/components/section-heading";
@@ -39,12 +42,24 @@ import {
  */
 type TitleRankRow = {
   key: string;
-  /** 선수는 기록 페이지로 보낸다. 벨트는 갈 곳이 없어 `undefined`다. */
+  /** 선수는 기록 페이지로, 벨트는 벨트 기록 페이지로 보낸다. */
   href?: string;
   name: string;
+  /** 이름 앞에 세울 그림 — 선수 사진 또는 벨트 사진. */
+  visual?: "wrestler" | "belt";
   value: string;
   note?: string | null;
 };
+
+/** 목록용 작은 벨트 사진. 사진 없는 벨트는 같은 폭의 빈 자리로 줄을 맞춘다. */
+function BeltThumb({ beltName }: { beltName: string }) {
+  const src = beltImage(beltName);
+  if (!src) return <span aria-hidden className="h-6 w-12 shrink-0" />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- 정적 벨트 사진, images.unoptimized 설정
+    <img src={src} alt="" aria-hidden className="h-6 w-12 shrink-0 object-contain" />
+  );
+}
 
 /**
  * 타이틀 기록의 순위 목록.
@@ -67,6 +82,10 @@ function TitleRankList({ title, rows }: { title: string; rows: TitleRankRow[] })
               <span className="w-5 shrink-0 text-sm font-bold tabular-nums text-muted-foreground">
                 {index + 1}
               </span>
+              {row.visual === "wrestler" && (
+                <WrestlerAvatar photo={wrestlerPhoto(row.name)} className="size-8" />
+              )}
+              {row.visual === "belt" && <BeltThumb beltName={row.name} />}
               <span className="min-w-0 flex-1 truncate text-sm text-foreground">{row.name}</span>
               {row.note && (
                 <span className="hidden shrink-0 text-xs text-muted-foreground sm:inline">
@@ -202,6 +221,7 @@ export default function DataCenterPage() {
                       key: h.name,
                       href: `/records/${encodeURIComponent(h.name)}`,
                       name: h.name,
+                      visual: "wrestler",
                       value: `${h.reigns}회`,
                       note: `벨트 ${h.belts}개`,
                     }))}
@@ -210,7 +230,9 @@ export default function DataCenterPage() {
                     title="가장 많이 주인이 바뀐 벨트"
                     rows={titles.belts.slice(0, 5).map((b) => ({
                       key: b.beltName,
+                      href: `/data-center/championships/${encodeURIComponent(b.beltName)}`,
                       name: b.beltName,
+                      visual: "belt",
                       value: `${b.reigns}회`,
                       note: b.topHolder ? `최다 ${b.topHolder} ${b.topHolderReigns}회` : null,
                     }))}
@@ -279,6 +301,7 @@ export default function DataCenterPage() {
                         <span className="w-5 shrink-0 text-sm font-bold tabular-nums text-muted-foreground">
                           {index + 1}
                         </span>
+                        <WrestlerAvatar photo={wrestlerPhoto(row.name)} className="size-8" />
                         <span className="min-w-0 flex-1 truncate text-sm text-foreground">
                           {row.name}
                         </span>
@@ -338,6 +361,19 @@ export default function DataCenterPage() {
               </ul>
             )}
           </section>
+
+          <PhotoCredits
+            items={[
+              ...new Set([
+                ...(titles?.topHolders.slice(0, 5).map((h) => h.name) ?? []),
+                ...(analytics?.topWinRates.slice(0, 6).map((r) => r.name) ?? []),
+              ]),
+            ].flatMap((name) => {
+              const photo = wrestlerPhoto(name);
+              return photo ? [{ name, photo }] : [];
+            })}
+            className="leading-relaxed"
+          />
 
           <section aria-labelledby="charts-link">
             <SectionHeading id="charts-link" title="그림으로 보고 싶다면" />

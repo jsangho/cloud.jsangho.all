@@ -11,6 +11,24 @@ import {
 import { fetchChampionshipStats, type ChampionshipStats } from "@/lib/data-center-api";
 import { fetchChampionshipBoard } from "@/lib/championship-api";
 import type { ChampionshipBoard } from "@/lib/championship-api";
+import { BrandMark } from "@/components/wwe-logos";
+import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
+import { wrestlerPhoto } from "@/lib/wrestler-photos";
+import { beltImage } from "@/lib/wwe-assets";
+
+function beltHref(beltName: string): string {
+  return `/data-center/championships/${encodeURIComponent(beltName)}`;
+}
+
+/** 목록용 작은 벨트 사진. 사진이 없는 벨트는 같은 폭의 빈 자리로 줄을 맞춘다. */
+function BeltThumb({ beltName, className }: { beltName: string; className?: string }) {
+  const src = beltImage(beltName);
+  if (!src) return <span aria-hidden className={`shrink-0 ${className ?? ""}`} />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- 정적 벨트 사진, images.unoptimized 설정
+    <img src={src} alt="" aria-hidden className={`shrink-0 object-contain ${className ?? ""}`} />
+  );
+}
 
 /**
  * 챔피언십 (Phase 2 §9).
@@ -39,6 +57,17 @@ export default function DataCenterChampionshipsPage() {
       cancelled = true;
     };
   }, []);
+
+  const shown = [
+    ...new Set([
+      ...(board?.brands.flatMap((b) => b.titles.flatMap((t) => t.champions)) ?? []),
+      ...(stats?.topHolders.map((h) => h.name) ?? []),
+    ]),
+  ];
+  const credited = shown.flatMap((name) => {
+    const photo = wrestlerPhoto(name);
+    return photo ? [{ name, photo }] : [];
+  });
 
   return (
     <DataCenterShell
@@ -85,15 +114,31 @@ export default function DataCenterChampionshipsPage() {
               <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                 {board.brands.map((brand) => (
                   <div key={brand.id} className="rounded-xl border border-border bg-card p-4">
-                    <p className="font-sport text-base text-foreground">{brand.label}</p>
+                    <div className="flex items-center gap-3">
+                      <BrandMark brand={brand.id === "global" ? null : brand.id} className="h-6" />
+                      <p className="font-sport text-base text-foreground">{brand.label}</p>
+                    </div>
                     <ul className="mt-2 flex flex-col gap-2">
                       {brand.titles.map((title) => (
                         <li
                           key={`${brand.id}-${title.beltName}`}
-                          className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 border-t border-border pt-2 first:border-0 first:pt-0"
+                          className="flex flex-wrap items-center gap-x-2 gap-y-0.5 border-t border-border pt-2 first:border-0 first:pt-0"
                         >
-                          <span className="min-w-0 flex-1 text-xs text-muted-foreground">
+                          <BeltThumb beltName={title.beltName} className="h-6 w-12" />
+                          <Link
+                            href={beltHref(title.beltName)}
+                            className="min-w-0 flex-1 text-xs text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                          >
                             {title.beltName}
+                          </Link>
+                          <span className="flex -space-x-2">
+                            {title.champions.map((name) => (
+                              <WrestlerAvatar
+                                key={name}
+                                photo={wrestlerPhoto(name)}
+                                className="size-7 ring-2 ring-card"
+                              />
+                            ))}
                           </span>
                           <span className="text-sm text-brand-link">
                             {title.champions.length === 0 && (
@@ -144,6 +189,7 @@ export default function DataCenterChampionshipsPage() {
                         <span className="w-5 shrink-0 text-sm font-bold tabular-nums text-muted-foreground">
                           {index + 1}
                         </span>
+                        <WrestlerAvatar photo={wrestlerPhoto(holder.name)} className="size-9" />
                         <span className="min-w-0 flex-1 truncate text-sm text-foreground">
                           {holder.name}
                         </span>
@@ -183,17 +229,22 @@ export default function DataCenterChampionshipsPage() {
                       {stats.belts.map((belt) => (
                         <tr key={belt.beltName} className="border-t border-border bg-card">
                           <td className="px-4 py-2">
-                            <Link
-                              href={`/data-center/championships/${encodeURIComponent(belt.beltName)}`}
-                              className="text-brand-link underline-offset-4 hover:underline"
-                            >
-                              {belt.beltName}
-                            </Link>
-                            {belt.formerNames.length > 0 && (
-                              <span className="ml-2 text-xs text-muted-foreground">
-                                옛 이름 {belt.formerNames.join(" · ")} 포함
+                            <span className="flex items-center gap-3">
+                              <BeltThumb beltName={belt.beltName} className="h-7 w-14" />
+                              <span>
+                                <Link
+                                  href={beltHref(belt.beltName)}
+                                  className="text-brand-link underline-offset-4 hover:underline"
+                                >
+                                  {belt.beltName}
+                                </Link>
+                                {belt.formerNames.length > 0 && (
+                                  <span className="ml-2 text-xs text-muted-foreground">
+                                    옛 이름 {belt.formerNames.join(" · ")} 포함
+                                  </span>
+                                )}
                               </span>
-                            )}
+                            </span>
                           </td>
                           <td className="px-4 py-2 text-right tabular-nums text-foreground">
                             {belt.reigns > 0 ? belt.reigns : "—"}
@@ -221,6 +272,7 @@ export default function DataCenterChampionshipsPage() {
                     </tbody>
                   </table>
                 </div>
+                <PhotoCredits items={credited} className="mt-3 leading-relaxed" />
                 <p className="mt-2 text-xs text-muted-foreground">
                   원본의 획득 일자가 자유 텍스트(예: “Payback — June 16, 2013”)라 재위 기간은
                   계산하지 않습니다. 데이터 구조가 정리되면 최장 재위를 더합니다.

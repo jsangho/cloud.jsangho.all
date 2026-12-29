@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { StatTile } from "@/components/data-center/data-center-shell";
 import type { BeltReigns, TitleReignRow } from "@/lib/data-center-api";
+import { WrestlerAvatar } from "@/components/wrestler-photo";
+import { wrestlerPhoto } from "@/lib/wrestler-photos";
 
 /**
  * 벨트 역대 재위 (2026-12-28).
@@ -26,10 +28,14 @@ function formatDays(days: number): string {
 
 function ReignRow({ reign }: { reign: TitleReignRow }) {
   return (
-    <li className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 py-2.5">
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-0.5 py-2.5">
       <span className="w-24 shrink-0 text-xs tabular-nums text-muted-foreground">
         {formatWonOn(reign.wonOn)}
       </span>
+      <WrestlerAvatar
+        photo={reign.champion ? wrestlerPhoto(reign.champion) : null}
+        className="size-8"
+      />
       <span className="min-w-0 flex-1">
         {reign.isVacancy ? (
           <span className="text-sm text-muted-foreground">공석</span>

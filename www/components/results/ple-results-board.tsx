@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
+import { SideAvatars } from "@/components/wrestler-photo";
 import {
   boardMatchesToCards,
   fetchPleBoard,
@@ -167,9 +168,12 @@ function MatchResultRow({
       </div>
 
       {!canEdit && hasResult && readonlyWinner && (
-        <p className="mt-2 text-sm text-muted-foreground">
-          승자 <span className="font-semibold text-foreground">{readonlyWinner}</span>
-        </p>
+        <div className="mt-3 flex items-center gap-3">
+          <SideAvatars side={readonlyWinner} className="size-12" ringClassName="ring-background" />
+          <p className="text-sm text-muted-foreground">
+            승자 <span className="font-sport text-xl text-foreground">{readonlyWinner}</span>
+          </p>
+        </div>
       )}
 
       {!canEdit && !hasResult && (

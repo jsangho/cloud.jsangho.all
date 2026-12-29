@@ -477,6 +477,52 @@ export function fetchHeadlines(options: {
   return getJson<HeadlinePage>(`/headlines?${params.toString()}`);
 }
 
+/** 리포트 기사의 한국어 요약 — 원문을 서버가 읽어 AI 가 요약한 것. 본문 번역이 아니다. */
+export type HeadlineSummary = {
+  url: string;
+  title: string;
+  titleKo: string | null;
+  source: string;
+  summaryKo: string;
+  generatedAt: string;
+};
+
+export type HeadlineSummaryResult =
+  | { status: "ok"; summary: HeadlineSummary }
+  | { status: "error"; message: string };
+
+/** 요약을 처음 만들 때는 원문을 받고 모델을 부르므로 목록 요청보다 오래 기다린다. */
+const SUMMARY_TIMEOUT_MS = 60_000;
+
+export async function fetchHeadlineSummary(url: string): Promise<HeadlineSummaryResult> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), SUMMARY_TIMEOUT_MS);
+  try {
+    const res = await fetch(
+      `${dataCenterBaseUrl}/headlines/summary?url=${encodeURIComponent(url)}`,
+      { signal: controller.signal },
+    );
+    if (res.ok) return { status: "ok", summary: (await res.json()) as HeadlineSummary };
+    if (res.status === 404) {
+      return { status: "error", message: "요약할 수 없는 기사입니다." };
+    }
+    // 서버가 짧은 한국어 문장을 detail 로 준다(원문 차단·생성 실패). 그 밖은 일반 문구.
+    const body = (await res.json().catch(() => null)) as { detail?: unknown } | null;
+    const detail = typeof body?.detail === "string" ? body.detail : null;
+    return {
+      status: "error",
+      message: detail ?? "요약을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.",
+    };
+  } catch {
+    return {
+      status: "error",
+      message: "요약을 기다리다 시간이 지났습니다. 잠시 뒤 다시 시도해 주세요.",
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export type PageviewRiser = {
   wrestlerName: string;
   currentViews: number;

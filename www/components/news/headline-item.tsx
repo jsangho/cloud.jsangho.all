@@ -1,6 +1,7 @@
 import { ExternalLink } from "lucide-react";
 import type { Headline } from "@/lib/data-center-api";
 import { cn } from "@/lib/utils";
+import { HeadlineSummaryDialog } from "@/components/news/headline-summary-dialog";
 
 const CATEGORY_LABEL: Record<string, string> = {
   weekly: "위클리 리포트",
@@ -41,8 +42,10 @@ export function HeadlineItem({
   const main = headline.titleKo || headline.title;
   const showOriginal = Boolean(headline.titleKo) && !compact;
   const category = headline.category ? CATEGORY_LABEL[headline.category] : null;
+  // 결과·리뷰 기사만 요약한다 — 일반 뉴스는 제목이 곧 내용이다.
+  const summarizable = !compact && (headline.category === "weekly" || headline.category === "ple");
 
-  return (
+  const link = (
     <a
       href={headline.url}
       target="_blank"
@@ -85,5 +88,16 @@ export function HeadlineItem({
         </span>
       </span>
     </a>
+  );
+
+  if (!summarizable) return link;
+  // 링크 안에 버튼을 넣을 수 없다(대화형 요소 중첩) — 링크 곁에 따로 세운다.
+  return (
+    <div className="flex items-start gap-3">
+      <div className="min-w-0 flex-1">{link}</div>
+      <span className="shrink-0 pt-0.5">
+        <HeadlineSummaryDialog headline={headline} />
+      </span>
+    </div>
   );
 }

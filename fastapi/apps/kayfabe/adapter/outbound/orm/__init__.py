@@ -1,3 +1,4 @@
+from kayfabe.adapter.outbound.orm.headline_summary_orm import HeadlineSummaryModel
 from kayfabe.adapter.outbound.orm.ple_orm import (
     PleEventModel,
     PleEventStatus,
@@ -11,6 +12,7 @@ from kayfabe.adapter.outbound.orm.wiki_pageview_orm import WikiPageviewModel
 from kayfabe.adapter.outbound.orm.wrestling_headline_orm import WrestlingHeadlineModel
 
 __all__ = [
+    "HeadlineSummaryModel",
     "PleEventModel",
     "PleEventStatus",
     "PleMatchModel",

@@ -37,3 +37,19 @@ const WWE_BY_NAME = wwePhotos as Record<string, WrestlerPhoto>;
 export function wrestlerPhoto(name: string): WrestlerPhoto | null {
   return BY_NAME[name] ?? WWE_BY_NAME[name] ?? null;
 }
+
+/**
+ * 경기 카드의 한 칸에 선 사람들 — 「A & B」·「A and B」 처럼 적힌 태그 칸은 멤버별로 나눈다.
+ * 칸 이름 그대로 사진이 있으면(링네임에 & 가 든 선수 등) 그쪽을 먼저 쓴다. 사진 없는 이름은 뺀다.
+ */
+export function photosForSide(side: string): { name: string; photo: WrestlerPhoto }[] {
+  const whole = wrestlerPhoto(side);
+  if (whole) return [{ name: side, photo: whole }];
+  return side
+    .split(/\s+(?:&|and)\s+|,\s*/)
+    .map((name) => name.trim())
+    .flatMap((name) => {
+      const photo = name ? wrestlerPhoto(name) : null;
+      return photo ? [{ name, photo }] : [];
+    });
+}

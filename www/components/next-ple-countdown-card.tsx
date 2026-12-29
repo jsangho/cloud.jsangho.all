@@ -11,26 +11,7 @@ import {
 import { getPleDetailBySlug } from "@/lib/wwe-ple-detail";
 import { getPleMatches } from "@/lib/wwe-ple-matches";
 import { cn } from "@/lib/utils";
-
-/**
- * 대회 로고 — `public/ple/hero/` 의 흰 글자 로고(투명 배경). 연도·회차 접미사를 떼고
- * 찾는다(`royal-rumble-2027` → `royal-rumble`). 없는 대회는 로고 없이 이름만 선다.
- */
-const PLE_LOGOS: Record<string, string> = {
-  "royal-rumble": "/ple/hero/1_royal_rumble.webp",
-  "elimination-chamber": "/ple/hero/2_elimination_chamber.webp",
-  wrestlemania: "/ple/hero/4_wrestlemania.webp",
-  backlash: "/ple/hero/5_backlash.webp",
-  "night-of-champions": "/ple/hero/7_night_of_champions.webp",
-  summerslam: "/ple/hero/8_summerslam.webp",
-  "money-in-the-bank": "/ple/hero/9_money_in_the_bank.webp",
-  "crown-jewel": "/ple/hero/10_crown_jewel.webp",
-  "survivor-series": "/ple/hero/11_survivor_series_war.webp",
-};
-
-function pleLogo(slug: string): string | undefined {
-  return PLE_LOGOS[slug.replace(/-\d+$/, "")];
-}
+import { pleLogo } from "@/lib/wwe-assets";
 
 /** 다음 대회 뒤에 이어 보여 줄 대회 수. */
 const FOLLOWING_SHOWN = 2;

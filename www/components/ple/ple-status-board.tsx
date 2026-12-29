@@ -1,5 +1,6 @@
 "use client";
 
+import { PleLogoPlate } from "@/components/wwe-logos";
 import { SectionHeading } from "@/components/section-heading";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -101,6 +102,8 @@ function EventCard({
         group === "live" && "border-live/50",
       )}
     >
+      {/* 대회 로고 — 열일곱 장이 같은 모양이라 로고가 훑는 눈을 잡는다. 로고 없는 대회(NXT 등)는 판째 없다. */}
+      <PleLogoPlate slug={row.slug} className="h-20" imgClassName="h-12 max-h-full" />
       <div className="flex items-start justify-between gap-2">
         <span className="font-sport text-xl text-foreground">{row.label}</span>
         <StatusChip status={group} days={days} />
