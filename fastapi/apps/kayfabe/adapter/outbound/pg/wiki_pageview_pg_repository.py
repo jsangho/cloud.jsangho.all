@@ -11,6 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from kayfabe.adapter.outbound.orm.wiki_pageview_orm import WikiPageviewModel
 from kayfabe.adapter.outbound.orm.wrestler_orm import WrestlerOrm
+from kayfabe.app.ports.output.wiki_interest_port import WikiInterestPort
 from kayfabe.app.ports.output.wiki_pageview_read_repository import (
     WikiPageviewReadRepository,
 )
@@ -18,7 +19,9 @@ from kayfabe.app.ports.output.wiki_pageview_repository import WikiPageviewReposi
 from kayfabe.domain.services.pageview_trend import WeekTotal
 
 
-class WikiPageviewPgRepository(WikiPageviewRepository, WikiPageviewReadRepository):
+class WikiPageviewPgRepository(
+    WikiPageviewRepository, WikiPageviewReadRepository, WikiInterestPort
+):
     def __init__(self, db: AsyncSession) -> None:
         self.db = db
 

@@ -71,6 +71,9 @@ from kayfabe.adapter.outbound.pg.agent_prediction_pg_repository import (  # noqa
 from kayfabe.adapter.outbound.pg.ai_lab_pg_repository import (  # noqa: E402
     AiLabPgRepository,
 )
+from kayfabe.adapter.outbound.pg.wiki_pageview_pg_repository import (  # noqa: E402
+    WikiPageviewPgRepository,
+)
 from kayfabe.adapter.outbound.repositories.prediction_knowledge_repository import (  # noqa: E402
     PredictionKnowledgeRepository,
 )
@@ -210,6 +213,7 @@ async def main(*, apply: bool, max_matches: int) -> int:
             AgentPredictionPgRepository(db=session),
             PredictionKnowledgeRepository(session),
             get_gemini_generation_use_case(),
+            WikiPageviewPgRepository(db=session),
         )
         generated = failed = 0
         for slug, keys in planned:

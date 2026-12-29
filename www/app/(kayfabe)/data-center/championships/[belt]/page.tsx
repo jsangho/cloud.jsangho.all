@@ -218,8 +218,8 @@ export default function BeltDetailPage() {
                 {detail && detail.reigns > 0 && (
                   <dl className="grid grid-cols-3 divide-x divide-border border-t border-border">
                     {[
-                      { label: "통산 획득", value: `${detail.reigns}회` },
-                      { label: "보유자", value: `${detail.holderCount}명` },
+                      { label: "기록된 획득", value: `${detail.reigns}회` },
+                      { label: "기록된 보유자", value: `${detail.holderCount}명` },
                       {
                         label: "최다 보유",
                         value: topHolder ? `${topHolder.name} ${topHolder.reigns}회` : "—",
@@ -251,7 +251,7 @@ export default function BeltDetailPage() {
               action={
                 <span className="text-sm tabular-nums text-muted-foreground">
                   {reigns?.summary
-                    ? `${reigns.summary.reignCount}회 · ${reigns.summary.championCount}명`
+                    ? `위키 기준 ${reigns.summary.reignCount}회 · ${reigns.summary.championCount}명`
                     : undefined}
                 </span>
               }

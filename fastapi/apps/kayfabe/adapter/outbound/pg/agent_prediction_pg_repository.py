@@ -258,6 +258,7 @@ def _to_context(row: PleMatchModel, event: PleEventModel) -> MatchContext | None
         # 읽는 칸이라 **합의를 다시 배당으로 되돌려** 채운다.
         bookmaker_decimal=_decimals_from(merged) if merged else None,
         bookmaker_quotes=quotes,
+        event_date=event.start_date,
     )
 
 

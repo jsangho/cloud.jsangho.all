@@ -29,6 +29,9 @@ from core.matrix.grid_oracle_database_manager import AsyncSessionLocal  # noqa: 
 from kayfabe.adapter.outbound.pg.agent_prediction_pg_repository import (  # noqa: E402
     AgentPredictionPgRepository,
 )
+from kayfabe.adapter.outbound.pg.wiki_pageview_pg_repository import (  # noqa: E402
+    WikiPageviewPgRepository,
+)
 from kayfabe.adapter.outbound.repositories.prediction_knowledge_repository import (  # noqa: E402
     PredictionKnowledgeRepository,
 )
@@ -52,6 +55,7 @@ async def main(slug: str, *, force: bool, match_keys: tuple[str, ...]) -> int:
             AgentPredictionPgRepository(db=session),
             PredictionKnowledgeRepository(session),
             get_gemini_generation_use_case(),
+            WikiPageviewPgRepository(db=session),
         )
         summary = await use_case.generate(
             GeneratePredictionCommand(

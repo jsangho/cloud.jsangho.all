@@ -7,7 +7,8 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from datetime import UTC, datetime
+from dataclasses import replace
+from datetime import UTC, date, datetime, timedelta
 
 import pytest
 
@@ -28,6 +29,7 @@ from kayfabe.app.ports.output.prediction_knowledge_port import (
 )
 from kayfabe.app.ports.output.rumor_scout_port import RumorScoutPort
 from kayfabe.app.ports.output.storyline_analyst_port import StorylineAnalystPort
+from kayfabe.app.ports.output.wiki_interest_port import WikiInterestPort
 from kayfabe.app.use_cases.ai_prediction_interactor import AiPredictionInteractor
 from kayfabe.domain.entities.agent_prediction import (
     AgentKind,
@@ -576,3 +578,114 @@ class TestQueryAndSnapshot:
                 text="나중에 읽은 글", source_url="https://en.wikipedia.org/wiki/B"
             ),
         ]
+
+
+# ---------------------------------------------------------------------------
+# 위키 관심도 — 대회 전 조회수만 서사 에이전트에게 간다
+# ---------------------------------------------------------------------------
+
+#: `_NOW`(2026-08-04)보다 앞선 대회 — 대회일이 자르는 날이 된다.
+_EVENT_DAY = date(2026, 8, 2)
+
+
+class FakeInterest(WikiInterestPort):
+    """요청 범위를 **무시하고** 대회 뒤 급등까지 돌려준다 — 시점 고정이 포트가
+    아니라 유스케이스·도메인에서 지켜지는지 보려는 것이다."""
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, date, date]] = []
+
+    async def daily_views(
+        self, wrestler_name: str, start: date, end: date
+    ) -> list[tuple[date, int]]:
+        self.calls.append((wrestler_name, start, end))
+        if wrestler_name != "Roman Reigns":
+            return []
+        first = date(2026, 7, 19)
+        rows = [(first + timedelta(days=i), 100) for i in range(14)]
+        rows += [(_EVENT_DAY + timedelta(days=i), 1_000_000) for i in range(3)]
+        return rows
+
+
+class CapturingStoryline(FakeStoryline):
+    def __init__(self) -> None:
+        super().__init__()
+        self.contexts: list[MatchContext] = []
+
+    async def analyze(
+        self, context: MatchContext, knowledge: Sequence[KnowledgeChunk]
+    ) -> AgentReport:
+        self.contexts.append(context)
+        return self._report()
+
+
+def _interest_interactor(
+    context: MatchContext, interest: FakeInterest | None
+) -> tuple[AiPredictionInteractor, CapturingStoryline, FakeKnowledge]:
+    storyline = CapturingStoryline()
+    knowledge = FakeKnowledge()
+    interactor = AiPredictionInteractor(
+        FakeRepository([context]),
+        knowledge,
+        storyline,
+        FakeOdds(),
+        FakeRumor(),
+        clock=lambda: _NOW,
+        interest=interest,
+    )
+    return interactor, storyline, knowledge
+
+
+@pytest.mark.asyncio
+async def test_wiki_interest_uses_only_pre_event_days() -> None:
+    interest = FakeInterest()
+    context = replace(_CONTEXT, event_date=_EVENT_DAY)
+    interactor, storyline, _ = _interest_interactor(context, interest)
+
+    await interactor.generate(GeneratePredictionCommand(event_slug="summerslam"))
+
+    attached = storyline.contexts[0].wiki_interest
+    # 상대(Seth Rollins)는 조회수가 없어 빠진다 — 지어내지 않는다.
+    assert [item.name for item in attached] == ["Roman Reigns"]
+    # 대회일 이후 급등(1,000,000/일)이 한 날도 섞이지 않았다.
+    assert attached[0].recent_views == 700
+    assert attached[0].previous_views == 700
+    assert attached[0].recent_end == _EVENT_DAY - timedelta(days=1)
+    # 포트에 묻는 범위도 대회 전날에서 끝난다.
+    assert all(end < _EVENT_DAY for _, _, end in interest.calls)
+
+
+@pytest.mark.asyncio
+async def test_wiki_interest_cut_at_generation_day_when_event_is_later() -> None:
+    """대회가 아직 멀면 생성일 전날까지만 — 오늘 값은 아직 확정되지 않았다."""
+    interest = FakeInterest()
+    context = replace(_CONTEXT, event_date=date(2026, 9, 1))
+    interactor, _, _ = _interest_interactor(context, interest)
+
+    await interactor.generate(GeneratePredictionCommand(event_slug="summerslam"))
+
+    assert all(end == _NOW.date() - timedelta(days=1) for _, _, end in interest.calls)
+
+
+@pytest.mark.asyncio
+async def test_no_event_date_means_no_wiki_interest() -> None:
+    interest = FakeInterest()
+    interactor, storyline, _ = _interest_interactor(_CONTEXT, interest)
+
+    await interactor.generate(GeneratePredictionCommand(event_slug="summerslam"))
+
+    assert interest.calls == []
+    assert storyline.contexts[0].wiki_interest == ()
+
+
+@pytest.mark.asyncio
+async def test_wiki_interest_does_not_change_the_knowledge_query() -> None:
+    """감사의 재현(Phase 5)이 같은 질의를 다시 만들 수 있어야 한다."""
+    context = replace(_CONTEXT, event_date=_EVENT_DAY)
+    with_interest, _, knowledge_a = _interest_interactor(context, FakeInterest())
+    without, _, knowledge_b = _interest_interactor(context, None)
+
+    await with_interest.generate(GeneratePredictionCommand(event_slug="summerslam"))
+    await without.generate(GeneratePredictionCommand(event_slug="summerslam"))
+
+    assert knowledge_a.queries == knowledge_b.queries

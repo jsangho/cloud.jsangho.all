@@ -1,3 +1,4 @@
+from kayfabe.adapter.outbound.orm.event_wiki_profile_orm import EventWikiProfileModel
 from kayfabe.adapter.outbound.orm.headline_summary_orm import HeadlineSummaryModel
 from kayfabe.adapter.outbound.orm.ple_orm import (
     PleEventModel,
@@ -15,6 +16,7 @@ from kayfabe.adapter.outbound.orm.wrestler_wiki_profile_orm import (
 from kayfabe.adapter.outbound.orm.wrestling_headline_orm import WrestlingHeadlineModel
 
 __all__ = [
+    "EventWikiProfileModel",
     "HeadlineSummaryModel",
     "PleEventModel",
     "PleEventStatus",

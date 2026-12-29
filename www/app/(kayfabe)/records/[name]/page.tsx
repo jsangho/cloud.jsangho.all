@@ -74,13 +74,21 @@ export default function RecordDetailPage() {
   return (
     <WweArenaShell>
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10">
-        <nav className="mb-4">
+        <nav className="mb-4 flex items-center justify-between gap-4">
           <Link
             href="/records"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             ← 선수 목록
           </Link>
+          {name && (
+            <Link
+              href={`/records/compare?a=${encodeURIComponent(name)}`}
+              className="text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
+            >
+              다른 선수와 비교 →
+            </Link>
+          )}
         </nav>
 
         {state.loading ? (

@@ -7,9 +7,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import date, datetime
 
 from kayfabe.domain.services.odds_consensus import BookmakerQuote
+from kayfabe.domain.services.pre_event_interest import WikiInterest
 
 
 @dataclass(frozen=True)
@@ -59,6 +60,12 @@ class MatchContext:
     bookmaker_decimal: tuple[float, ...] | None = None
     #: 북메이커별 호가. 비어 있으면 `bookmaker_decimal` 한 벌로만 판단한다.
     bookmaker_quotes: tuple[BookmakerQuote, ...] = ()
+    #: 대회 시작일(`ple_events.start_date`). 위키 관심도의 시점 고정이 이 값으로
+    #: 자른다 — 모르면 관심도를 아예 붙이지 않는다(`pre_event_interest`).
+    event_date: date | None = None
+    #: 대회 전 위키 조회수 요약. 카드에서 온 값이 아니라 유스케이스가 붙인다 —
+    #: 서사 에이전트만 프롬프트에 싣는다.
+    wiki_interest: tuple[WikiInterest, ...] = ()
 
 
 @dataclass(frozen=True)

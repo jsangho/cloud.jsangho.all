@@ -12,6 +12,37 @@ import { fetchWrestlerWiki, type WrestlerWikiProfile } from "@/lib/data-center-a
  * 만든 것이라 그렇다고 밝힌다. 프로필이 아직 없는 선수(수집 전·문서 없음)는 구역째 그리지
  * 않는다 — 빈 칸을 세우지 않는다.
  */
+const MONTHS = [
+  "january",
+  "february",
+  "march",
+  "april",
+  "may",
+  "june",
+  "july",
+  "august",
+  "september",
+  "october",
+  "november",
+  "december",
+];
+
+/**
+ * 위키 정보 상자 날짜 → 한국어. 서버는 `YYYY` · `Month YYYY` · `Month D, YYYY` ·
+ * `D Month YYYY` 넷만 저장한다. 그 밖의 꼴은 원문 그대로 둔다.
+ */
+function koreanDate(text: string): string {
+  const parts = text.replace(",", "").split(/\s+/);
+  const month = (word: string) => MONTHS.indexOf(word.toLowerCase()) + 1;
+  if (parts.length === 1 && /^\d{4}$/.test(parts[0]!)) return `${parts[0]}년`;
+  if (parts.length === 2 && month(parts[0]!) > 0) return `${parts[1]}년 ${month(parts[0]!)}월`;
+  if (parts.length === 3 && month(parts[0]!) > 0)
+    return `${parts[2]}년 ${month(parts[0]!)}월 ${parts[1]}일`;
+  if (parts.length === 3 && month(parts[1]!) > 0)
+    return `${parts[2]}년 ${month(parts[1]!)}월 ${parts[0]}일`;
+  return text;
+}
+
 export function WrestlerWikiIntro({ name }: { name: string }) {
   const [profile, setProfile] = useState<WrestlerWikiProfile | null>(null);
 
@@ -29,8 +60,8 @@ export function WrestlerWikiIntro({ name }: { name: string }) {
   if (!profile) return null;
   const aliases = profile.ringNames.filter((ringName) => ringName !== name);
   const facts = [
-    profile.debut && { label: "데뷔", value: profile.debut },
-    profile.retired && { label: "은퇴", value: profile.retired },
+    profile.debut && { label: "데뷔", value: koreanDate(profile.debut) },
+    profile.retired && { label: "은퇴", value: koreanDate(profile.retired) },
     aliases.length > 0 && { label: "다른 링네임", value: aliases.join(" · ") },
   ].filter((fact): fact is { label: string; value: string } => Boolean(fact));
   if (!profile.summaryKo && facts.length === 0) return null;
