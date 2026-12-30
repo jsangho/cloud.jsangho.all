@@ -14,6 +14,10 @@
 - 처음 한 번은 전체(대회 약 540개 · 요청 약 1,600번 · 1초 간격이라 30분 남짓).
 - 그 뒤로는 대회가 끝날 때마다 `--year <올해>`면 된다.
 - `--missing-only`는 아직 행이 없는 대회만 — 끊긴 전체 실행을 이어 갈 때 쓴다.
+- `--daily`는 **올해 대회 전부 + 아직 행이 없는 대회**다. 매일 타이머가 이것을 돈다
+  (`deploy/systemd/kayfabe-sync-champions.service`). 올해 대회를 다시 읽는 것은 위키
+  결과가 대회 뒤 며칠간 고쳐지기 때문이고, 없는 대회를 줍는 것은 12월 말 대회가 해를
+  넘겨 빠지지 않게 하려는 것이다.
 """
 
 from __future__ import annotations
@@ -28,6 +32,7 @@ if str(_APPS_DIR) not in sys.path:
 import argparse  # noqa: E402
 import asyncio  # noqa: E402
 from collections import Counter  # noqa: E402
+from datetime import date  # noqa: E402
 
 import kayfabe.adapter.inbound.api.v1.ple_events_router  # noqa: F401,E402
 from core.matrix.grid_oracle_database_manager import AsyncSessionLocal  # noqa: E402
@@ -70,10 +75,14 @@ async def main(args: argparse.Namespace) -> int:
         return EXIT_NO_DATABASE
 
     stored: set[str] = set()
-    if args.missing_only and AsyncSessionLocal is not None:
+    if (args.missing_only or args.daily) and AsyncSessionLocal is not None:
         async with AsyncSessionLocal() as session:
             stored = await PleCareerResultPgRepository(session).stored_events()
+    if args.missing_only:
         events = [e for e in events if e.title not in stored]
+    if args.daily:
+        this_year = date.today().year
+        events = [e for e in events if e.year == this_year or e.title not in stored]
 
     print(f"대상 대회 {len(events)}개")
     problems: Counter[str] = Counter()
@@ -128,6 +137,7 @@ def _parse(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--year", type=int)
     parser.add_argument("--event")
     parser.add_argument("--missing-only", action="store_true")
+    parser.add_argument("--daily", action="store_true")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--apply", action="store_true")
     return parser.parse_args(argv)

@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import logging
+from datetime import date
 
 from kayfabe.app.dtos.ple_career_record_dto import (
     PleCareerRecordResponse,
+    PleLeaderboardResponse,
+    PleLeaderRowResponse,
     PleYearRecordResponse,
 )
 from kayfabe.app.ports.input.ple_career_record_use_case import PleCareerRecordUseCase
@@ -13,6 +16,7 @@ from kayfabe.app.ports.output.ple_career_record_read_repository import (
     PleCareerRecordReadRepository,
 )
 from kayfabe.domain.services.ple_career_results import YearRecord, career_total
+from kayfabe.domain.services.ple_leaderboards import ple_leaderboards
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -46,3 +50,30 @@ class PleCareerRecordInteractor(PleCareerRecordUseCase):
             total=_year(career_total(years)),
             years=[_year(y) for y in years],
         )
+
+    async def leaderboards(self) -> list[PleLeaderboardResponse]:
+        records = await self._repository.roster_yearly()
+        boards = ple_leaderboards(records, date.today().year)
+        logger.info(
+            "[PleCareerRecordInteractor] leaderboards | wrestlers=%d boards=%d",
+            len(records),
+            len(boards),
+        )
+        return [
+            PleLeaderboardResponse(
+                key=b.key,
+                title=b.title,
+                note=b.note,
+                rows=[
+                    PleLeaderRowResponse(
+                        name=r.name,
+                        value=r.value,
+                        wins=r.wins,
+                        losses=r.losses,
+                        draws=r.draws,
+                    )
+                    for r in b.rows
+                ],
+            )
+            for b in boards
+        ]

@@ -26,3 +26,20 @@ class PleCareerRecordSchema(BaseModel):
     """결과표에서 이 선수를 가린 영어 위키백과 문서 제목."""
     total: PleYearRecordSchema
     years: list[PleYearRecordSchema]
+
+
+class PleLeaderRowSchema(BaseModel):
+    name: str
+    """`wrestlers.name`."""
+    value: float
+    """순위를 정한 값 — 승수·경기 수·햇수는 정수, 승률은 0~1."""
+    wins: int
+    losses: int
+    draws: int
+
+
+class PleLeaderboardSchema(BaseModel):
+    key: str
+    title: str
+    note: str
+    rows: list[PleLeaderRowSchema]

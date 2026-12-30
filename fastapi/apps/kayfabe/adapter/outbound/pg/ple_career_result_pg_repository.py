@@ -8,6 +8,7 @@ from sqlalchemy import case, delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from kayfabe.adapter.outbound.orm.ple_career_result_orm import PleCareerResultModel
+from kayfabe.adapter.outbound.orm.wrestler_orm import WrestlerOrm
 from kayfabe.adapter.outbound.orm.wrestler_wiki_profile_orm import (
     WrestlerWikiProfileModel,
 )
@@ -89,3 +90,26 @@ class PleCareerResultPgRepository(
             YearRecord(year=year, wins=int(w), losses=int(lo), draws=int(d))
             for year, w, lo, d in rows.all()
         ]
+
+    async def roster_yearly(self) -> dict[str, list[YearRecord]]:
+        wins, losses, draws = outcome_counts()
+        name = WrestlerWikiProfileModel.wrestler_name
+        year = PleCareerResultModel.event_year
+        rows = await self.db.execute(
+            select(name, year, wins, losses, draws)
+            .join(
+                PleCareerResultModel,
+                PleCareerResultModel.article_title
+                == WrestlerWikiProfileModel.article_title,
+            )
+            # 프로필만 남은 방출 선수는 순위에 세우지 않는다.
+            .join(WrestlerOrm, WrestlerOrm.name == name)
+            .group_by(name, year)
+            .order_by(name, year)
+        )
+        result: dict[str, list[YearRecord]] = {}
+        for who, y, w, lo, d in rows.all():
+            result.setdefault(who, []).append(
+                YearRecord(year=y, wins=int(w), losses=int(lo), draws=int(d))
+            )
+        return result

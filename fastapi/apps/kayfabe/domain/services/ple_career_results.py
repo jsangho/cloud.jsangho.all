@@ -116,6 +116,28 @@ def parse_ple_event_list(wikitext: str) -> list[PleEventRef]:
     return found
 
 
+_SNME_ROW = re.compile(
+    r"^!\s*scope=\"?row\"?\s*\|\s*\[\[(Saturday Night's Main Event [IVXLC]+)(?:\|[^\]]*)?\]\]"
+    r"(?P<rest>.*?)(?=^!\s*scope=\"?row|\Z)",
+    re.MULTILINE | re.DOTALL,
+)
+_YEAR_IN_DATE = re.compile(r"\b(19|20)\d{2}\b")
+
+
+def parse_snme_episode_list(wikitext: str) -> list[PleEventRef]:
+    """`Saturday Night's Main Event` 문서 「Events」 표 → 회차들(2026-12-30).
+
+    PLE 목록 문서에는 2024년 부활 뒤 회차만 있다 — 1985~2008년 서른여섯 회차는 이 표에만
+    있다. 해는 **방영일**(둘째 날짜)로 센다. 방영일 칸이 비면 녹화일로.
+    """
+    found: list[PleEventRef] = []
+    for row in _SNME_ROW.finditer(wikitext):
+        years = [m.group(0) for m in _YEAR_IN_DATE.finditer(row.group("rest"))][:2]
+        if years:
+            found.append(PleEventRef(title=row.group(1), year=int(years[-1])))
+    return found
+
+
 def _event_titles(block: str) -> list[str]:
     titles: list[str] = []
     for row in re.split(r"\n\|-[^\n]*", block):
@@ -335,26 +357,69 @@ def _nesting_mask(text: str) -> list[bool]:
     return mask
 
 
+#: 사람이 아닌 링크 — 브랜드 문서와 벨트·챔피언 문서. 2026-12-30 실측: 챔피언끼리 붙는
+#: 경기는 `[[Baron Corbin]] ([[WWE United States Championship|SmackDown's United States
+#: Champion]])`, 브랜드 대항전은 `... ([[Raw (WWE brand)|Raw]])`로 적힌다.
+_NON_PERSON = re.compile(
+    r"\((?:WWE|WWF) brand\)$|Championship|Champions?$|^(?:Raw|SmackDown|NXT|ECW)$"
+)
+_TOKEN = re.compile(r"\x00(\d+)\x00")
+_GROUP = re.compile(r"\(([^()]*)\)")
+
+
+def _is_person(target: str) -> bool:
+    return not _NON_PERSON.search(target)
+
+
 def _people(side: str) -> tuple[str, ...]:
-    """한쪽 편의 사람 링크들. 바로 뒤에 괄호가 붙은 맨 바깥 링크는 팀이라 뺀다."""
+    """한쪽 편의 사람 링크들.
+
+    1. 링크를 자리표시자로 바꾼다 — 링크 대상 안의 괄호(`Raw (WWE brand)`)를 세지 않게.
+    2. **사람 링크가 하나도 없는 괄호는 설명이라 걷어 낸다** — 「벨트·브랜드」 설명 괄호가
+       선수 이름 뒤에 붙으면 아래 3의 규칙이 그 선수를 팀으로 오인해 버렸다(2026-12-30
+       Survivor Series 2017에서 Baron Corbin·The Miz·Charlotte Flair·Alexa Bliss·
+       Brock Lesnar·AJ Styles가 전부 빠져 있었다).
+    3. 바로 뒤에 괄호가 붙은 맨 바깥 링크는 팀이라 빼고, 괄호 안 멤버를 센다.
+    """
+    targets: list[str | None] = []
+
+    def stash(m: re.Match[str]) -> str:
+        targets.append(_link_target(m.group(1)))
+        return f"\x00{len(targets) - 1}\x00"
+
+    text = re.sub(r"\[\[(.*?)\]\]", stash, side)
+
+    def has_person(chunk: str) -> bool:
+        return any(
+            (t := targets[int(i)]) is not None and _is_person(t)
+            for i in _TOKEN.findall(chunk)
+        )
+
+    while True:
+        stripped = _GROUP.sub(
+            lambda m: m.group(0) if has_person(m.group(1)) else "", text
+        )
+        # 가장 안쪽 괄호부터 걷어 내므로, 바깥 괄호가 설명만 남으면 다음 바퀴에 걷힌다.
+        if stripped == text:
+            break
+        text = stripped
+
     found: list[str] = []
     paren = 0
     i = 0
-    while i < len(side):
-        if side.startswith("[[", i):
-            close = side.find("]]", i)
-            if close < 0:
-                break
-            target = _link_target(side[i + 2 : close])
-            after = side[close + 2 :].lstrip()
-            is_team = paren == 0 and after.startswith("(")
-            if target and not is_team and target not in found:
+    while i < len(text):
+        token = _TOKEN.match(text, i)
+        if token:
+            target = targets[int(token.group(1))]
+            end = token.end()
+            is_team = paren == 0 and text[end:].lstrip().startswith("(")
+            if target and _is_person(target) and not is_team and target not in found:
                 found.append(target)
-            i = close + 2
+            i = end
             continue
-        if side[i] == "(":
+        if text[i] == "(":
             paren += 1
-        elif side[i] == ")" and paren:
+        elif text[i] == ")" and paren:
             paren -= 1
         i += 1
     return tuple(found)

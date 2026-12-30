@@ -9,7 +9,7 @@
 | 유닛 | 하는 일 | 주기 |
 |------|---------|------|
 | `kayfabe-fill-predictions` | 다가오는 대회 보도를 먼저 넣고(`collect_pre_event_press.py`), 예측이 없는 경기를 찾아 채운다 | 하루 한 번 06:40 UTC (한국 15:40) |
-| `kayfabe-sync-champions` | 챔피언 보드를 위키 현 챔피언 목록에 맞추고(`sync_champion_board_from_wiki.py`), 바뀐 재위를 획득 이력에 옮긴다(`backfill_board_reigns.py`) | 하루 한 번 07:10 UTC (한국 16:10) |
+| `kayfabe-sync-champions` | 챔피언 보드를 위키 현 챔피언 목록에 맞추고(`sync_champion_board_from_wiki.py`), 바뀐 재위를 획득 이력에 옮긴다(`backfill_board_reigns.py`). 이어서 벨트별 역대 재위(`sync_title_reigns_from_wiki.py`)와 PLE 통산 전적(`sync_ple_career_results.py --daily`)을 갱신한다 | 하루 한 번 07:10 UTC (한국 16:10) |
 | `kayfabe-alert@` | 실패한 유닛 이름을 받아 텔레그램으로 알린다 | 호출될 때만 (`OnFailure=`) |
 
 ## 실패를 어떻게 아는가 (2026-10-07 추가)

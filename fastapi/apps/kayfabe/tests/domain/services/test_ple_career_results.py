@@ -9,6 +9,7 @@ from kayfabe.domain.services.ple_career_results import (
     parse_match_line,
     parse_ple_event_list,
     parse_results_tables,
+    parse_snme_episode_list,
 )
 
 
@@ -45,6 +46,58 @@ def test_seconds_in_with_parentheses_are_not_counted() -> None:
     assert m.winners == ("Brie Bella", "Saraya Bevis")
     assert "Nikki Bella" not in m.people
     assert m.losers == ("Nia Jax", "Lash Legend", "Charlotte Flair", "Alexa Bliss")
+
+
+class TestDescriptionParentheses:
+    """선수 이름 뒤 벨트·브랜드 설명 괄호 — 실제 위키 원문(2026-12-30)."""
+
+    def test_champion_vs_champion(self) -> None:
+        m = parse_match_line(
+            "[[Baron Corbin]] ([[WWE United States Championship|SmackDown's United "
+            "States Champion]]) defeated [[The Miz]] ([[WWE Intercontinental "
+            "Championship|Raw's Intercontinental Champion]]) (with [[Bo Dallas]] and "
+            "[[Curtis Axel]]) by [[pinfall]]",
+            key="t1m6",
+        )
+        assert m is not None
+        assert m.winners == ("Baron Corbin",)
+        assert m.losers == ("The Miz",)
+
+    def test_brand_after_a_team_keeps_the_members(self) -> None:
+        m = parse_match_line(
+            "[[The Shield (professional wrestling)|The Shield]] ([[Jon Moxley|Dean "
+            "Ambrose]], [[Roman Reigns]], and [[Seth Rollins]]) ([[Raw (WWE brand)|Raw]]) "
+            "defeated [[The New Day (professional wrestling)|The New Day]] ([[Big E "
+            "(wrestler)|Big E]], [[Kofi Kingston]], and [[Xavier Woods]]) "
+            "([[SmackDown (WWE brand)|SmackDown]]) by [[pinfall]]",
+            key="t1m4",
+        )
+        assert m is not None
+        assert m.winners == ("Jon Moxley", "Roman Reigns", "Seth Rollins")
+        assert m.losers == ("Big E (wrestler)", "Kofi Kingston", "Xavier Woods")
+
+    def test_tag_champions_link_without_the_word_championship(self) -> None:
+        m = parse_match_line(
+            "[[The Usos]] ([[Jey Uso]] and [[Jimmy Uso]]) ([[SmackDown Tag Team "
+            "Champions]]) defeated [[The Bar (professional wrestling)|Cesaro and "
+            "Sheamus]] ([[Raw Tag Team Champions]]) by [[pinfall]]",
+            key="t1m7",
+        )
+        assert m is not None
+        assert m.winners == ("Jey Uso", "Jimmy Uso")
+        # 팀 링크 하나뿐이고 멤버 링크가 없다 — 그 팀 문서만 남는다(사람으로 대조되지 않는다).
+        assert m.losers == ("The Bar (professional wrestling)",)
+
+    def test_brand_after_named_people(self) -> None:
+        m = parse_match_line(
+            "[[Beth Phoenix]], [[Michelle McCool]], and [[Natalya Neidhart|Natalya]] "
+            "([[SmackDown (WWE brand)|SmackDown]]) defeated [[Gail Kim]], [[Kelly "
+            "Kelly]], and [[Melina Perez|Melina]] ([[Raw (WWE brand)|Raw]]) by [[pinfall]]",
+            key="t1m3",
+        )
+        assert m is not None
+        assert m.winners == ("Beth Phoenix", "Michelle McCool", "Natalya Neidhart")
+        assert m.losers == ("Gail Kim", "Kelly Kelly", "Melina Perez")
 
 
 def test_no_contest_counts_everyone_as_drawn() -> None:
@@ -138,3 +191,31 @@ class TestPromotion:
 
     def test_missing_field_is_kept(self) -> None:
         assert is_wwe_promoted("{{Infobox wrestling event\n|venue = X\n}}")
+
+
+def test_snme_episode_list_takes_the_air_year() -> None:
+    wikitext = """{| class="wikitable"
+! Taping
+! Aired
+|-
+!scope="row" | [[Saturday Night's Main Event I]]
+|May 10, 1985
+|May 11, 1985
+|[[Uniondale, New York]]
+|-
+!scope="row" | [[Saturday Night's Main Event IV]]
+|December 19, 1985
+|January 4, 1986
+|[[Tampa, Florida]]
+|-
+!scope="row" | [[Saturday Night's Main Event XXXII]]
+|March 18, 2006
+|
+|[[Detroit, Michigan]]
+|}"""
+    refs = parse_snme_episode_list(wikitext)
+    assert [(r.title, r.year) for r in refs] == [
+        ("Saturday Night's Main Event I", 1985),
+        ("Saturday Night's Main Event IV", 1986),
+        ("Saturday Night's Main Event XXXII", 2006),
+    ]

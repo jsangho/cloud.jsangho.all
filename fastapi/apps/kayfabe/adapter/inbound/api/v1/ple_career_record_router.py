@@ -11,6 +11,8 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from kayfabe.adapter.inbound.api.schemas.ple_career_record_schema import (
     PleCareerRecordSchema,
+    PleLeaderboardSchema,
+    PleLeaderRowSchema,
     PleYearRecordSchema,
 )
 from kayfabe.app.dtos.ple_career_record_dto import PleYearRecordResponse
@@ -56,3 +58,32 @@ async def get_wrestler_ple_record(
         total=_year(result.total),
         years=[_year(y) for y in result.years],
     )
+
+
+@ple_career_record_router.get(
+    "/ple-leaderboards",
+    response_model=list[PleLeaderboardSchema],
+)
+async def get_ple_leaderboards(
+    use_case: PleCareerRecordUseCase = Depends(get_ple_career_record_use_case),
+):
+    """명부 선수의 역대 PLE 순위표 여럿(위키 결과표 기준). 기록이 없으면 빈 목록."""
+    boards = await use_case.leaderboards()
+    return [
+        PleLeaderboardSchema(
+            key=b.key,
+            title=b.title,
+            note=b.note,
+            rows=[
+                PleLeaderRowSchema(
+                    name=r.name,
+                    value=r.value,
+                    wins=r.wins,
+                    losses=r.losses,
+                    draws=r.draws,
+                )
+                for r in b.rows
+            ],
+        )
+        for b in boards
+    ]

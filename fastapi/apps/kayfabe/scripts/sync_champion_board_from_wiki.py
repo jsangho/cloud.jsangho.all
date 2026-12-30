@@ -53,6 +53,7 @@ from kayfabe.app.services.wiki_belt_names import (  # noqa: E402
     WIKI_BELT_ALIASES,
     WIKI_CHAMPIONS_ARTICLE,
     WIKI_CHAMPIONS_SECTION,
+    rename_champions,
 )
 from kayfabe.domain.services.champion_board_sync import (  # noqa: E402
     WikiSyncPlan,
@@ -97,7 +98,8 @@ async def read_wiki_rows(port: WikiArticlePort) -> tuple[WikiChampionRow, ...] |
         print(f"[fail] 절 본문을 읽지 못했다: {WIKI_CHAMPIONS_SECTION}(index={index})")
         return None
 
-    rows = parse_champion_table(section.text)
+    # 위키 목록이 개명을 늦게 따라오는 선수(`CHAMPION_RENAMES`)는 지금 이름으로.
+    rows = rename_champions(parse_champion_table(section.text))
     print(
         f"위키 {WIKI_CHAMPIONS_ARTICLE} · 개정본 {section.revision_id} · {len(rows)}행"
     )

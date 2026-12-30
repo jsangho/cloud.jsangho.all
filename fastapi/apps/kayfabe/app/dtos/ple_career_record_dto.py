@@ -23,3 +23,20 @@ class PleCareerRecordResponse:
     total: PleYearRecordResponse
     #: 연도순. PLE에 나오지 않은 해는 없다(0승 0패 행을 만들지 않는다).
     years: list[PleYearRecordResponse]
+
+
+@dataclass(frozen=True)
+class PleLeaderRowResponse:
+    name: str
+    value: float
+    wins: int
+    losses: int
+    draws: int
+
+
+@dataclass(frozen=True)
+class PleLeaderboardResponse:
+    key: str
+    title: str
+    note: str
+    rows: list[PleLeaderRowResponse]
