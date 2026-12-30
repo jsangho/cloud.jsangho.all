@@ -77,7 +77,7 @@ RETIRED_HISTORY_ARTICLES: dict[str, tuple[str, date | None]] = {
     ),
     "NXT UK Women's Championship": ("NXT UK Women's Championship", None),
     "NXT Heritage Cup": ("NXT Heritage Cup", None),
-    "NXT Cruiserweight Championship": ("NXT Cruiserweight Championship", None),
+    "NXT Cruiserweight Championship": ("List of NXT Cruiserweight Champions", None),
 }
 
 _SECTION_PREFERENCE = ("reigns", "title history")
