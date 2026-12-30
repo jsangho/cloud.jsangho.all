@@ -31,6 +31,7 @@ import kayfabe.adapter.outbound.orm.championship_orm  # noqa: E402, F401
 import kayfabe.adapter.outbound.orm.event_wiki_profile_orm  # noqa: E402, F401
 import kayfabe.adapter.outbound.orm.agent_prediction_orm  # noqa: E402, F401
 import kayfabe.adapter.outbound.orm.knowledge_chunk_orm  # noqa: E402, F401
+import kayfabe.adapter.outbound.orm.ple_career_result_orm  # noqa: E402, F401
 import kayfabe.adapter.outbound.orm.ple_orm  # noqa: E402, F401
 import kayfabe.adapter.outbound.orm.shop_orm  # noqa: E402, F401
 import kayfabe.adapter.outbound.orm.title_history_orm  # noqa: E402, F401

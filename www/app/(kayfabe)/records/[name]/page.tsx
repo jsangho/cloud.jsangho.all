@@ -10,12 +10,14 @@ import { WikiPageviewsChart } from "@/components/records/wiki-pageviews-chart";
 import { WweArenaShell } from "@/components/wwe-arena-shell";
 import { fetchCompetitorProfile, type CompetitorProfile } from "@/lib/records-api";
 import { fetchCompetitorTitleHistory } from "@/lib/title-history-api";
+import { fetchWrestlerPleRecord, type PleCareerRecord } from "@/lib/data-center-api";
 import type { TitleAcquisition } from "@/lib/title-history-api";
 
 type RecordDetailState = {
   loading: boolean;
   profile: CompetitorProfile | null;
   titleHistory: TitleAcquisition[];
+  career: PleCareerRecord | null;
   missing: boolean;
 };
 
@@ -23,6 +25,7 @@ const initialState: RecordDetailState = {
   loading: true,
   profile: null,
   titleHistory: [],
+  career: null,
   missing: false,
 };
 
@@ -47,12 +50,14 @@ export default function RecordDetailPage() {
       missing: false,
       profile: null,
       titleHistory: [],
+      career: null,
     });
 
     void (async () => {
-      const [profile, titleHistory] = await Promise.all([
+      const [profile, titleHistory, career] = await Promise.all([
         fetchCompetitorProfile(name),
         fetchCompetitorTitleHistory(name),
+        fetchWrestlerPleRecord(name),
       ]);
       if (cancelled) return;
       if (!profile) {
@@ -63,6 +68,7 @@ export default function RecordDetailPage() {
         loading: false,
         profile,
         titleHistory: titleHistory?.acquisitions ?? [],
+        career,
       });
     })();
 
@@ -108,7 +114,11 @@ export default function RecordDetailPage() {
           </div>
         ) : (
           <div className="flex flex-col gap-12">
-            <CompetitorRecordView profile={state.profile} titleHistory={state.titleHistory} />
+            <CompetitorRecordView
+              profile={state.profile}
+              titleHistory={state.titleHistory}
+              career={state.career}
+            />
             <WikiPageviewsChart name={state.profile.name} />
             <RelatedHeadlines
               heading="최근 기사"

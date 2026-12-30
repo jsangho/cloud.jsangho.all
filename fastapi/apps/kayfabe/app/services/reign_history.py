@@ -141,3 +141,202 @@ def missing_board_reigns(
         seen.add(key)  # 같은 실행 안에서도 두 번 넣지 않는다
         out.append(reign)
     return out
+
+
+# ---------------------------------------------------------------- 위키 역대 재위 + 이력
+#
+# 2026-12-30 사용자 — 「카멜로 헤이스 US 챔피언십 획득했었는데 표시가 안 보여. 다 맞춰줘」.
+#
+# `title_acquisitions`는 손으로 쓴 카탈로그 + 보드 스냅샷이라 **지나간 재위가 빠지고**
+# (Carmelo Hayes의 US 2025-12-19 · NXT · NXT North American 둘), **방어전이 획득으로
+# 적힌 행**도 있다(The Miz의 `WWE Championship · WrestleMania 27`은 방어였다 — 실제
+# 획득은 2010-11-22 Raw 캐시인). 위키 역대 재위(`title_reigns`)가 정본을 갖고 있다.
+#
+# 그래서 **읽을 때 합친다** — 이력 표를 고쳐 쓰지 않는다. 카탈로그를 다시 적재해도 틀린
+# 행이 돌아오지 않고, 위키 재위를 다시 받으면 그대로 따라온다.
+#
+#     위키 재위가 있는 벨트   위키 재위 전부 + 보드·경기에서 온 최근 행(위키에 아직 없는 것)
+#                             카탈로그 행은 버린다 — 위키가 대신한다
+#     그 밖의 벨트(폐지 등)    이력 행 그대로
+
+#: 팀 표기 안의 구성원. `The Vision (Austin Theory and Logan Paul/Bron Breakker)`.
+_TEAM_MEMBERS = re.compile(r"\(([^()]*)\)\s*$")
+#: 구성원 구분 — 쉼표 · `and` · `&` · 프리버드 규칙의 `/`.
+_MEMBER_SEPARATOR = re.compile(r"\s*(?:,|\band\b|&|/)\s*", re.IGNORECASE)
+
+#: 보드·경기 행과 위키 재위가 이 안쪽 날짜면 같은 재위다(테이프 딜레이로 하루~며칠 어긋난다).
+SAME_REIGN_TOLERANCE_DAYS = 10
+
+#: 현 벨트로 이어 붙이지만(`belt_lineage`) **위키 이력 문서에는 없는 옛 이름.** 위키의
+#: `Undisputed WWE Championship` 이력은 WWE 챔피언십 계보만 담고 유니버설은 따로 센다.
+#: 이 이름의 카탈로그 행은 위키가 대신하지 못하므로 남긴다.
+NOT_IN_WIKI_HISTORY = frozenset({"Universal Championship"})
+
+#: 현 벨트가 **옛 벨트의 이름을 물려받은 날.** 그 전 날짜로 이 이름이 적힌 카탈로그 행은
+#: 옛 벨트(1971~2010 World Tag Team)의 재위다 — 현 벨트의 위키 이력(2002년 WWE Tag Team
+#: 계보)에는 없으므로 남긴다. 예: CM Punk·Kofi Kingston 2008. World Heavyweight는 위키
+#: 이력이 2023년에 시작하므로 `history_start`가 이미 같은 일을 한다.
+NAME_REUSED_SINCE = {"World Tag Team Championship": "2024-04-06"}
+
+
+@dataclass(frozen=True)
+class WikiReign:
+    """`title_reigns` 한 행 중 이 규칙이 읽는 칸."""
+
+    belt_name: str
+    champion: str
+    won_on: str | None
+    """ISO. 위키가 날짜를 비운 행은 `None` — 앞 재위로 채운다(`_fill_dates`)."""
+    event: str | None
+    days: int | None = None
+    is_vacancy: bool = False
+
+
+@dataclass(frozen=True)
+class AcquisitionRecord:
+    """화면이 읽는 획득 한 건 — 이력 표의 행이거나 위키 재위에서 편 것."""
+
+    competitor_name: str
+    belt_name: str
+    won_at: str
+    source: str
+    won_at_slug: str | None = None
+    match_key: str | None = None
+
+
+def champion_people(champion: str) -> list[str]:
+    """재위 표기 → 사람 이름들.
+
+    `Carmelo Hayes` → 한 명 · `Penta and Je'Von Evans` → 두 명 ·
+    `The Vision (Austin Theory and Logan Paul/Bron Breakker)` → 괄호 안 세 명(팀 이름은 뺀다).
+    """
+    text = champion.strip()
+    inner = _TEAM_MEMBERS.search(text)
+    if inner:
+        text = inner.group(1)
+    return [p.strip() for p in _MEMBER_SEPARATOR.split(text) if p.strip()]
+
+
+def _ordinal(iso: str | None) -> int | None:
+    if not iso:
+        return None
+    parsed = _ISO_DATE.match(iso)
+    if not parsed:
+        return None
+    from datetime import date
+
+    return date(*(int(part) for part in parsed.groups())).toordinal()
+
+
+def _fill_dates(reigns: list[WikiReign]) -> list[WikiReign]:
+    """날짜 빈 재위 = 바로 앞 행(같은 벨트, 공석 포함)의 날짜 + 보유 일수.
+
+    2026-12-30 운영 실측 날짜 빈 재위 3건(The Miz·R-Truth WrestleMania XL 등)이 전부
+    이렇게 채워졌다. 앞 행이 없거나 일수가 없으면 비운 채 둔다 — 지어내지 않는다.
+    """
+    from datetime import date, timedelta
+
+    out: list[WikiReign] = []
+    for reign in reigns:
+        prev = out[-1] if out and out[-1].belt_name == reign.belt_name else None
+        if (
+            reign.won_on is None
+            and prev is not None
+            and prev.won_on
+            and prev.days is not None
+            and _ISO_DATE.match(prev.won_on)
+        ):
+            start = date.fromisoformat(prev.won_on) + timedelta(days=prev.days)
+            reign = WikiReign(
+                belt_name=reign.belt_name,
+                champion=reign.champion,
+                won_on=start.isoformat(),
+                event=reign.event,
+                days=reign.days,
+                is_vacancy=reign.is_vacancy,
+            )
+        out.append(reign)
+    return out
+
+
+def _fold(name: str) -> str:
+    return " ".join(name.split()).casefold()
+
+
+def merge_title_history(
+    *,
+    acquisitions: list[AcquisitionRecord],
+    reigns: list[WikiReign],
+    roster: dict[str, str],
+) -> list[AcquisitionRecord]:
+    """이력 행과 위키 역대 재위를 하나로 — 규칙은 위 머리말.
+
+    `roster`는 접은 이름(링네임·다른 링네임) → `wrestlers.name`. 재위 표기는 그 시절
+    이름이라(`Stardust`) 명부 이름으로 바꿔 적는다.
+
+    **위키 재위는 명부 선수와 이력에 이미 있던 사람만 편다.** 벨트 통계·벨트 상세가
+    같은 목록을 읽으므로, 위키 전체(레전드 수백 명)를 펴면 보유자 순위가 다른 화면이
+    된다 — 레전드의 재위는 벨트 페이지 「역대 재위」가 이미 보인다.
+
+    카탈로그 행은 **그 벨트의 위키 이력이 시작된 날 이후**일 때만 버린다 — 같은 이름을
+    쓰던 옛 벨트(2002~2013 World Heavyweight)의 재위는 위키 이력 문서에 없다.
+    """
+    history_start: dict[str, int] = {}
+    wiki: list[AcquisitionRecord] = []
+    by_person: dict[tuple[str, str], list[int]] = {}
+    any_belt: dict[str, list[int]] = {}
+    known = {_fold(row.competitor_name) for row in acquisitions} | set(roster)
+    for reign in _fill_dates(reigns):
+        if reign.is_vacancy:
+            continue
+        belt = belt_lineage.resolve_belt(reign.belt_name) or reign.belt_name
+        day = _ordinal(reign.won_on)
+        if day is not None:
+            history_start[belt] = min(history_start.get(belt, day), day)
+        for person in champion_people(reign.champion):
+            if _fold(person) not in known:
+                continue
+            name = roster.get(_fold(person), person)
+            wiki.append(
+                AcquisitionRecord(
+                    competitor_name=name,
+                    belt_name=reign.belt_name,
+                    won_at=format_won_at(reign.event, reign.won_on)
+                    if reign.won_on
+                    else (reign.event or ""),
+                    source="wiki",
+                )
+            )
+            if day is not None:
+                by_person.setdefault((_fold(name), belt), []).append(day)
+                any_belt.setdefault(_fold(name), []).append(day)
+
+    kept: list[AcquisitionRecord] = []
+    for row in acquisitions:
+        belt = belt_lineage.resolve_belt(row.belt_name) or row.belt_name
+        start = history_start.get(belt)
+        if start is None or row.belt_name in NOT_IN_WIKI_HISTORY:
+            kept.append(row)
+            continue
+        day = _ordinal(won_at_to_date(row.won_at))
+        if row.source.startswith("real"):
+            reused = _ordinal(NAME_REUSED_SINCE.get(row.belt_name))
+            if reused is not None:
+                start = max(start, reused)
+            if day is None or day >= start:
+                continue  # 위키가 대신한다
+            # 옛 이름이 계보표와 다르게 갈린 같은 재위(Cody Rhodes 2010-09-19 — 카탈로그
+            # `WWE Tag Team Championship`, 위키 `World Tag Team Championship`).
+            if any(
+                abs(d - day) <= 1 for d in any_belt.get(_fold(row.competitor_name), [])
+            ):
+                continue
+            kept.append(row)
+            continue
+        days = by_person.get((_fold(row.competitor_name), belt), [])
+        if day is not None and any(
+            abs(d - day) <= SAME_REIGN_TOLERANCE_DAYS for d in days
+        ):
+            continue  # 위키에 이미 있는 재위
+        kept.append(row)
+    return wiki + kept

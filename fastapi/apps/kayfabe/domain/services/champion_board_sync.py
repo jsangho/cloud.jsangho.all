@@ -21,6 +21,12 @@ PLE는 `apply_results`의 기준일 관문이 건너뛴다 — 위키가 이미 
 - **위키에 없는 벨트는 지우지 않는다.** 폐지인지 문서 누락인지 표가 말해 주지 않으므로
   `missing_on_wiki`로 알리고 사람이 정한다 — Speed 벨트 둘이 그렇게 걸려 폐지로 확인돼
   카탈로그에서 지워졌다(2026-09-29).
+- **방영 전 녹화 회차의 교체는 올리지 않는다**(2026-12-30 사용자 — 「녹화 에피소드여서
+  아직 안 나왔잖아」). SmackDown은 며칠 먼저 녹화하고, 위키는 녹화 당일 스포일러로
+  표를 고친다(Charlotte Flair · 12/28 녹화 · 1/1 방영). 행의 `airs_on`이 기준일 이후거나
+  **같은 날**이면 보드를 그대로 두고 `not_aired`로 알린다. 같은 날도 막는 이유는
+  기준일이 UTC 날짜라서다 — 미국 금요일 밤 방송은 UTC로 다음 날 새벽이다. 방영일이
+  지나면 다음 동기화가 그대로 올린다(획득일은 여전히 경기일 — 재는 자를 바꾸지 않는다).
 - **보드에 없는 위키 행도 추가하지 않는다.** 보드 한 줄에는 위키가 안 주는 칸
   (`brand_id`·`tier`)이 있어서 지어내야 하고, 새 벨트가 생기는 일은 드물다.
 
@@ -68,6 +74,8 @@ class WikiSyncPlan:
     missing_on_wiki: tuple[str, ...] = ()
     #: 보드에 없던 위키 벨트. 추가하지 않고 알린다.
     unmatched_wiki: tuple[str, ...] = ()
+    #: 방영 전 녹화 회차라 미룬 벨트 이름.
+    not_aired: tuple[str, ...] = ()
 
 
 def plan_wiki_sync(
@@ -93,6 +101,7 @@ def plan_wiki_sync(
     updated: list[BoardUpdate] = []
     unchanged: list[str] = []
     missing: list[str] = []
+    not_aired: list[str] = []
     matched: set[str] = set()
 
     for reign in baseline:
@@ -108,6 +117,15 @@ def plan_wiki_sync(
             # 획득일을 못 읽은 행이다. 챔피언만 바꾸면 "언제부터"가 거짓이 되므로
             # 아무것도 안 바꾸고 못 읽은 것으로 남긴다.
             missing.append(reign.belt_name)
+            reigns.append(reign)
+            continue
+
+        if (
+            row.airs_on is not None
+            and row.airs_on >= as_of
+            and not _same_reign(reign, row)
+        ):
+            not_aired.append(reign.belt_name)
             reigns.append(reign)
             continue
 
@@ -157,6 +175,7 @@ def plan_wiki_sync(
         unchanged=tuple(unchanged),
         missing_on_wiki=tuple(missing),
         unmatched_wiki=unmatched,
+        not_aired=tuple(not_aired),
     )
 
 

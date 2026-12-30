@@ -119,6 +119,8 @@ def print_plan(plan: WikiSyncPlan) -> None:
         print(f"  [위키에 없음] {', '.join(plan.missing_on_wiki)}")
     if plan.unmatched_wiki:
         print(f"  [보드에 없음] {', '.join(plan.unmatched_wiki)}")
+    if plan.not_aired:
+        print(f"  [방영 전 — 미룸] {', '.join(plan.not_aired)}")
     print(
         f"기준일 {plan.as_of} · 갱신 {len(plan.updated)} · 그대로 {len(plan.unchanged)} · "
         f"위키에 없음 {len(plan.missing_on_wiki)} · 보드에 없음 {len(plan.unmatched_wiki)}"

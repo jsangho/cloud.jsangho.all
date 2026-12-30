@@ -59,7 +59,7 @@ class TestResolve:
     def test_former_name_resolves_to_its_successor(self) -> None:
         assert (
             belt_lineage.resolve_belt("Raw Women's Championship")
-            == "Women's World Championship"
+            == "WWE Women's Championship"
         )
 
     def test_retired_name_resolves_to_nothing(self) -> None:

@@ -42,6 +42,7 @@ from kayfabe.app.dtos.data_center_dto import (
 from kayfabe.app.ports.input.data_center_use_case import DataCenterUseCase
 from kayfabe.app.ports.output.data_center_repository import DataCenterRepository
 from kayfabe.app.services import data_center_stats as stats
+from kayfabe.domain.services.ple_career_results import YearRecord
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -133,10 +134,12 @@ class DataCenterInteractor(DataCenterUseCase):
             query.page,
         )
         wrestlers = await self._repo.list_wrestlers()
-        matches = await self._repo.list_matches()
         titles = await self._repo.list_title_acquisitions()
+        # **카드의 전적은 역대 PLE 통산이다**(2026-12-30 사용자 요청) — 이 사이트가
+        # 예측한 2026년 경기만 세던 것을 위키 결과표 전체로 바꿨다. 승률 순위(분석)는
+        # 여전히 사이트 경기로 센다.
+        careers = await self._repo.career_ple_records()
 
-        records = stats.records_by_wrestler(matches)
         title_counts = stats.titles_by_wrestler(titles)
         brands = stats.known_brands(wrestlers)
 
@@ -160,7 +163,7 @@ class DataCenterInteractor(DataCenterUseCase):
             differs = stats.hometown_differs(row.birth_place, row.billed_from)
             if only_differs and not differs:
                 continue
-            record = records.get(stats.normalize(row.name), stats.RecordCount())
+            record = careers.get(row.name, YearRecord(year=0))
             rows.append(
                 WrestlerRowResponse(
                     name=row.name,
@@ -172,7 +175,7 @@ class DataCenterInteractor(DataCenterUseCase):
                     hometown_differs=differs,
                     finisher=row.finisher,
                     stable_team=row.stable_team,
-                    matches=record.total,
+                    matches=record.matches,
                     wins=record.wins,
                     losses=record.losses,
                     win_rate=record.win_rate,

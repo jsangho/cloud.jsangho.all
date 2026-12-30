@@ -1,0 +1,58 @@
+"""역대 PLE 전적 라우터 — 기록 페이지의 연도별 전적 표.
+
+`/data-center` 아래에 둔다 — 공개 캐시 목록(`data-center/.+`)이 그대로 덮는다.
+"""
+
+from __future__ import annotations
+
+import logging
+
+from fastapi import APIRouter, Depends, HTTPException
+
+from kayfabe.adapter.inbound.api.schemas.ple_career_record_schema import (
+    PleCareerRecordSchema,
+    PleYearRecordSchema,
+)
+from kayfabe.app.dtos.ple_career_record_dto import PleYearRecordResponse
+from kayfabe.app.ports.input.ple_career_record_use_case import PleCareerRecordUseCase
+from kayfabe.dependencies.ple_career_record_provider import (
+    get_ple_career_record_use_case,
+)
+
+logger = logging.getLogger("uvicorn.error")
+
+ple_career_record_router = APIRouter(prefix="/data-center", tags=["data-center"])
+
+
+def _year(dto: PleYearRecordResponse) -> PleYearRecordSchema:
+    return PleYearRecordSchema(
+        year=dto.year,
+        wins=dto.wins,
+        losses=dto.losses,
+        draws=dto.draws,
+        win_rate=dto.win_rate,
+    )
+
+
+@ple_career_record_router.get(
+    "/wrestlers/{wrestler_name}/ple-record",
+    response_model=PleCareerRecordSchema,
+    response_model_by_alias=True,
+)
+async def get_wrestler_ple_record(
+    wrestler_name: str,
+    use_case: PleCareerRecordUseCase = Depends(get_ple_career_record_use_case),
+):
+    """역대 PLE 통산·연도별 전적(위키 결과표 기준). 기록이 없으면 404."""
+    logger.info(
+        "[PleCareerRecordRouter] get_wrestler_ple_record | name=%s", wrestler_name
+    )
+    result = await use_case.get_record(wrestler_name)
+    if result is None:
+        raise HTTPException(status_code=404, detail="PLE 전적이 없습니다")
+    return PleCareerRecordSchema(
+        name=result.name,
+        article_title=result.article_title,
+        total=_year(result.total),
+        years=[_year(y) for y in result.years],
+    )

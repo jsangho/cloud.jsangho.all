@@ -338,3 +338,38 @@ class TestUnreadableRows:
         assert row.champions == ()
         assert row.won_at == "2026-12-21"
         assert row.won_event is None
+
+
+_TAPED_ROW = """{|
+|-
+| WWE Women's United States Championship
+| 100px
+| Charlotte Flair
+| 1
+| December 28, 2026
+| {{age in days|December 28, 2026}}
+| Tampa, Florida
+| align=left | Defeated Jacy Jayne on SmackDown. WWE will begin recognizing Flair's reign on January 1, 2027, when the episode airs on tape delay.
+|
+|}
+"""
+
+
+class TestAirDate:
+    """녹화 회차의 방영일 — 위키 개정본 1393854052(2026-12-30)의 Flair 행."""
+
+    def test_upcoming_air_date_is_read_and_won_at_stays_the_match_day(self) -> None:
+        row = _row(_TAPED_ROW, "WWE Women's United States Championship")
+
+        assert row.won_at == "2026-12-28"
+        assert row.airs_on == "2027-01-01"
+        assert row.won_event == "SmackDown"
+
+    def test_already_aired_evolve_row_reads_its_recognized_date(self) -> None:
+        row = _row(_EVOLVE_TABLE, "WWE Evolve Men's Championship")
+
+        assert row.airs_on is not None
+        assert row.airs_on > row.won_at
+
+    def test_live_reign_has_no_air_date(self) -> None:
+        assert _row(_RAW_TABLE, "World Heavyweight Championship").airs_on is None

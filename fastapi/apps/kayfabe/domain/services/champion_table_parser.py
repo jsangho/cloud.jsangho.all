@@ -140,6 +140,17 @@ _POSSESSIVE_TAIL = re.compile(r"['’]s$")
 #: 대회명이 한 칸에 이 길이로 들어오는 일은 없다. 넘으면 문장을 집은 것이다.
 _EVENT_MAX_LENGTH = 60
 
+#: Notes의 **방영일** — WWE가 재위를 인정하기 시작하는 날. 녹화 회차에만 있다.
+#:
+#:     WWE will begin recognizing Flair's reign on January 1, 2027, when the episode
+#:     airs on tape delay.                                  (아직 방영 전 · 2026-12-30)
+#:     WWE recognizes Lewis' reign as beginning on June 24, 2026, ... aired on tape delay.
+_AIR_DATE_IN_NOTES = re.compile(
+    r"recogni[sz]\w*\b[^.]*?\b((?:January|February|March|April|May|June|July|August|"
+    r"September|October|November|December)\s+\d{1,2},\s*\d{4})",
+    re.IGNORECASE,
+)
+
 
 @dataclass(frozen=True)
 class WikiChampionRow:
@@ -152,6 +163,9 @@ class WikiChampionRow:
     won_at: str
     #: 획득 대회. Notes 문장에서 뽑으므로 **못 뽑으면 `None`이다** — 지어내지 않는다.
     won_event: str | None = None
+    #: 녹화 회차의 방영일(`YYYY-MM-DD`). Notes가 "WWE가 이날부터 인정한다"고 적을 때만
+    #: 있다. **이날이 지나기 전에는 보드에 올리지 않는다** — 방송 전 스포일러다.
+    airs_on: str | None = None
 
 
 def parse_champion_table(wikitext: str) -> tuple[WikiChampionRow, ...]:
@@ -190,6 +204,7 @@ def _parse_row(chunk: str) -> WikiChampionRow | None:
 
     won_at = ""
     won_event: str | None = None
+    airs_on: str | None = None
     for cell in rest[1:]:
         if not won_at:
             won_at = _iso_date(cell)
@@ -197,6 +212,10 @@ def _parse_row(chunk: str) -> WikiChampionRow | None:
                 continue
         if won_at and won_event is None:
             won_event = _event_from_notes(cell)
+        if won_at and airs_on is None:
+            aired = _AIR_DATE_IN_NOTES.search(cell)
+            if aired:
+                airs_on = _iso_date(_WHITESPACE.sub(" ", aired.group(1))) or None
 
     return WikiChampionRow(
         belt_name=belt,
@@ -204,6 +223,7 @@ def _parse_row(chunk: str) -> WikiChampionRow | None:
         team_name=team_name,
         won_at=won_at,
         won_event=won_event,
+        airs_on=airs_on,
     )
 
 

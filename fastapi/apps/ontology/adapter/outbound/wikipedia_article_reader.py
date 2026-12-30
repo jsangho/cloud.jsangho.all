@@ -102,6 +102,7 @@ class WikipediaArticleReader(WikiArticlePort):
             line=_heading(raw),
             text=reduce_markup(raw),
             revision_id=str(revid) if revid else None,
+            raw_text=raw,
         )
 
     async def _parse(self, params: dict[str, str]) -> dict | None:

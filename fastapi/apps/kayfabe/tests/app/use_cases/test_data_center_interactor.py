@@ -23,6 +23,7 @@ from kayfabe.app.services.data_center_stats import (
     WrestlerRow,
 )
 from kayfabe.app.use_cases.data_center_interactor import DataCenterInteractor
+from kayfabe.domain.services.ple_career_results import YearRecord
 
 
 def _card(left: str, right: str) -> str:
@@ -62,7 +63,9 @@ class FakeRepository(DataCenterRepository):
         staff: list[StaffRow] | None = None,
         events: tuple[int, int] = (2, 1),
         belts: int = 18,
+        careers: dict[str, YearRecord] | None = None,
     ) -> None:
+        self._careers = careers or {}
         self._wrestlers = wrestlers or []
         self._matches = matches or []
         self._titles = titles or []
@@ -84,6 +87,9 @@ class FakeRepository(DataCenterRepository):
 
     async def list_title_acquisitions(self) -> list[TitleRow]:
         return list(self._titles)
+
+    async def career_ple_records(self) -> dict[str, YearRecord]:
+        return dict(self._careers)
 
     async def count_overview(self) -> OverviewCounts:
         # 개수는 **같은 가짜 행에서** 센다 — 운영의 COUNT와 같은 답이어야 한다.
@@ -143,12 +149,25 @@ class TestOverviewCountsWhatItRead:
 
 class TestWrestlerPage:
     @pytest.mark.asyncio
-    async def test_records_ride_along(self, interactor: DataCenterInteractor) -> None:
-        page = await interactor.list_wrestlers(WrestlerPageQuery())
+    async def test_records_are_career_ple_totals(self) -> None:
+        """카드 전적은 사이트 경기가 아니라 역대 PLE 통산이다(무승부는 경기 수에만)."""
+        repo = FakeRepository(
+            wrestlers=WRESTLERS,
+            matches=MATCHES,
+            titles=TITLES,
+            careers={"Cody Rhodes": YearRecord(year=0, wins=30, losses=10, draws=2)},
+        )
+        page = await DataCenterInteractor(data_center_repository=repo).list_wrestlers(
+            WrestlerPageQuery()
+        )
         by_name = {row.name: row for row in page.items}
-        assert by_name["Cody Rhodes"].wins == 1
-        assert by_name["Seth Rollins"].losses == 2
-        assert by_name["Cody Rhodes"].titles == 2
+        cody = by_name["Cody Rhodes"]
+        assert (cody.wins, cody.losses, cody.matches) == (30, 10, 42)
+        assert cody.win_rate == 0.75
+        assert cody.titles == 2
+        # 통산 기록이 없는 선수는 사이트 경기가 있어도 비어 있다 — 출처를 섞지 않는다.
+        assert by_name["Seth Rollins"].matches == 0
+        assert by_name["Seth Rollins"].win_rate is None
 
     @pytest.mark.asyncio
     async def test_a_wrestler_without_matches_has_no_win_rate(self) -> None:
