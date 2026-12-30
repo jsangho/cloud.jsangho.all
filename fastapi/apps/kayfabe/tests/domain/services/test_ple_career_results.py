@@ -5,7 +5,9 @@ from __future__ import annotations
 from kayfabe.domain.services.ple_career_results import (
     YearRecord,
     career_total,
+    display_title,
     is_wwe_promoted,
+    match_order,
     parse_match_line,
     parse_ple_event_list,
     parse_results_tables,
@@ -240,3 +242,22 @@ def test_glossary_links_are_not_people() -> None:
     )
     assert m is not None
     assert m.losers == ("Seth Rollins",)
+
+
+def test_display_title_and_card_order() -> None:
+    assert display_title("Gunther (wrestler)") == "Gunther"
+    assert display_title("Asuka (wrestler)") == "Asuka"
+    assert display_title("Seth Rollins") == "Seth Rollins"
+    keys = ["t1m10", "t1m2", "t2m1", "t1m1"]
+    assert sorted(keys, key=match_order) == ["t1m1", "t1m2", "t1m10", "t2m1"]
+
+
+def test_nested_team_inside_a_team_is_not_a_person() -> None:
+    m = parse_match_line(
+        "[[The Bloodline (professional wrestling)|The OG Bloodline]] ([[Roman Reigns]], "
+        "[[The Usos]] ([[Jey Uso]] and [[Jimmy Uso]]), and [[Sami Zayn]]) defeated "
+        "[[Solo Sikoa]] and [[Jacob Fatu]] by [[pinfall]]",
+        key="t1m6",
+    )
+    assert m is not None
+    assert m.winners == ("Roman Reigns", "Jey Uso", "Jimmy Uso", "Sami Zayn")

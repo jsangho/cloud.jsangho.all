@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from sqlalchemy import case, delete, func, select
+from sqlalchemy import case, delete, func, select, tuple_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from kayfabe.adapter.outbound.orm.ple_career_result_orm import PleCareerResultModel
@@ -19,7 +19,12 @@ from kayfabe.app.ports.output.ple_career_result_repository import (
     CareerResultRow,
     PleCareerResultRepository,
 )
-from kayfabe.domain.services.ple_career_results import YearRecord
+from kayfabe.domain.services.ple_career_results import (
+    CareerMatchEntry,
+    MatchSide,
+    YearRecord,
+    match_order,
+)
 
 
 def outcome_counts():
@@ -113,3 +118,58 @@ class PleCareerResultPgRepository(
                 YearRecord(year=y, wins=int(w), losses=int(lo), draws=int(d))
             )
         return result
+
+    async def year_matches(
+        self, article_title: str, year: int
+    ) -> list[CareerMatchEntry]:
+        r = PleCareerResultModel
+        mine = (
+            select(r.event_title, r.match_key)
+            .where(r.article_title == article_title, r.event_year == year)
+            .subquery()
+        )
+        rows = (
+            await self.db.execute(
+                select(
+                    r.id,
+                    r.event_title,
+                    r.match_key,
+                    r.article_title,
+                    r.outcome,
+                    WrestlerWikiProfileModel.wrestler_name,
+                )
+                .where(
+                    r.event_year == year,
+                    tuple_(r.event_title, r.match_key).in_(
+                        select(mine.c.event_title, mine.c.match_key)
+                    ),
+                )
+                .outerjoin(
+                    WrestlerWikiProfileModel,
+                    WrestlerWikiProfileModel.article_title == r.article_title,
+                )
+                .order_by(r.id)
+            )
+        ).all()
+        # 대회 순서는 **적재 순서**(목록 문서 순 = 날짜 순)다 — 표에 날짜 칸이 없다.
+        first_id: dict[str, int] = {}
+        grouped: dict[tuple[str, str], list[MatchSide]] = {}
+        for row_id, event, key, title, outcome, wrestler in rows:
+            first_id.setdefault(event, row_id)
+            sides = grouped.setdefault((event, key), [])
+            if all(s.article_title != title for s in sides):
+                sides.append(MatchSide(title, outcome, wrestler))
+        entries = [
+            CareerMatchEntry(
+                event_title=event,
+                match_key=key,
+                outcome=next(
+                    s.outcome for s in sides if s.article_title == article_title
+                ),
+                people=tuple(sides),
+            )
+            for (event, key), sides in grouped.items()
+        ]
+        return sorted(
+            entries, key=lambda e: (first_id[e.event_title], match_order(e.match_key))
+        )

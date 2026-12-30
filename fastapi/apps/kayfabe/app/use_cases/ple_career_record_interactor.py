@@ -9,13 +9,20 @@ from kayfabe.app.dtos.ple_career_record_dto import (
     PleCareerRecordResponse,
     PleLeaderboardResponse,
     PleLeaderRowResponse,
+    PleMatchPersonResponse,
+    PleMatchResponse,
+    PleYearMatchesResponse,
     PleYearRecordResponse,
 )
 from kayfabe.app.ports.input.ple_career_record_use_case import PleCareerRecordUseCase
 from kayfabe.app.ports.output.ple_career_record_read_repository import (
     PleCareerRecordReadRepository,
 )
-from kayfabe.domain.services.ple_career_results import YearRecord, career_total
+from kayfabe.domain.services.ple_career_results import (
+    MatchSide,
+    YearRecord,
+    career_total,
+)
 from kayfabe.domain.services.ple_leaderboards import ple_leaderboards
 
 logger = logging.getLogger("uvicorn.error")
@@ -29,6 +36,14 @@ def _year(record: YearRecord) -> PleYearRecordResponse:
         draws=record.draws,
         win_rate=record.win_rate,
     )
+
+
+def _people(sides: tuple[MatchSide, ...], outcome: str) -> list[PleMatchPersonResponse]:
+    return [
+        PleMatchPersonResponse(name=s.display_name, wrestler_name=s.wrestler_name)
+        for s in sides
+        if s.outcome == outcome
+    ]
 
 
 class PleCareerRecordInteractor(PleCareerRecordUseCase):
@@ -77,3 +92,34 @@ class PleCareerRecordInteractor(PleCareerRecordUseCase):
             )
             for b in boards
         ]
+
+    async def year_matches(
+        self, wrestler_name: str, year: int
+    ) -> PleYearMatchesResponse | None:
+        name = wrestler_name.strip()
+        title = await self._repository.article_title(name)
+        if title is None:
+            return None
+        entries = await self._repository.year_matches(title, year)
+        logger.info(
+            "[PleCareerRecordInteractor] year_matches | name=%s year=%d count=%d",
+            name,
+            year,
+            len(entries),
+        )
+        if not entries:
+            return None
+        return PleYearMatchesResponse(
+            name=name,
+            year=year,
+            matches=[
+                PleMatchResponse(
+                    event_title=e.event_title,
+                    outcome=e.outcome,
+                    winners=_people(e.people, "win"),
+                    losers=_people(e.people, "loss"),
+                    drawn=_people(e.people, "draw"),
+                )
+                for e in entries
+            ],
+        )

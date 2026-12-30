@@ -40,3 +40,28 @@ class PleLeaderboardResponse:
     title: str
     note: str
     rows: list[PleLeaderRowResponse]
+
+
+@dataclass(frozen=True)
+class PleMatchPersonResponse:
+    name: str
+    #: 명부 선수면 그 이름(기록 페이지 링크용). 아니면 `None`.
+    wrestler_name: str | None
+
+
+@dataclass(frozen=True)
+class PleMatchResponse:
+    event_title: str
+    #: 이 선수의 결과 — `win` · `loss` · `draw`.
+    outcome: str
+    winners: list[PleMatchPersonResponse]
+    losers: list[PleMatchPersonResponse]
+    #: 무승부·무효면 여기에 모두 — 편을 가를 수 없다.
+    drawn: list[PleMatchPersonResponse]
+
+
+@dataclass(frozen=True)
+class PleYearMatchesResponse:
+    name: str
+    year: int
+    matches: list[PleMatchResponse]

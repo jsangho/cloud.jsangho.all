@@ -10,7 +10,11 @@ from kayfabe.app.ports.output.ple_career_record_read_repository import (
 from kayfabe.app.use_cases.ple_career_record_interactor import (
     PleCareerRecordInteractor,
 )
-from kayfabe.domain.services.ple_career_results import YearRecord
+from kayfabe.domain.services.ple_career_results import (
+    CareerMatchEntry,
+    MatchSide,
+    YearRecord,
+)
 
 
 class FakeRepository(PleCareerRecordReadRepository):
@@ -23,6 +27,24 @@ class FakeRepository(PleCareerRecordReadRepository):
 
     async def yearly(self, article_title: str) -> list[YearRecord]:
         return list(self._years.get(article_title, []))
+
+    async def year_matches(
+        self, article_title: str, year: int
+    ) -> list[CareerMatchEntry]:
+        if (article_title, year) != ("Gunther (wrestler)", 2024):
+            return []
+        return [
+            CareerMatchEntry(
+                event_title="SummerSlam (2024)",
+                match_key="t1m3",
+                outcome="win",
+                people=(
+                    MatchSide("Gunther (wrestler)", "win", "Gunther"),
+                    MatchSide("Randy Orton", "loss", "Randy Orton"),
+                    MatchSide("Ludwig Kaiser", "loss", None),
+                ),
+            )
+        ]
 
     async def roster_yearly(self) -> dict[str, list[YearRecord]]:
         by_title = {t: n for n, t in self._titles.items()}
@@ -63,3 +85,22 @@ async def test_leaderboards_name_the_roster_wrestler() -> None:
     boards = await PleCareerRecordInteractor(repository=repo).leaderboards()
     wins = next(b for b in boards if b.key == "career-wins")
     assert [(r.name, r.value) for r in wins.rows] == [("Gunther", 7)]
+
+
+@pytest.mark.asyncio
+async def test_year_matches_split_sides_and_link_roster_names() -> None:
+    repo = FakeRepository({"Gunther": "Gunther (wrestler)"}, {})
+    result = await PleCareerRecordInteractor(repository=repo).year_matches(
+        "Gunther", 2024
+    )
+    assert result is not None
+    (match,) = result.matches
+    assert match.outcome == "win"
+    assert [(p.name, p.wrestler_name) for p in match.winners] == [
+        ("Gunther", "Gunther")
+    ]
+    assert [p.name for p in match.losers] == ["Randy Orton", "Ludwig Kaiser"]
+    assert (
+        await PleCareerRecordInteractor(repository=repo).year_matches("Gunther", 1999)
+        is None
+    )

@@ -13,9 +13,15 @@ from kayfabe.adapter.inbound.api.schemas.ple_career_record_schema import (
     PleCareerRecordSchema,
     PleLeaderboardSchema,
     PleLeaderRowSchema,
+    PleMatchPersonSchema,
+    PleMatchSchema,
+    PleYearMatchesSchema,
     PleYearRecordSchema,
 )
-from kayfabe.app.dtos.ple_career_record_dto import PleYearRecordResponse
+from kayfabe.app.dtos.ple_career_record_dto import (
+    PleMatchPersonResponse,
+    PleYearRecordResponse,
+)
 from kayfabe.app.ports.input.ple_career_record_use_case import PleCareerRecordUseCase
 from kayfabe.dependencies.ple_career_record_provider import (
     get_ple_career_record_use_case,
@@ -87,3 +93,37 @@ async def get_ple_leaderboards(
         )
         for b in boards
     ]
+
+
+def _person(dto: PleMatchPersonResponse) -> PleMatchPersonSchema:
+    return PleMatchPersonSchema(name=dto.name, wrestler_name=dto.wrestler_name)
+
+
+@ple_career_record_router.get(
+    "/wrestlers/{wrestler_name}/ple-record/{year}",
+    response_model=PleYearMatchesSchema,
+    response_model_by_alias=True,
+)
+async def get_wrestler_ple_year_matches(
+    wrestler_name: str,
+    year: int,
+    use_case: PleCareerRecordUseCase = Depends(get_ple_career_record_use_case),
+):
+    """그해 PLE 경기 목록 — 연도별 전적 표의 팝업. 그해 경기가 없으면 404."""
+    result = await use_case.year_matches(wrestler_name, year)
+    if result is None:
+        raise HTTPException(status_code=404, detail="그해 PLE 경기가 없습니다")
+    return PleYearMatchesSchema(
+        name=result.name,
+        year=result.year,
+        matches=[
+            PleMatchSchema(
+                event_title=m.event_title,
+                outcome=m.outcome,
+                winners=[_person(p) for p in m.winners],
+                losers=[_person(p) for p in m.losers],
+                drawn=[_person(p) for p in m.drawn],
+            )
+            for m in result.matches
+        ],
+    )
