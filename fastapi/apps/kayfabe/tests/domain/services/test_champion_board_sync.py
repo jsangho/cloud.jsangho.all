@@ -294,3 +294,52 @@ class TestBoardShape:
         assert plan.updated == ()
         assert plan.unchanged == ("World Heavyweight Championship",)
         assert plan.as_of == AS_OF
+
+
+class TestTapedEpisodeNotYetAired:
+    """방영 전 녹화 회차의 교체는 보드에 올리지 않는다(2026-12-30 사용자 결정)."""
+
+    _BOARD = (
+        TitleReign(
+            belt_name="Women's United States Championship",
+            champions=("Jacy Jayne",),
+            won_at="2026-08-14",
+            won_event="SmackDown",
+        ),
+    )
+
+    @staticmethod
+    def _flair(airs_on: str | None) -> WikiChampionRow:
+        return WikiChampionRow(
+            belt_name="WWE Women's United States Championship",
+            champions=("Charlotte Flair",),
+            team_name=None,
+            won_at="2026-12-28",
+            won_event="SmackDown",
+            airs_on=airs_on,
+        )
+
+    def _plan(self, as_of: str, airs_on: str | None = "2027-01-01"):
+        return plan_wiki_sync(
+            self._BOARD,
+            [self._flair(airs_on)],
+            as_of=as_of,
+            aliases=WIKI_BELT_ALIASES,
+        )
+
+    def test_change_is_held_before_and_on_the_air_date(self) -> None:
+        for as_of in ("2026-12-30", "2027-01-01"):
+            plan = self._plan(as_of)
+            assert plan.reigns[0].champions == ("Jacy Jayne",)
+            assert plan.not_aired == ("Women's United States Championship",)
+            assert plan.updated == ()
+
+    def test_change_lands_the_day_after_with_the_match_day_as_won_at(self) -> None:
+        plan = self._plan("2027-01-02")
+        assert plan.reigns[0].champions == ("Charlotte Flair",)
+        assert plan.reigns[0].won_at == "2026-12-28"
+        assert plan.not_aired == ()
+
+    def test_live_change_without_air_date_lands_at_once(self) -> None:
+        plan = self._plan("2026-12-30", airs_on=None)
+        assert plan.reigns[0].champions == ("Charlotte Flair",)
