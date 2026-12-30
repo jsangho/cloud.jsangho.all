@@ -44,8 +44,12 @@ BELT_LINEAGE: dict[str, str] = {
     # 개명·통합.
     "WWE Championship": "Undisputed WWE Championship",  # 2022 통합 후 개명
     "Universal Championship": "Undisputed WWE Championship",  # 2022 통합되며 소멸
-    "Raw Women's Championship": "Women's World Championship",  # 2023 개명
-    "SmackDown Women's Championship": "WWE Women's Championship",  # 2023 개명
+    # 2023 개명 — **Raw 쪽이 WWE Women's, SmackDown 쪽이 Women's World다.** 둘이
+    # 서로 바뀌어 있었다(2026-12-30 위키 역대 재위로 확인: Charlotte Flair의 2016년 Raw
+    # 여자 재위가 `WWE Women's Championship` 이력 문서에 있다). 이름이 브랜드와
+    # 엇갈리는 것은 2023 드래프트로 벨트가 브랜드를 옮겼기 때문이다.
+    "Raw Women's Championship": "WWE Women's Championship",
+    "SmackDown Women's Championship": "Women's World Championship",
     "Raw Tag Team Championship": "World Tag Team Championship",  # 2024 개명
     "SmackDown Tag Team Championship": "WWE Tag Team Championship",  # 2024 개명
 }

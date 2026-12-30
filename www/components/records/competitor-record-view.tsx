@@ -6,6 +6,8 @@ import { useMemo, useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
 import { SectionHeading } from "@/components/section-heading";
+import { PleYearRecordTable } from "@/components/records/ple-year-record";
+import type { PleCareerRecord } from "@/lib/data-center-api";
 import { WrestlerWikiIntro } from "@/components/records/wrestler-wiki-intro";
 import { PleLogoPlate } from "@/components/wwe-logos";
 import { cn } from "@/lib/utils";
@@ -110,14 +112,20 @@ function Tape({ label, value }: { label: string; value: string }) {
 function Hero({
   profile,
   beltCounts,
+  career,
 }: {
   profile: CompetitorProfile;
+  career: PleCareerRecord | null;
   beltCounts: [string, number][];
 }) {
   const info = resolveCompetitorInfo(profile.name);
   const members = info.members.map((m) => m.ringName).filter(Boolean);
   const photo = wrestlerPhoto(profile.name);
-  const { wins, losses, noContest, championAppearances } = profile.summary;
+  const { championAppearances } = profile.summary;
+  // 통산 기록이 있으면 그것을, 없으면 이 사이트가 다룬 경기를 센다 — 라벨이 출처를 말한다.
+  const wins = career ? career.total.wins : profile.summary.wins;
+  const losses = career ? career.total.losses : profile.summary.losses;
+  const noContest = career ? career.total.draws : profile.summary.noContest;
   const decided = wins + losses;
 
   const tape = [
@@ -148,7 +156,10 @@ function Hero({
           )}
           <h1 className="font-sport mt-1 text-6xl leading-[0.9] sm:text-8xl">{info.ringName}</h1>
 
-          <div className="mt-6 flex flex-wrap items-end gap-x-10 gap-y-4">
+          <p className="mt-6 text-xs text-muted-foreground">
+            {career ? "PLE 통산 전적 · 위키백과 결과표 기준" : "KAYFABE가 다룬 PLE 경기 전적"}
+          </p>
+          <div className="mt-1 flex flex-wrap items-end gap-x-10 gap-y-4">
             <p className="text-5xl font-bold tabular-nums leading-none sm:text-6xl">
               {wins}
               <span className="ml-1 text-xl font-semibold text-muted-foreground">승</span>
@@ -157,7 +168,9 @@ function Hero({
               {noContest > 0 && (
                 <>
                   <span className="ml-3">{noContest}</span>
-                  <span className="ml-1 text-xl font-semibold text-muted-foreground">무효</span>
+                  <span className="ml-1 text-xl font-semibold text-muted-foreground">
+                    {career ? "무·무효" : "무효"}
+                  </span>
                 </>
               )}
             </p>
@@ -294,9 +307,12 @@ function Chip({
 export function CompetitorRecordView({
   profile,
   titleHistory = [],
+  career = null,
 }: {
   profile: CompetitorProfile;
   titleHistory?: TitleAcquisition[];
+  /** 역대 PLE 통산 전적. 있으면 히어로 숫자가 이것이다 — 목록 카드와 같은 값. */
+  career?: PleCareerRecord | null;
 }) {
   const [state, setState] = useState<CompetitorRecordViewState>(initialState);
   const patchState = (patch: Partial<CompetitorRecordViewState>) =>
@@ -389,16 +405,18 @@ export function CompetitorRecordView({
 
   return (
     <div className="flex flex-col gap-14">
-      <Hero profile={profile} beltCounts={beltCounts} />
+      <Hero profile={profile} beltCounts={beltCounts} career={career} />
 
       <WrestlerWikiIntro name={profile.name} />
+
+      {career && <PleYearRecordTable record={career} />}
 
       <section aria-label="경기 기록">
         <SectionHeading
           action={
             <span className="text-sm tabular-nums text-muted-foreground">{`${filtered.length}경기`}</span>
           }
-          title="경기 기록"
+          title={career ? "KAYFABE가 다룬 경기" : "경기 기록"}
           className="mb-4"
         />
 

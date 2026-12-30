@@ -15,6 +15,7 @@ from kayfabe.adapter.outbound.orm.title_history_orm import TitleAcquisitionModel
 from kayfabe.adapter.outbound.pg.agent_prediction_pg_repository import (
     options_from_card,
 )
+from kayfabe.adapter.outbound.pg.title_history_reader import load_title_history
 from kayfabe.app.dtos.ple_events_dto import MyselfQuery, MyselfResponse
 from kayfabe.app.dtos.title_acquisitions_dto import (
     BrandRosterResponse,
@@ -34,6 +35,7 @@ from kayfabe.app.services.real_title_catalog import (
     CATALOG_REVISION,
     individual_title_acquisitions,
 )
+from kayfabe.app.services.records_scoring import normalize_name
 from kayfabe.app.services.reign_history import (
     BoardReign,
     ExistingReign,
@@ -99,11 +101,8 @@ class TitleAcquisitionsPgRepository(TitleAcquisitionsRepository):
     async def list_by_competitor(
         self, *, competitor_name: str
     ) -> list[TitleAcquisitionRow]:
-        result = await self.db.execute(
-            select(TitleAcquisitionModel)
-            .where(TitleAcquisitionModel.competitor_name == competitor_name)
-            .order_by(TitleAcquisitionModel.id.asc())
-        )
+        # 이력 표 + 위키 역대 재위(`title_history_reader`) — 데이터 센터와 같은 함수다.
+        history = await load_title_history(self.db)
         return [
             TitleAcquisitionRow(
                 belt_name=row.belt_name,
@@ -111,7 +110,8 @@ class TitleAcquisitionsPgRepository(TitleAcquisitionsRepository):
                 won_at_slug=row.won_at_slug,
                 match_key=row.match_key,
             )
-            for row in result.scalars().all()
+            for row in history
+            if normalize_name(row.competitor_name) == competitor_name
         ]
 
     async def sync_from_real_catalog(self) -> int:

@@ -19,6 +19,7 @@ from kayfabe.app.services.data_center_stats import (
     TitleRow,
     WrestlerRow,
 )
+from kayfabe.domain.services.ple_career_results import YearRecord
 
 
 class DataCenterRepository(ABC):
@@ -42,6 +43,15 @@ class DataCenterRepository(ABC):
     @abstractmethod
     async def list_title_acquisitions(self) -> list[TitleRow]:
         """`title_acquisitions` 전체."""
+        ...
+
+    @abstractmethod
+    async def career_ple_records(self) -> dict[str, YearRecord]:
+        """`wrestlers.name` → 역대 PLE 통산 전적(`ple_career_results` 합계).
+
+        선수 위키 프로필(`wrestler_wiki_profiles`)이 있는 선수만 담는다 — 결과표의
+        사람은 위키 문서 제목으로 적혀 있어 프로필이 없으면 잇지 못한다.
+        """
         ...
 
     @abstractmethod

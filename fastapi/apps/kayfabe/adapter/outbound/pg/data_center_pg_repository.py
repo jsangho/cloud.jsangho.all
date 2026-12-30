@@ -15,10 +15,17 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from kayfabe.adapter.outbound.orm.championship_orm import ChampionshipTitleModel
+from kayfabe.adapter.outbound.orm.ple_career_result_orm import PleCareerResultModel
 from kayfabe.adapter.outbound.orm.ple_orm import PleEventModel, PleMatchModel
 from kayfabe.adapter.outbound.orm.staff_orm import StaffOrm
-from kayfabe.adapter.outbound.orm.title_history_orm import TitleAcquisitionModel
 from kayfabe.adapter.outbound.orm.wrestler_orm import WrestlerOrm
+from kayfabe.adapter.outbound.orm.wrestler_wiki_profile_orm import (
+    WrestlerWikiProfileModel,
+)
+from kayfabe.adapter.outbound.pg.ple_career_result_pg_repository import (
+    outcome_counts,
+)
+from kayfabe.adapter.outbound.pg.title_history_reader import load_title_history
 from kayfabe.app.ports.output.data_center_repository import DataCenterRepository
 from kayfabe.app.services.data_center_stats import (
     MatchRow,
@@ -27,6 +34,7 @@ from kayfabe.app.services.data_center_stats import (
     TitleRow,
     WrestlerRow,
 )
+from kayfabe.domain.services.ple_career_results import YearRecord
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -133,25 +141,39 @@ class DataCenterPgRepository(DataCenterRepository):
         return rows
 
     async def list_title_acquisitions(self) -> list[TitleRow]:
-        result = await self.db.execute(
-            select(
-                TitleAcquisitionModel.competitor_name,
-                TitleAcquisitionModel.belt_name,
-                TitleAcquisitionModel.won_at,
-            ).order_by(TitleAcquisitionModel.competitor_name)
+        # 이력 표 + 위키 역대 재위 — 선수 기록 페이지와 **같은 함수**로 읽는다.
+        history = await load_title_history(self.db)
+        rows = sorted(
+            (
+                TitleRow(
+                    competitor_name=row.competitor_name,
+                    belt_name=row.belt_name,
+                    won_at=row.won_at,
+                )
+                for row in history
+            ),
+            key=lambda r: r.competitor_name,
         )
-        rows = [
-            TitleRow(
-                competitor_name=row.competitor_name,
-                belt_name=row.belt_name,
-                won_at=row.won_at,
-            )
-            for row in result.all()
-        ]
         logger.info(
             "[DataCenterPgRepository] list_title_acquisitions <- count=%d", len(rows)
         )
         return rows
+
+    async def career_ple_records(self) -> dict[str, YearRecord]:
+        wins, losses, draws = outcome_counts()
+        rows = await self.db.execute(
+            select(WrestlerWikiProfileModel.wrestler_name, wins, losses, draws)
+            .join(
+                PleCareerResultModel,
+                PleCareerResultModel.article_title
+                == WrestlerWikiProfileModel.article_title,
+            )
+            .group_by(WrestlerWikiProfileModel.wrestler_name)
+        )
+        return {
+            name: YearRecord(year=0, wins=int(w), losses=int(lo), draws=int(d))
+            for name, w, lo, d in rows.all()
+        }
 
     async def count_overview(self) -> OverviewCounts:
         # 스칼라 서브쿼리 다섯을 SELECT 하나에 싣는다 — 왕복 한 번.
@@ -168,16 +190,17 @@ class DataCenterPgRepository(DataCenterRepository):
             await self.db.execute(
                 select(
                     count_of(WrestlerOrm).label("wrestlers"),
-                    count_of(TitleAcquisitionModel).label("titles"),
                     count_of(PleEventModel).label("events"),
                     finished_events.label("finished_events"),
                     count_of(ChampionshipTitleModel).label("belts"),
                 )
             )
         ).one()
+        # 획득 수는 합친 이력으로 센다 — 이력 표 행 수를 세면 목록·벨트 화면과 어긋난다.
+        titles = len(await load_title_history(self.db))
         return OverviewCounts(
             wrestlers=int(row.wrestlers),
-            title_acquisitions=int(row.titles),
+            title_acquisitions=titles,
             events=int(row.events),
             finished_events=int(row.finished_events),
             championship_belts=int(row.belts),

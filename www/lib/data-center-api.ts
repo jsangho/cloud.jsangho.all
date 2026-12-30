@@ -470,6 +470,30 @@ export function fetchWrestlerPageviews(name: string): Promise<WrestlerPageviews 
   return getJson<WrestlerPageviews>(`/wrestlers/${encodeURIComponent(name)}/pageviews`);
 }
 
+/** 한 해의 PLE 전적. 통산 칸은 `year`가 0이다. 무승부·무효는 승률 분모에 넣지 않는다. */
+export type PleYearRecord = {
+  year: number;
+  wins: number;
+  losses: number;
+  draws: number;
+  /** 끝난 경기가 없으면 `null` — 0이 아니다. */
+  winRate: number | null;
+};
+
+/** 역대 PLE 통산·연도별 전적 — 위키백과 대회 결과표에서 센다. */
+export type PleCareerRecord = {
+  name: string;
+  articleTitle: string;
+  total: PleYearRecord;
+  /** 연도순. PLE에 나오지 않은 해는 없다. */
+  years: PleYearRecord[];
+};
+
+/** 기록이 없으면 `null` (404). */
+export function fetchWrestlerPleRecord(name: string): Promise<PleCareerRecord | null> {
+  return getJson<PleCareerRecord>(`/wrestlers/${encodeURIComponent(name)}/ple-record`);
+}
+
 /** 선수 위키백과 프로필 — 정보 상자 몇 칸과 첫 문단의 한국어 요약(CC BY-SA, 출처 링크 필수). */
 export type WrestlerWikiProfile = {
   name: string;

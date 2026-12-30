@@ -56,6 +56,9 @@ class WikiSectionText:
     text: str
     #: 이 본문을 낸 개정본. 계보이자 **재현의 열쇠**다. 없으면 주장하지 않는다.
     revision_id: str | None = None
+    #: 줄이기 전 원문. **링크 대상**이 필요한 쪽(표시 이름이 아니라 문서로 사람을
+    #: 가리는 파서)만 읽는다. 어댑터가 채우지 않으면 `None`이다.
+    raw_text: str | None = None
 
 
 _REF_PAIRED = re.compile(r"<ref[^>/]*>.*?</ref>", re.DOTALL | re.IGNORECASE)

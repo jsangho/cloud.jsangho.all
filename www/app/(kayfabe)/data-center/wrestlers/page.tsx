@@ -68,7 +68,10 @@ export default function DataCenterWrestlersPage() {
   const differsTotal = state.page?.hometownDiffersTotal ?? 0;
 
   return (
-    <DataCenterShell title="선수" description="현 로스터와 PLE 전적.">
+    <DataCenterShell
+      title="선수"
+      description="현 로스터와 역대 PLE 통산 전적(위키백과 결과표 기준)."
+    >
       <div className="mb-5 flex flex-col gap-3">
         <label className="relative block">
           <span className="sr-only">선수 검색</span>
@@ -170,10 +173,11 @@ export default function DataCenterWrestlersPage() {
 
                   {row.matches === 0 ? (
                     <p className="text-xs text-muted-foreground">
-                      기록된 PLE 경기가 아직 없습니다.
+                      기록된 PLE 통산 전적이 없습니다.
                     </p>
                   ) : (
                     <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+                      <span className="text-xs text-muted-foreground">PLE 통산</span>
                       <span className="font-bold tabular-nums text-foreground">
                         {formatWinRate(row.winRate)}
                       </span>
