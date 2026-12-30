@@ -24,6 +24,10 @@ Speed Championship` 둘이 2026-09-29 동기화에서 걸렸고 **폐지로 확�
 
 from __future__ import annotations
 
+from dataclasses import replace
+
+from kayfabe.domain.services.champion_table_parser import WikiChampionRow
+
 #: 현 챔피언 표가 실린 위키 문서와 절. 절 번호는 문서가 자라면 밀리므로 **제목으로
 #: 찾는다** — `WikiArticlePort.sections`가 번호를 준다.
 WIKI_CHAMPIONS_ARTICLE = "List of current champions in WWE"
@@ -36,3 +40,24 @@ WIKI_BELT_ALIASES: dict[str, str] = {
     "WWE Evolve Men's Championship": "WWE Evolve Championship",
     "WWE Women's ID Championship": "WWE ID Women's Championship",
 }
+
+
+#: 개명 전 링네임 → 지금 링네임. 위키 「현 챔피언 목록」이 개명을 늦게 따라올 때만 쓴다.
+#:
+#: 2026-12-30: WWE ID 여자 챔피언을 현 챔피언 목록은 `Monica Monroe`로, 벨트 문서는
+#: `Serena Thorn`으로 적었다 — 벨트 문서 각주가 "Originally won under the name Monica
+#: Monroe"라 같은 사람이다. 목록 이름을 그대로 쓰면 보드는 옛 이름을 보이고, 역대 재위
+#: 동기화는 "보드와 다름"으로 그 벨트를 건너뛴다.
+#:
+#: **근거 문장을 확인하고 넣는다.** 이름이 비슷하다는 이유로 넣지 않는다.
+CHAMPION_RENAMES: dict[str, str] = {
+    "Monica Monroe": "Serena Thorn",
+}
+
+
+def rename_champions(rows: tuple[WikiChampionRow, ...]) -> tuple[WikiChampionRow, ...]:
+    """현 챔피언 행의 옛 링네임을 지금 이름으로 — 나머지 칸은 그대로."""
+    return tuple(
+        replace(row, champions=tuple(CHAMPION_RENAMES.get(c, c) for c in row.champions))
+        for row in rows
+    )

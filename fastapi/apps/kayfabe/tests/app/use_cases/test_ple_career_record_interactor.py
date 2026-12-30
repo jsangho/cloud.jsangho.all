@@ -24,6 +24,10 @@ class FakeRepository(PleCareerRecordReadRepository):
     async def yearly(self, article_title: str) -> list[YearRecord]:
         return list(self._years.get(article_title, []))
 
+    async def roster_yearly(self) -> dict[str, list[YearRecord]]:
+        by_title = {t: n for n, t in self._titles.items()}
+        return {by_title[t]: list(ys) for t, ys in self._years.items() if t in by_title}
+
 
 @pytest.mark.asyncio
 async def test_yearly_record_and_total() -> None:
@@ -48,3 +52,14 @@ async def test_missing_profile_or_no_rows_is_none() -> None:
     interactor = PleCareerRecordInteractor(repository=repo)
     assert await interactor.get_record("Nobody") is None
     assert await interactor.get_record("Rookie") is None
+
+
+@pytest.mark.asyncio
+async def test_leaderboards_name_the_roster_wrestler() -> None:
+    repo = FakeRepository(
+        {"Gunther": "Gunther (wrestler)"},
+        {"Gunther (wrestler)": [YearRecord(2023, 4, 1), YearRecord(2024, 3, 2, 1)]},
+    )
+    boards = await PleCareerRecordInteractor(repository=repo).leaderboards()
+    wins = next(b for b in boards if b.key == "career-wins")
+    assert [(r.name, r.value) for r in wins.rows] == [("Gunther", 7)]

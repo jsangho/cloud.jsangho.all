@@ -20,11 +20,14 @@ from kayfabe.domain.services.ple_career_results import (
     is_wwe_promoted,
     parse_ple_event_list,
     parse_results_tables,
+    parse_snme_episode_list,
 )
 from ontology.app.ports.output.wiki_article_port import WikiArticlePort
 from ontology.app.ports.output.wiki_title_port import WikiTitlePort
 
 EVENT_LIST_TITLE = "List of WWE pay-per-view and livestreaming supercards"
+#: SNME 회차 표가 있는 문서. PLE 목록에 없는 옛 회차(1985~2008)를 여기서 줍는다.
+SNME_TITLE = "Saturday Night's Main Event"
 
 #: `collect`가 돌려주는 이유 중 하나 — 이 대회는 **세지 않아야 한다**(이미 저장된 행도
 #: 지운다). 다른 이유는 "못 읽었다"라서 저장된 행을 건드리지 않는다.
@@ -58,7 +61,21 @@ class PleCareerCollector:
         section = await self._articles.read_section(EVENT_LIST_TITLE, past.index)
         if section is None or section.raw_text is None:
             return None
-        return parse_ple_event_list(section.raw_text)
+        events = parse_ple_event_list(section.raw_text)
+        # SNME 옛 회차를 덧붙인다 — 읽지 못하면 PLE 목록만으로 간다(있던 동작 그대로).
+        known = {e.title for e in events}
+        events += [e for e in await self._snme_episodes() if e.title not in known]
+        return events
+
+    async def _snme_episodes(self) -> list[PleEventRef]:
+        sections = await self._articles.sections(SNME_TITLE)
+        table = next((s for s in sections or () if s.line.strip() == "Events"), None)
+        if table is None:
+            return []
+        text = await self._articles.read_section(SNME_TITLE, table.index)
+        if text is None or text.raw_text is None:
+            return []
+        return parse_snme_episode_list(text.raw_text)
 
     async def collect(self, event: PleEventRef) -> EventResults | str:
         """대회 하나. 실패하면 **이유 문자열**을 돌려준다 — 부르는 쪽이 보고만 한다."""

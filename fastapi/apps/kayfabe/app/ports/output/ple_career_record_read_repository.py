@@ -20,3 +20,8 @@ class PleCareerRecordReadRepository(ABC):
     async def yearly(self, article_title: str) -> list[YearRecord]:
         """그 문서 제목의 연도별 전적(연도순). 행이 없으면 빈 목록."""
         ...
+
+    @abstractmethod
+    async def roster_yearly(self) -> dict[str, list[YearRecord]]:
+        """**지금 명부에 있는** 선수 이름 → 연도별 전적. 순위표가 쓴다."""
+        ...
