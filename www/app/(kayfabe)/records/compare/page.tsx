@@ -335,7 +335,7 @@ function ComparePage() {
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-10">
       <nav className="mb-4">
         <Link
-          href="/records"
+          href="/data-center/wrestlers"
           className="text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           ← 선수 목록

@@ -6,7 +6,6 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { KayfabeLogo } from "@/components/kayfabe-logo";
 import { MORE_GROUPS, MoreMenu, isMorePath } from "@/components/more-menu";
-import { WeatherWidget } from "@/components/weather-widget";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserNavBadge } from "@/components/user-nav-badge";
 import { useAuth } from "@/context/auth-context";
@@ -68,10 +67,11 @@ export function Navbar() {
 
   const isHome = mounted && pathname === "/";
   const isPle = mounted && (pathname === "/ple" || pathname.startsWith("/ple/"));
-  const isDataCenter = mounted && pathname.startsWith("/data-center");
+  // 선수 상세·비교(`/records/…`)는 데이터 센터 선수 목록에서 들어가는 화면이다.
+  const isDataCenter =
+    mounted && (pathname.startsWith("/data-center") || pathname.startsWith("/records/"));
   const isAiLab = mounted && pathname.startsWith("/ai-lab");
   const isRankings = mounted && pathname === "/rankings";
-  const isRecords = mounted && (pathname === "/records" || pathname.startsWith("/records/"));
   const isNews = mounted && pathname === "/news";
   const isMore = mounted && isMorePath(pathname);
   const isAdmin = mounted && pathname === "/admin";
@@ -108,7 +108,7 @@ export function Navbar() {
     </NavLink>
   );
 
-  /** 메인 일곱 자리 (KAYFABE 2.0 + 뉴스). 데스크톱·모바일이 같은 목록을 그린다. */
+  /** 메인 여섯 자리 (기록은 데이터 센터로 합쳤다). 데스크톱·모바일이 같은 목록을 그린다. */
   const mainNav = (fullWidth: boolean) => (
     <>
       <NavLink href="/" active={isHome} fullWidth={fullWidth}>
@@ -125,9 +125,6 @@ export function Navbar() {
       </NavLink>
       <NavLink href="/rankings" active={isRankings} fullWidth={fullWidth}>
         랭킹
-      </NavLink>
-      <NavLink href="/records" active={isRecords} fullWidth={fullWidth}>
-        기록
       </NavLink>
       <NavLink href="/news" active={isNews} fullWidth={fullWidth}>
         뉴스
@@ -150,7 +147,6 @@ export function Navbar() {
 
         <div className="hidden shrink-0 items-center gap-1.5 lg:flex">
           <MoreMenu active={isMore} triggerClassName={navLinkClass(isMore)} />
-          <WeatherWidget />
           {isUserAdmin && (
             <NavLink href="/admin" active={isAdmin}>
               관리자
@@ -206,9 +202,6 @@ export function Navbar() {
               </NavLink>
             )}
             {authControls}
-            <div className="pt-1">
-              <WeatherWidget />
-            </div>
           </nav>
         </div>
       )}
