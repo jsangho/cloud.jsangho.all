@@ -1,0 +1,34 @@
+[Unit]
+# 챔피언 보드를 위키 「현 챔피언 목록」에 맞추고, 바뀐 재위를 획득 이력에 옮긴다.
+# 저장소의 `deploy/systemd/`가 정본이다. 서버에만 두면 아무도 모르게 낡는다.
+#
+# 왜 타이머인가 (2026-12-30): 12월 28일 Raw 에서 바뀐 두 벨트(World Tag Team · Women's US)가
+# 이틀 동안 보드에 옛 챔피언으로 남아 있었다. 동기화 도구는 멀쩡했는데 **사람이 돌려야만**
+# 돌았다. 도구 둘 다 멱등이라 매일 돌려도 바뀐 것이 없으면 아무것도 쓰지 않는다.
+Description=KayFabe: 챔피언 보드 위키 동기화
+Documentation=file:///home/ec2-user/cloud.jsangho.all/fastapi/apps/kayfabe/scripts/sync_champion_board_from_wiki.py
+After=docker.service
+Requires=docker.service
+OnFailure=kayfabe-alert@%n.service
+
+[Service]
+Type=oneshot
+User=ec2-user
+WorkingDirectory=/home/ec2-user/cloud.jsangho.all
+
+# 경로에 `fastapi/`가 없는 것이 맞다 — 컨테이너 작업 디렉터리가 `/app/fastapi`다.
+# 종료 코드: 0 정상(바뀐 것 없음 포함) · 1 위키 읽기/파싱 실패 · 2 보드 행이 없음 — 둘 다 알린다.
+ExecStart=/usr/bin/docker compose exec -T \
+    -e PYTHONUTF8=1 -e PYTHONPATH=apps:. \
+    backend python apps/kayfabe/scripts/sync_champion_board_from_wiki.py --apply
+
+# 보드를 바꾼 뒤엔 이력을 따라 맞춘다(멱등 — 이미 있는 재위는 건너뛴다).
+# 이것을 빼면 보드에는 새 챔피언이 있는데 벨트 상세 「역대 재위」에는 없다.
+ExecStartPost=/usr/bin/docker compose exec -T \
+    -e PYTHONUTF8=1 -e PYTHONPATH=apps:. \
+    backend python apps/kayfabe/scripts/backfill_board_reigns.py --apply
+
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target
