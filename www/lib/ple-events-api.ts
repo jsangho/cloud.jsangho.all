@@ -1,6 +1,7 @@
 import { pleEventsBaseUrl, requestTimeoutMs } from "@/lib/api";
 import { fetchDataCenterOverview } from "@/lib/data-center-api";
 import { shareInFlight } from "@/lib/share-in-flight";
+import { isPleListed } from "@/lib/wwe-ple";
 
 /**
  * PLE 이벤트 목록과 KPI — **서버가 아는 것만 읽는다** (KAYFABE 2.0 §12).
@@ -70,7 +71,9 @@ export type KayfabeKpi = {
  * 없는 값을 추정하거나 예시 숫자로 채우지 않는다 — 못 받으면 그 타일은 안 그린다.
  */
 export async function fetchKayfabeKpi(): Promise<KayfabeKpi | null> {
-  const [events, wrestlers] = await Promise.all([fetchPleEvents(), fetchRosterCount()]);
+  const [all, wrestlers] = await Promise.all([fetchPleEvents(), fetchRosterCount()]);
+  // 감춘 대회(열리지 않은 2026 Bad Blood · NOC 결승과 겹치는 K&Q)는 세지 않는다 (2026-12-30).
+  const events = all.filter((e) => isPleListed(e.slug));
   if (events.length === 0) return null;
   const finished = events.filter((e) => e.status === "finished");
   return {

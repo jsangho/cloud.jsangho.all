@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
 /**
  * 고른 묶음의 **전체 명단**. 이름은 그 선수의 기록 페이지로 간다.
@@ -21,8 +22,16 @@ export function RosterPanel({
   onClose: () => void;
 }) {
   const total = groups.reduce((sum, g) => sum + g.count, 0);
+  const ref = useRef<HTMLDivElement>(null);
+  const key = groups.map((g) => g.name).join("|");
+  // 열리면 화면 안으로 데려온다 (2026-12-30). 출신 지도는 패널이 지도·목록 아래에 생겨
+  // 「누르면 전체 명단」을 눌러도 아무 일도 없는 것처럼 보였다.
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    ref.current?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }, [key]);
   return (
-    <div className="rounded-xl border border-border bg-card p-4">
+    <div ref={ref} className="scroll-mt-20 rounded-xl border border-border bg-card p-4">
       <div className="mb-3 flex items-baseline justify-between gap-3">
         <h3 className="text-sm font-semibold text-foreground">
           {groups.map((g) => g.name).join(" · ")} {suffix}{" "}

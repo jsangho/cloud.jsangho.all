@@ -1,4 +1,5 @@
 import { apiBaseUrl, requestTimeoutMs } from "@/lib/api";
+import { isPleListed } from "@/lib/wwe-ple";
 
 /**
  * 데이터 센터 API 클라이언트 (Phase 2).
@@ -210,8 +211,26 @@ async function getJson<T>(path: string): Promise<T | null> {
   }
 }
 
-export function fetchDataCenterOverview(): Promise<DataCenterOverview | null> {
-  return getJson<DataCenterOverview>("/overview");
+export async function fetchDataCenterOverview(): Promise<DataCenterOverview | null> {
+  const [overview, analytics] = await Promise.all([
+    getJson<DataCenterOverview>("/overview"),
+    getJson<DataCenterAnalytics>("/analytics"),
+  ]);
+  if (!overview) return null;
+  // 서버 합계에는 감춘 대회가 섞여 있다(`onlyListedEvents` 참고). 그 몫을 뺀다 —
+  // 대회별 통계를 못 받았으면 서버 값을 그대로 둔다. 감춘 대회는 끝난 적이 없어
+  // 「끝난 대회」 수는 손대지 않는다.
+  const hidden = analytics?.events.filter((e) => !isPleListed(e.slug)) ?? [];
+  const sum = (pick: (e: EventStat) => number) => hidden.reduce((n, e) => n + pick(e), 0);
+  return {
+    ...overview,
+    counts: {
+      ...overview.counts,
+      events: overview.counts.events - hidden.length,
+      matches: overview.counts.matches - sum((e) => e.matches),
+      finishedMatches: overview.counts.finishedMatches - sum((e) => e.finished),
+    },
+  };
 }
 
 export function fetchWrestlerPage(options?: {
@@ -282,8 +301,33 @@ export function fetchBeltDetail(beltName: string): Promise<BeltDetail | null> {
   return getJson<BeltDetail>(`/championships/${encodeURIComponent(beltName)}`);
 }
 
-export function fetchDataCenterAnalytics(): Promise<DataCenterAnalytics | null> {
-  return getJson<DataCenterAnalytics>("/analytics");
+export async function fetchDataCenterAnalytics(): Promise<DataCenterAnalytics | null> {
+  const analytics = await getJson<DataCenterAnalytics>("/analytics");
+  return analytics && onlyListedEvents(analytics);
+}
+
+/**
+ * 감춘 대회(`unlisted` — 2026 Bad Blood·King & Queen)를 대회 통계에서 뺀다 (2026-12-30).
+ *
+ * DB에는 그 대회의 경기 행이 남아 있어(데이터는 남기고 화면에서만 뺀다는 결정) 서버
+ * 합계에 섞여 들어왔다 — 열리지 않은 대회가 「5경기 · 종료 0」으로 서고, K&Q 두 경기는
+ * Night of Champions 카드와 겹쳐 두 번 세어졌다. 경기 합계는 **남은 대회에서 다시 센다.**
+ */
+function onlyListedEvents(analytics: DataCenterAnalytics): DataCenterAnalytics {
+  const hidden = analytics.events.filter((e) => !isPleListed(e.slug));
+  if (hidden.length === 0) return analytics;
+  const minus = (pick: (e: EventStat) => number) => hidden.reduce((n, e) => n + pick(e), 0);
+  const hiddenMulti = minus((e) => e.multiMatches);
+  const hiddenTitle = minus((e) => e.titleMatches);
+  const hiddenAll = minus((e) => e.matches);
+  return {
+    ...analytics,
+    events: analytics.events.filter((e) => isPleListed(e.slug)),
+    multiMatches: analytics.multiMatches - hiddenMulti,
+    singlesMatches: analytics.singlesMatches - (hiddenAll - hiddenMulti),
+    titleMatches: analytics.titleMatches - hiddenTitle,
+    nonTitleMatches: analytics.nonTitleMatches - (hiddenAll - hiddenTitle),
+  };
 }
 
 /** 승률 표기 — **`null`이면 대시**다. 0%로 그리면 "다 졌다"로 읽힌다. */

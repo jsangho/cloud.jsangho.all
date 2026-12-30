@@ -33,9 +33,12 @@ export default function HomePage() {
          *
          * **다크 면으로 바꿨다** (2026-12-29 사용자 — 「상단 색감을 하단에 맞춰」). 바로 아래
          * 「다음 PLE」 띠와 같은 방법(구역에 `.dark` → 토큰만 바뀐다)이라 두 면이 이어져 한
-         * 덩어리 중계 화면으로 읽힌다. DESIGN.md §2 「구역 예외」 의 세 번째 자리다.
+         * 덩어리 중계 화면으로 읽힌다.
+         *
+         * **라이트 모드는 따로 둔다** (2026-12-30 사용자 — 「이건 다크 모드 느낌이니 라이트 모드도
+         * 따로」). `.dark` 고정을 걷어 테마를 따른다 — 다크에서는 위 모습 그대로다.
          */}
-        <div className="dark border-t border-border bg-card text-foreground dark:bg-card-2">
+        <div className="border-t border-border bg-card text-foreground dark:bg-card-2">
           <section className="mx-auto w-full max-w-6xl px-4 pt-10 pb-12 sm:pt-14">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
               <div className="min-w-0">

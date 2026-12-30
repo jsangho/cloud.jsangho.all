@@ -131,7 +131,7 @@ function Hero({
 
   return (
     /* 선수 사진·벨트 사진이 주인공인 면이라 어둡게 둔다(DESIGN §2 구역 예외 — 세부 페이지 히어로). */
-    <section className="dark overflow-hidden rounded-2xl bg-card text-foreground">
+    <section className="overflow-hidden rounded-2xl bg-card text-foreground">
       <div className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:gap-10 sm:p-10">
         {photo && (
           <WrestlerAvatar
