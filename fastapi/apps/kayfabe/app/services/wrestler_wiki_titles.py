@@ -22,7 +22,16 @@ _SUFFIX = " (wrestler)"
 #: `이름 (wrestler)` 가 없고 이름 그대로의 문서가 **동음이의가 아닌 다른 주제**면 규칙이 못
 #: 거른다 — `Angel` 은 종교의 천사 문서라 2026-12-28 까지 천사 조회수를 셌다. 고정된 이름은
 #: 이 문서만 보고, 없으면 고르지 않는다(규칙으로 되돌아가지 않는다).
-_PINNED: dict[str, str] = {"Angel": "Angel Garza"}
+#:
+#: `Montez Ford`·`Angelo Dawkins` 는 개인 문서가 있는데 `이름 (wrestler)` 가 팀 문서
+#: (Street Profits)로 넘어가 두 사람이 같은 문서에 부딪혀 둘 다 빠졌다(2026-12-30).
+#: `NARAKU` 는 위키 문서 이름이 `Evil (wrestler)` 다(같은 날 확인).
+_PINNED: dict[str, str] = {
+    "Angel": "Angel Garza",
+    "Montez Ford": "Montez Ford",
+    "Angelo Dawkins": "Angelo Dawkins",
+    "NARAKU": "Evil (wrestler)",
+}
 
 
 @dataclass(frozen=True)

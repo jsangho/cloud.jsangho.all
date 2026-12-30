@@ -28,7 +28,12 @@ public final class TitleChooser {
      * 못 거른다 — {@code Angel}은 종교의 천사 문서라 2026-12-28까지 천사 조회수를 셌다. 여기 고정된
      * 이름은 이 문서만 물어보고, 없으면 고르지 않는다(규칙으로 되돌아가지 않는다).
      */
-    public static final Map<String, String> PINNED = Map.of("Angel", "Angel Garza");
+    public static final Map<String, String> PINNED =
+            Map.of(
+                    "Angel", "Angel Garza",
+                    "Montez Ford", "Montez Ford",
+                    "Angelo Dawkins", "Angelo Dawkins",
+                    "NARAKU", "Evil (wrestler)");
 
     private TitleChooser() {}
 
