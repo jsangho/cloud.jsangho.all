@@ -62,6 +62,12 @@ RETIRED_BELTS: dict[str, str] = {
     "NXT UK Women's Championship": "2022년 NXT UK 종료 — 별개 계보로 둔다",
     "NXT Heritage Cup": "현 챔피언 보드에 없다",
     "WWE Crown Jewel Championship": "현 챔피언 보드에 없다",
+    "World Heavyweight Championship (2002–2013)": (
+        "2013년 WWE 챔피언십과 통합되며 폐지 — 2023년 벨트와 별개"
+    ),
+    "World Tag Team Championship (1971–2010)": (
+        "2010년 폐지 — 2024년에 이름을 물려받은 벨트와 별개"
+    ),
     "Undisputed WWE Tag Team Championship": (
         "Raw·SmackDown 태그 벨트를 묶었다가 다시 갈라져 후신을 하나로 못 정한다"
     ),

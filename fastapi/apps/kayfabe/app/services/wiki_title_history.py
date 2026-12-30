@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
+from datetime import date
 
 from kayfabe.domain.services.title_reign_parser import WikiReign, parse_title_reigns
 from ontology.app.ports.output.wiki_article_port import WikiArticlePort
@@ -52,6 +53,33 @@ BELT_HISTORY_ARTICLES: dict[str, str] = {
     "WWE ID Women's Championship": "WWE Women's ID Championship",
 }
 
+#: **현 보드에 없는(폐지된) 벨트** → (위키 문서, WWE 시절 시작일).
+#:
+#: 2026-12-30 — 손으로 쓴 카탈로그의 은퇴 벨트 행 34개 중 날짜가 틀리거나 없던 재위가
+#: 절반이었다(CM Punk ECW 2008 · Brie Bella 디바스 · Roman Reigns 유니버설 WM33 등).
+#: 그래서 이 벨트들도 위키 역대 재위를 정본으로 삼는다. 보드가 없으므로 보드 대조는 없다.
+#:
+#: 사용자 — 「WWE 관련 기록만 필요해」. 시작일이 있으면 **그 날 이후 재위만** 남긴다:
+#: ECW 챔피언 계보는 원조 ECW(1992~2001)에서 시작하고 WWE는 2006-06-13에 되살렸다.
+#:
+#: 이름에 연도를 붙인 둘은 지금 보드의 같은 이름 벨트와 **다른 벨트**다.
+RETIRED_HISTORY_ARTICLES: dict[str, tuple[str, date | None]] = {
+    "Universal Championship": ("List of WWE Universal Champions", None),
+    "WWE Divas Championship": ("List of WWE Divas Champions", None),
+    "ECW Championship": ("List of ECW World Heavyweight Champions", date(2006, 6, 13)),
+    "World Heavyweight Championship (2002–2013)": (
+        "List of World Heavyweight Champions (WWE, 2002–2013)",
+        None,
+    ),
+    "World Tag Team Championship (1971–2010)": (
+        "List of World Tag Team Champions (WWE, 1971–2010)",
+        None,
+    ),
+    "NXT UK Women's Championship": ("NXT UK Women's Championship", None),
+    "NXT Heritage Cup": ("NXT Heritage Cup", None),
+    "NXT Cruiserweight Championship": ("NXT Cruiserweight Championship", None),
+}
+
 _SECTION_PREFERENCE = ("reigns", "title history")
 
 
@@ -70,7 +98,10 @@ class WikiTitleHistoryLookup:
 
     async def find(self, belt_name: str) -> TitleHistory | None:
         """모르는 벨트·절 없음·행 없음은 `None` — "모른다"를 빈 이력으로 바꾸지 않는다."""
+        since: date | None = None
         title = BELT_HISTORY_ARTICLES.get(belt_name)
+        if title is None and belt_name in RETIRED_HISTORY_ARTICLES:
+            title, since = RETIRED_HISTORY_ARTICLES[belt_name]
         if title is None:
             return None
         sections = await self._articles.sections(title)
@@ -85,6 +116,8 @@ class WikiTitleHistoryLookup:
         if section is None:
             return None
         reigns = parse_title_reigns(section.text)
+        if since is not None:
+            reigns = wwe_era(reigns, since)
         if not reigns:
             return None
         return TitleHistory(
@@ -93,3 +126,20 @@ class WikiTitleHistoryLookup:
             source_revision=section.revision_id,
             reigns=reigns,
         )
+
+
+def wwe_era(reigns: tuple[WikiReign, ...], since: date) -> tuple[WikiReign, ...]:
+    """`since` 이후 첫 재위부터 끝까지 — 그 앞(다른 단체 시절)은 버린다.
+
+    날짜로 하나씩 거르지 않고 **자리로 자른다** — 날짜 빈 옛 행이 날짜 비교를 빠져나가
+    끼어드는 일을 막는다.
+    """
+    start = next(
+        (
+            i
+            for i, r in enumerate(reigns)
+            if not r.is_vacancy and r.won_on is not None and r.won_on >= since
+        ),
+        None,
+    )
+    return () if start is None else reigns[start:]

@@ -35,6 +35,7 @@ from kayfabe.adapter.outbound.pg.ple_career_result_pg_repository import (  # noq
     PleCareerResultPgRepository,
 )
 from kayfabe.app.services.ple_career_collector import (  # noqa: E402
+    NOT_WWE,
     EventResults,
     PleCareerCollector,
 )
@@ -82,6 +83,13 @@ async def main(args: argparse.Namespace) -> int:
         if isinstance(result, str):
             problems[result] += 1
             print(f"  [{i}/{len(events)}] {event.year} {event.title} — {result}")
+            if result == NOT_WWE and args.apply:
+                # 예전에 넣은 행이 있으면 지운다 — 빈 목록으로 교체.
+                async with AsyncSessionLocal() as session:
+                    await PleCareerResultPgRepository(session).replace_event(
+                        event.title, event.year, None, []
+                    )
+                    await session.commit()
         else:
             written += len(result.rows)
             _report(i, len(events), result, verbose=args.verbose)
