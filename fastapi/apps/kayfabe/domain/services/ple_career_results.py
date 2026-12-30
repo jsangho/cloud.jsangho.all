@@ -46,7 +46,11 @@ _UNAIRED_NOTES = ("dark", "heat")
 
 _YEAR_HEADING = re.compile(r"^={3,5}\s*(\d{4})\s*={3,5}\s*$", re.MULTILINE)
 _CELL_ATTRS = re.compile(r'^\s*(?:[a-zA-Z-]+\s*=\s*"[^"]*"\s*)+\|(?!\|)')
-_RESULTS_TEMPLATE = re.compile(r"\{\{\s*pro\s+wrestling\s+results\s+table", re.I)
+#: 이름이 둘이다 — `Professional wrestling results table`로 쓴 대회가 셋 있었다(2026-12-30
+#: 실측: NXT TakeOver: Respect · Starrcade 2019 · Smackville). 짧은 이름만 찾아 통째로 빠졌다.
+_RESULTS_TEMPLATE = re.compile(
+    r"\{\{\s*pro(?:fessional)?\s+wrestling\s+results\s+table", re.I
+)
 _REF_PAIRED = re.compile(r"<ref[^>/]*>.*?</ref>", re.DOTALL | re.IGNORECASE)
 _REF_SELF = re.compile(r"<ref[^>]*/\s*>", re.IGNORECASE)
 _COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
@@ -361,7 +365,9 @@ def _nesting_mask(text: str) -> list[bool]:
 #: 경기는 `[[Baron Corbin]] ([[WWE United States Championship|SmackDown's United States
 #: Champion]])`, 브랜드 대항전은 `... ([[Raw (WWE brand)|Raw]])`로 적힌다.
 _NON_PERSON = re.compile(
-    r"\((?:WWE|WWF) brand\)$|Championship|Champions?$|^(?:Raw|SmackDown|NXT|ECW)$"
+    r"\((?:WWE|WWF) brand\)$|Championship|Champions?$|^(?:Raw|SmackDown|NXT|ECW)$",
+    # `[[Interim championship]]`·`[[Lineal championship]]` 같은 용어 문서는 소문자다.
+    re.I,
 )
 _TOKEN = re.compile(r"\x00(\d+)\x00")
 _GROUP = re.compile(r"\(([^()]*)\)")

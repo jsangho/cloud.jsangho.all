@@ -219,3 +219,24 @@ def test_snme_episode_list_takes_the_air_year() -> None:
         ("Saturday Night's Main Event IV", 1986),
         ("Saturday Night's Main Event XXXII", 2006),
     ]
+
+
+def test_long_template_name_is_read_too() -> None:
+    wikitext = (
+        "== Results ==\n{{Professional wrestling results table\n"
+        "|match1 = [[Finn Bálor]] and [[Samoa Joe]] defeated "
+        "[[FTR (professional wrestling)|The Mechanics]] ([[Dash Wilder]] and "
+        "[[Scott Dawson (wrestler)|Scott Dawson]]) by [[pinfall]]\n}}"
+    )
+    (match,) = parse_results_tables(wikitext)
+    assert match.winners == ("Finn Bálor", "Samoa Joe")
+
+
+def test_glossary_links_are_not_people() -> None:
+    m = parse_match_line(
+        "[[Kevin Owens]] defeated [[Seth Rollins]] ([[Interim championship|interim]]) "
+        "by [[pinfall]]",
+        key="t1m1",
+    )
+    assert m is not None
+    assert m.losers == ("Seth Rollins",)
