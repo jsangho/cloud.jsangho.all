@@ -1,0 +1,12 @@
+[Unit]
+Description=KayFabe: 챔피언 보드 위키 동기화 (하루 한 번)
+
+[Timer]
+# 타이틀은 주간 쇼·PLE 에서 바뀌고 위키는 보통 그날 밤 안에 고쳐진다 — 하루 한 번이면 늦어도
+# 하루다. 07:10 UTC(한국 16:10)는 조회수 수집(06:30)·예측 채우기(06:40) 뒤로 비켜 둔 자리다.
+OnCalendar=*-*-* 07:10:00 UTC
+Persistent=true
+RandomizedDelaySec=300
+
+[Install]
+WantedBy=timers.target
