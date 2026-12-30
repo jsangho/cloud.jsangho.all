@@ -45,6 +45,11 @@ class GroqGenerator(GeminiGenerationPort):
                     "model": model,
                     "messages": [{"role": "user", "content": command.prompt}],
                     "temperature": 0.3,
+                    **(
+                        {"reasoning_effort": command.reasoning_effort}
+                        if command.reasoning_effort
+                        else {}
+                    ),
                 },
             )
             response.raise_for_status()
