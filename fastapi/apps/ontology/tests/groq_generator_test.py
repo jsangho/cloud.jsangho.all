@@ -70,3 +70,22 @@ async def test_rate_limit_raises(monkeypatch) -> None:
     _patch_transport(monkeypatch, lambda r: httpx.Response(429, json={}))
     with pytest.raises(httpx.HTTPStatusError):
         await _collect(GroqGenerator("k"), GeminiGenerationCommand(prompt="p"))
+
+
+@pytest.mark.asyncio
+async def test_reasoning_effort_is_sent_only_when_given(monkeypatch) -> None:
+    import json
+
+    bodies: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        bodies.append(json.loads(request.read()))
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    _patch_transport(monkeypatch, handler)
+    gen = GroqGenerator("k-test")
+    await _collect(gen, GeminiGenerationCommand(prompt="a"))
+    await _collect(gen, GeminiGenerationCommand(prompt="b", reasoning_effort="low"))
+
+    assert "reasoning_effort" not in bodies[0]
+    assert bodies[1]["reasoning_effort"] == "low"

@@ -68,6 +68,9 @@ class Options:
     only: tuple[str, ...] = ()
     dry_run: bool = False
     summary: bool = True
+    #: 요약 모델. Groq 일일 요청 한도(100)가 **모델마다 따로**라 바꿔 돌릴 수 있게 둔다
+    #: (2026-12-30 — 120b 한도를 뉴스 번역에 남기려고 20b 로 돌렸다).
+    model: str = DEFAULT_GROQ_MODEL
 
 
 @dataclass
@@ -85,7 +88,7 @@ async def main(options: Options) -> int:
         if generator is None:
             print("GROQ_API_KEY가 없습니다 — 요약 없이 돌리려면 --no-summary")
             return EXIT_NO_GROQ
-        summarizer = LlmEventWikiSummarizer(generator, model=DEFAULT_GROQ_MODEL)
+        summarizer = LlmEventWikiSummarizer(generator, model=options.model)
     collector = EventWikiProfileCollector(
         articles=get_wiki_article_port(), summarizer=summarizer
     )
@@ -173,6 +176,7 @@ def _report(outcome: EventProfileOutcome, tally: Tally, *, verbose: bool) -> Non
 def _parse(argv: list[str]) -> Options | None:
     only: list[str] = []
     dry_run, summary = False, True
+    model = DEFAULT_GROQ_MODEL
     rest = list(argv)
     while rest:
         arg = rest.pop(0)
@@ -180,11 +184,13 @@ def _parse(argv: list[str]) -> Options | None:
             dry_run = True
         elif arg == "--no-summary":
             summary = False
+        elif arg == "--model" and rest and rest[0].strip():
+            model = rest.pop(0).strip()
         elif arg == "--only" and rest and rest[0].strip():
             only.append(rest.pop(0).strip())
         else:
             return None
-    return Options(only=tuple(only), dry_run=dry_run, summary=summary)
+    return Options(only=tuple(only), dry_run=dry_run, summary=summary, model=model)
 
 
 if __name__ == "__main__":
@@ -192,7 +198,7 @@ if __name__ == "__main__":
     if parsed is None:
         print(
             "사용법: collect_event_wiki_profiles.py [--only SLUG]... "
-            "[--no-summary] [--dry-run]"
+            "[--no-summary] [--dry-run] [--model 모델]"
         )
         sys.exit(EXIT_USAGE)
     sys.exit(asyncio.run(main(parsed)))

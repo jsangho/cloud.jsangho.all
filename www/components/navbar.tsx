@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { BarChart3, Brain, LogIn, Menu, Trophy, X } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
 import { KayfabeLogo } from "@/components/kayfabe-logo";
 import { MORE_GROUPS, MoreMenu, isMorePath } from "@/components/more-menu";
 import { WeatherWidget } from "@/components/weather-widget";
@@ -13,45 +12,40 @@ import { UserNavBadge } from "@/components/user-nav-badge";
 import { useAuth } from "@/context/auth-context";
 import { cn } from "@/lib/utils";
 
-function navLinkClass(active: boolean, champion = false) {
+/**
+ * 내비 링크 — 상자 없는 글자 링크 (2026-12-30 사용자 「내비가 페이지와 너무 다르다」).
+ *
+ * 예전엔 칸마다 테두리·채움·아이콘이 달린 pill 이었고 「랭킹」만 골드 챔피언 버튼이었다.
+ * 카드 면 위에 글자만 세우고, 활성 항목은
+ * DESIGN §4 Navigation 대로 메탈릭 골드 글자 + 아래 2px 줄이다. `Button` 위에 얹혀도
+ * (더보기 트리거·로그아웃) 테두리·채움을 지운다.
+ */
+function navLinkClass(active: boolean) {
   return cn(
-    champion
-      ? "btn-champion"
-      : "border-stone-300/70 dark:border-stone-600/70 bg-stone-200/45 dark:bg-stone-800/45 text-stone-700 dark:text-stone-200 shadow-none hover:bg-stone-200/65 dark:hover:bg-stone-700/65 hover:text-stone-950 dark:hover:text-stone-50 hover:border-stone-400 dark:hover:border-stone-500 focus-visible:ring-stone-500/40",
-    !champion &&
-      active &&
-      "border-stone-400 bg-stone-300 dark:bg-stone-600 text-stone-900 dark:text-stone-50 hover:bg-stone-300 dark:hover:bg-stone-600 hover:border-stone-400 hover:text-stone-900 dark:hover:text-stone-50",
-    champion && active && "border-brand-400/80 !text-brand-50",
+    "relative inline-flex h-9 items-center gap-1 rounded-none border-0 bg-transparent px-2.5 text-sm font-medium shadow-none transition-colors dark:bg-transparent dark:hover:bg-transparent",
+    "text-muted-foreground hover:bg-transparent hover:text-foreground focus-visible:ring-brand-link/40",
+    active &&
+      "font-semibold text-brand-link after:absolute after:inset-x-2.5 after:-bottom-px after:h-0.5 after:bg-brand-link hover:text-brand-link",
   );
 }
 
 function NavLink({
   href,
   active,
-  champion = false,
-  icon,
   children,
   fullWidth = false,
 }: {
   href: string;
   active: boolean;
-  champion?: boolean;
-  icon?: ReactNode;
   children: ReactNode;
   fullWidth?: boolean;
 }) {
   return (
     <Link
       href={href}
-      className={cn(
-        buttonVariants({ variant: "outline", size: "sm" }),
-        "gap-1.5",
-        fullWidth && "w-full justify-start",
-        navLinkClass(active, champion),
-      )}
+      className={cn(navLinkClass(active), fullWidth && "w-full justify-start")}
       {...(active ? { "aria-current": "page" as const } : {})}
     >
-      {icon}
       {children}
     </Link>
   );
@@ -93,33 +87,23 @@ export function Navbar() {
   }
 
   const authControls = !showAuth ? (
-    <div
-      className="h-8 w-[7.5rem] animate-pulse rounded-md border border-stone-300/50 dark:border-stone-700/50 bg-stone-200/60 dark:bg-stone-800/60"
-      aria-hidden
-    />
+    <div className="h-8 w-[7.5rem] animate-pulse rounded-md bg-card-2" aria-hidden />
   ) : user ? (
     <>
       <NavLink href="/my-info" active={isMyInfo} fullWidth={mobileOpen}>
         내 정보
       </NavLink>
-      <Button
+      <button
         type="button"
-        variant="outline"
-        size="sm"
         className={cn(navLinkClass(false), mobileOpen && "w-full justify-start")}
         onClick={handleLogout}
       >
         로그아웃
-      </Button>
+      </button>
       <UserNavBadge user={user} />
     </>
   ) : (
-    <NavLink
-      href="/login"
-      active={isLogin}
-      fullWidth={mobileOpen}
-      icon={<LogIn className="h-3.5 w-3.5 shrink-0" aria-hidden />}
-    >
+    <NavLink href="/login" active={isLogin} fullWidth={mobileOpen}>
       로그인
     </NavLink>
   );
@@ -133,29 +117,13 @@ export function Navbar() {
       <NavLink href="/ple" active={isPle} fullWidth={fullWidth}>
         PLE 예측
       </NavLink>
-      <NavLink
-        href="/data-center"
-        active={isDataCenter}
-        fullWidth={fullWidth}
-        icon={<BarChart3 className="h-3.5 w-3.5 shrink-0" aria-hidden />}
-      >
+      <NavLink href="/data-center" active={isDataCenter} fullWidth={fullWidth}>
         데이터 센터
       </NavLink>
-      <NavLink
-        href="/ai-lab"
-        active={isAiLab}
-        fullWidth={fullWidth}
-        icon={<Brain className="h-3.5 w-3.5 shrink-0 text-data" aria-hidden />}
-      >
+      <NavLink href="/ai-lab" active={isAiLab} fullWidth={fullWidth}>
         AI 예측
       </NavLink>
-      <NavLink
-        href="/rankings"
-        active={isRankings}
-        champion
-        fullWidth={fullWidth}
-        icon={<Trophy className="h-3.5 w-3.5 shrink-0 text-brand-400" aria-hidden />}
-      >
+      <NavLink href="/rankings" active={isRankings} fullWidth={fullWidth}>
         랭킹
       </NavLink>
       <NavLink href="/records" active={isRecords} fullWidth={fullWidth}>
@@ -168,13 +136,15 @@ export function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full min-w-0 border-b border-border bg-background/85 backdrop-blur-[12px] supports-[backdrop-filter]:bg-background/70">
+    // 카드 면 한 장 — 캔버스보다 한 단 밝다. 다크 면으로 올렸다가 「라이트인데 너무
+    // 어둡다」(2026-12-30 사용자)로 내렸다. 테마를 따라간다.
+    <header className="sticky top-0 z-50 w-full min-w-0 border-b border-border bg-card text-foreground">
       <div className="mx-auto flex w-full max-w-6xl min-w-0 items-center justify-between gap-2 px-4 py-3">
         <div className="flex min-w-0 shrink-0 items-center gap-2">
           <KayfabeLogo />
         </div>
 
-        <nav className="hidden items-center gap-1.5 lg:flex" aria-label="주요 메뉴">
+        <nav className="hidden items-center gap-0.5 self-stretch lg:flex" aria-label="주요 메뉴">
           {mainNav(false)}
         </nav>
 
@@ -197,7 +167,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "메뉴 닫기" : "메뉴 열기"}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-foreground hover:bg-card-2"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-foreground hover:bg-card-2"
           >
             {mobileOpen ? (
               <X className="size-5" aria-hidden />
@@ -210,12 +180,12 @@ export function Navbar() {
 
       {mobileOpen && (
         <div className="border-t border-border px-4 py-3 lg:hidden">
-          <nav className="mx-auto flex w-full max-w-6xl flex-col gap-2" aria-label="모바일 메뉴">
+          <nav className="mx-auto flex w-full max-w-6xl flex-col gap-0.5" aria-label="모바일 메뉴">
             {mainNav(true)}
 
             {/* 더보기 — 데스크톱의 드롭다운과 같은 목록을 펼쳐 둔다. */}
             {MORE_GROUPS.map((group, index) => (
-              <div key={group.title ?? `group-${index}`} className="flex flex-col gap-2">
+              <div key={group.title ?? `group-${index}`} className="flex flex-col gap-0.5">
                 <p className="px-1 pt-1 text-xs text-muted-foreground">{group.title ?? "더보기"}</p>
                 {group.items.map((item) => (
                   <NavLink

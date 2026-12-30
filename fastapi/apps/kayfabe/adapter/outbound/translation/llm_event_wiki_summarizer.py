@@ -60,7 +60,13 @@ class LlmEventWikiSummarizer(EventWikiSummarizer):
             chunks = [
                 chunk
                 async for chunk in self._generator.stream_generate(
-                    GeminiGenerationCommand(prompt=prompt, model=self._model)
+                    GeminiGenerationCommand(
+                        # 짧은 요약이라 생각을 줄인다 — 기본값이면 생각이 출력 한도를
+                        # 먹어 요약이 잘린다(gpt-oss-20b 실측).
+                        prompt=prompt,
+                        model=self._model,
+                        reasoning_effort="low",
+                    )
                 )
             ]
         except Exception as exc:  # noqa: BLE001 — 요약 실패는 요약 없이 넘어간다
