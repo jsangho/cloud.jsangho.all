@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from kayfabe.domain.services.ple_career_results import YearRecord
+from kayfabe.domain.services.ple_career_results import CareerMatchEntry, YearRecord
 
 
 class PleCareerRecordReadRepository(ABC):
@@ -24,4 +24,11 @@ class PleCareerRecordReadRepository(ABC):
     @abstractmethod
     async def roster_yearly(self) -> dict[str, list[YearRecord]]:
         """**지금 명부에 있는** 선수 이름 → 연도별 전적. 순위표가 쓴다."""
+        ...
+
+    @abstractmethod
+    async def year_matches(
+        self, article_title: str, year: int
+    ) -> list[CareerMatchEntry]:
+        """그해 이 선수가 나온 PLE 경기들 — 대회 순서, 대회 안에서는 카드 순서."""
         ...

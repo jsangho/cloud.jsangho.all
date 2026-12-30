@@ -43,3 +43,29 @@ class PleLeaderboardSchema(BaseModel):
     title: str
     note: str
     rows: list[PleLeaderRowSchema]
+
+
+class PleMatchPersonSchema(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    name: str
+    wrestler_name: str | None = Field(alias="wrestlerName")
+    """명부 선수면 그 이름(기록 페이지 링크용)."""
+
+
+class PleMatchSchema(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    event_title: str = Field(alias="eventTitle")
+    """영어 위키백과 대회 문서 제목."""
+    outcome: str
+    """이 선수의 결과 — `win` · `loss` · `draw`."""
+    winners: list[PleMatchPersonSchema]
+    losers: list[PleMatchPersonSchema]
+    drawn: list[PleMatchPersonSchema]
+
+
+class PleYearMatchesSchema(BaseModel):
+    name: str
+    year: int
+    matches: list[PleMatchSchema]

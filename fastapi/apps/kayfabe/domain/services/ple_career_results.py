@@ -385,7 +385,7 @@ def _people(side: str) -> tuple[str, ...]:
        선수 이름 뒤에 붙으면 아래 3의 규칙이 그 선수를 팀으로 오인해 버렸다(2026-12-30
        Survivor Series 2017에서 Baron Corbin·The Miz·Charlotte Flair·Alexa Bliss·
        Brock Lesnar·AJ Styles가 전부 빠져 있었다).
-    3. 바로 뒤에 괄호가 붙은 맨 바깥 링크는 팀이라 빼고, 괄호 안 멤버를 센다.
+    3. 바로 뒤에 괄호가 붙은 링크는 팀이라 빼고(겹친 팀 포함), 괄호 안 멤버를 센다.
     """
     targets: list[str | None] = []
 
@@ -418,7 +418,9 @@ def _people(side: str) -> tuple[str, ...]:
         if token:
             target = targets[int(token.group(1))]
             end = token.end()
-            is_team = paren == 0 and text[end:].lstrip().startswith("(")
+            # 설명 괄호는 위에서 걷었으니 남은 괄호는 멤버다 — **깊이와 무관하게** 팀이다
+            # (`[[The Bloodline]] ([[Roman Reigns]], [[The Usos]] ([[Jey Uso]] and ...))`).
+            is_team = text[end:].lstrip().startswith("(")
             if target and _is_person(target) and not is_team and target not in found:
                 found.append(target)
             i = end
@@ -508,3 +510,43 @@ def is_wwe_promoted(lead_wikitext: str) -> bool:
     if not first:
         return True
     return first in _WWE_NAMES
+
+
+# ---------------------------------------------------------------- 경기 목록 (연도 팝업)
+
+
+@dataclass(frozen=True)
+class MatchSide:
+    """한 경기의 한 사람. `wrestler_name`은 명부에 이어진 사람만 있다(링크용)."""
+
+    article_title: str
+    outcome: str
+    wrestler_name: str | None = None
+
+    @property
+    def display_name(self) -> str:
+        return self.wrestler_name or display_title(self.article_title)
+
+
+@dataclass(frozen=True)
+class CareerMatchEntry:
+    """그해 PLE 한 경기 — 이 선수의 결과와 그 경기에 나온 모든 사람."""
+
+    event_title: str
+    match_key: str
+    outcome: str
+    people: tuple[MatchSide, ...]
+
+
+_DISAMBIGUATION = re.compile(r"\s*\([^()]*\)$")
+
+
+def display_title(article_title: str) -> str:
+    """`Gunther (wrestler)` → `Gunther`. 위키 문서 제목의 구별용 괄호를 뗀다."""
+    return _DISAMBIGUATION.sub("", article_title) or article_title
+
+
+def match_order(key: str) -> tuple[int, int]:
+    """`t1m10` → `(1, 10)` — 문자열로 정렬하면 m10이 m2 앞에 온다."""
+    m = re.fullmatch(r"t(\d+)m(\d+)", key)
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
