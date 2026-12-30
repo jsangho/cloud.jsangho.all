@@ -331,6 +331,28 @@ function onlyListedEvents(analytics: DataCenterAnalytics): DataCenterAnalytics {
 }
 
 /** 승률 표기 — **`null`이면 대시**다. 0%로 그리면 "다 졌다"로 읽힌다. */
+/** 역대 PLE 순위표 한 줄. `value`는 승수·경기 수·햇수(정수)이거나 승률(0~1)이다. */
+export type PleLeaderRow = {
+  name: string;
+  value: number;
+  wins: number;
+  losses: number;
+  draws: number;
+};
+
+/** 역대 PLE 순위표 하나 — 위키 결과표 기준, 지금 명부의 선수만. */
+export type PleLeaderboard = {
+  key: string;
+  title: string;
+  /** 무엇을 세는가 — 화면이 제목 아래 그대로 적는다. */
+  note: string;
+  rows: PleLeaderRow[];
+};
+
+export function fetchPleLeaderboards(): Promise<PleLeaderboard[] | null> {
+  return getJson<PleLeaderboard[]>("/ple-leaderboards");
+}
+
 export function formatWinRate(rate: number | null): string {
   if (rate === null) return "—";
   return `${Math.round(rate * 100)}%`;
