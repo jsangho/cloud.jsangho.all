@@ -59,7 +59,6 @@ if str(_APPS_DIR) not in sys.path:
     sys.path.insert(0, str(_APPS_DIR))
 
 import asyncio  # noqa: E402
-import json  # noqa: E402
 import logging  # noqa: E402
 from collections.abc import Sequence  # noqa: E402
 from dataclasses import dataclass  # noqa: E402
@@ -76,6 +75,9 @@ from kayfabe.app.services.wiki_event_titles import (  # noqa: E402
 )
 from kayfabe.dependencies.knowledge_ingestion_provider import (  # noqa: E402
     get_knowledge_ingestion_use_case,
+)
+from kayfabe.domain.services.match_press import (  # noqa: E402
+    card_competitor_names,
 )
 from ontology.app.ports.output.wiki_edition_port import (  # noqa: E402
     WikiEdition,
@@ -153,15 +155,6 @@ def _wiki_url(title: str) -> str:
     return _WIKI + quote(title.replace(" ", "_"), safe="_(),:")
 
 
-#: 한 칸에 여러 사람이 들어가는 구분자. `—`(em dash)는 **팀 이름과 명단을 가르고**,
-#: 나머지는 명단 안을 가른다.
-#:
-#: 셋으로 나누지 않으면 트리오스·워게임즈 카드에서 이름이 하나도 안 뽑힌다 —
-#: 예전에는 `&`만 봤으므로 `Las Tóxicas — Flammer, La Hiedra, Maravilla`가 통째로
-#: 한 이름이 되어 위키 확인에서 버려졌다.
-_NAME_SEPARATORS = ("—", "&", ",")
-
-
 def _competitor_names(card_json: str) -> list[str]:
     """카드에서 이름을 뽑는다. `팀 — A, B & C`는 **팀까지 넷**으로 나눈다.
 
@@ -170,28 +163,7 @@ def _competitor_names(card_json: str) -> list[str]:
     구성원 개인 문서보다 그 경기에 가까운 근거일 때가 있다. 문서가 없으면
     위키 확인 단계에서 걸러지므로 **넣어 두는 쪽이 손해가 없다.**
     """
-    card = json.loads(card_json or "{}")
-    raw: list[str] = []
-    if card.get("format") == "multi":
-        raw = [c.get("name", "") for c in card.get("competitors", [])]
-    else:
-        raw = [
-            card.get("left", {}).get("name", ""),
-            card.get("right", {}).get("name", ""),
-        ]
-
-    names: list[str] = []
-    for entry in raw:
-        parts = [entry.replace(" and ", " & ")]
-        for sep in _NAME_SEPARATORS:
-            parts = [piece for part in parts for piece in part.split(sep)]
-        for part in parts:
-            name = part.strip()
-            # 팀 이름·스테이블은 인물 문서가 없을 때가 많다. 없는 문서는 위키
-            # 확인 단계에서 걸러지고 요청은 나가지 않는다.
-            if name and name not in names:
-                names.append(name)
-    return names
+    return card_competitor_names(card_json)
 
 
 async def _titles_for(slug: str, *, include_event: bool = True) -> list[str]:

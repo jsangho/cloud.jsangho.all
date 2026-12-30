@@ -9,6 +9,7 @@ from kayfabe.adapter.inbound.api.v1.event_wiki_profile_router import (
     event_wiki_profile_router,
 )
 from kayfabe.adapter.inbound.api.v1.headlines_router import headlines_router
+from kayfabe.adapter.inbound.api.v1.match_press_router import match_press_router
 from kayfabe.adapter.inbound.api.v1.ple_events_router import ple_events_router
 from kayfabe.adapter.inbound.api.v1.ple_match_pick_router import ple_match_pick_router
 from kayfabe.adapter.inbound.api.v1.ple_matches_router import ple_matches_router
@@ -37,6 +38,7 @@ kayfabe_router.include_router(wiki_pageviews_router)
 kayfabe_router.include_router(wrestler_wiki_profile_router)
 kayfabe_router.include_router(event_wiki_profile_router)
 kayfabe_router.include_router(headlines_router)
+kayfabe_router.include_router(match_press_router)
 kayfabe_router.include_router(sandbox_router)
 kayfabe_router.include_router(career_sandbox_router)
 kayfabe_router.include_router(ai_lab_router)
