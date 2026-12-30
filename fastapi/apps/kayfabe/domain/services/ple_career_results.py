@@ -398,3 +398,42 @@ def career_total(years: list[YearRecord]) -> YearRecord:
         losses=sum(y.losses for y in years),
         draws=sum(y.draws for y in years),
     )
+
+
+# ---------------------------------------------------------------- 주최 단체
+#
+# 2026-12-30 사용자 — 「WWE 관련 기록만 필요해」. 목록 문서에는 WWE가 제작만 맡은 AAA
+# 대회(Triplemanía XXXIII · Guerra de Titanes 2025 · Ola de Calor)도 들어 있다. 정보 상자
+# `promotion` 칸에 **처음 적힌 단체**가 주최다 — AAA 대회는 `AAA<br>WWE`, 공동 주최
+# Worlds Collide는 `WWE<br>AAA`로 적힌다(2026-12-30 실측). 첫 단체가 WWE 계열이 아니면 뺀다.
+
+_PROMOTION_FIELD = re.compile(
+    r"^\s*\|\s*promotion\s*=\s*(.*)$", re.MULTILINE | re.IGNORECASE
+)
+_WWE_NAMES = frozenset(
+    {
+        "wwe",
+        "world wrestling entertainment",
+        "world wrestling federation",
+        "wwf",
+        "world wide wrestling federation",
+        "wwwf",
+    }
+)
+
+
+def is_wwe_promoted(lead_wikitext: str) -> bool:
+    """대회 문서 머리(정보 상자) → WWE가 주최했나.
+
+    **칸이 없거나 못 읽으면 참이다** — 목록 문서가 이미 WWE 대회 목록이므로, 모르는
+    것을 빼면 진짜 WWE 대회를 잃는다. 빼는 것은 다른 단체가 먼저 적힌 경우뿐이다.
+    """
+    field = _PROMOTION_FIELD.search(lead_wikitext)
+    if field is None:
+        return True
+    value = re.split(r"<br\s*/?>|\{\{|\n", field.group(1), maxsplit=1)[0]
+    link = re.search(r"\[\[([^\]|#]+)", value)
+    first = (link.group(1) if link else value).strip().strip("'").casefold()
+    if not first:
+        return True
+    return first in _WWE_NAMES

@@ -105,7 +105,7 @@ def test_catalog_row_older_than_the_wiki_history_is_kept() -> None:
     )
 
 
-def test_universal_rows_stay_because_wiki_counts_that_lineage_apart() -> None:
+def test_universal_rows_are_not_replaced_by_the_wwe_championship_history() -> None:
     rows = _merge(
         [
             AcquisitionRecord(
@@ -256,4 +256,85 @@ def test_old_world_tag_team_belt_rows_before_the_name_reuse_stay() -> None:
     )
     assert _of(rows, "CM Punk") == [
         ("World Tag Team Championship", "Raw — October 27, 2008")
+    ]
+
+
+def test_retired_belt_history_replaces_wrong_catalog_rows() -> None:
+    """Brie Bella 디바스 — 카탈로그는 2011-11-20(없는 날), 위키는 2011-04-11."""
+    rows = _merge(
+        [
+            AcquisitionRecord(
+                "Brie Bella",
+                "WWE Divas Championship",
+                "Night of Champions — November 20, 2011",
+                "real:20",
+            )
+        ],
+        [
+            WikiReign(
+                "WWE Divas Championship",
+                "Michelle McCool",
+                "2008-07-20",
+                "The Great American Bash",
+            ),
+            WikiReign("WWE Divas Championship", "Brie Bella", "2011-04-11", "Raw"),
+        ],
+    )
+    assert _of(rows, "Brie Bella") == [
+        ("WWE Divas Championship", "Raw — April 11, 2011")
+    ]
+
+
+def test_old_world_tag_team_catalog_row_is_replaced_by_the_old_belt_history() -> None:
+    rows = _merge(
+        [
+            AcquisitionRecord(
+                "CM Punk",
+                "World Tag Team Championship",
+                "ECW — August 4, 2008",
+                "real:20",
+            )
+        ],
+        [
+            WikiReign(
+                "World Tag Team Championship (1971–2010)",
+                "Luke Graham and Tarzan Tyler",
+                "1971-06-03",
+                None,
+            ),
+            WikiReign(
+                "World Tag Team Championship (1971–2010)",
+                "CM Punk and Kofi Kingston",
+                "2008-10-27",
+                "Raw",
+            ),
+        ],
+    )
+    assert _of(rows, "CM Punk") == [
+        ("World Tag Team Championship (1971–2010)", "Raw — October 27, 2008")
+    ]
+
+
+def test_pre_2016_wwe_tag_team_rows_fold_into_the_world_tag_team_lineage() -> None:
+    """Rey Mysterio 2004 카탈로그 행 — 2002년 계보는 지금의 World Tag Team 이력이다."""
+    rows = _merge(
+        [
+            AcquisitionRecord(
+                "Rey Mysterio",
+                "WWE Tag Team Championship",
+                "No Way Out — February 18, 2004",
+                "real:20",
+            )
+        ],
+        [
+            WikiReign(
+                "World Tag Team Championship",
+                "Edge and Rey Mysterio",
+                "2002-11-05",
+                "SmackDown!",
+            )
+        ],
+    )
+    assert _of(rows, "Rey Mysterio") == [
+        ("World Tag Team Championship", "SmackDown! — November 5, 2002")
     ]

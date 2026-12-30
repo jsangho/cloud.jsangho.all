@@ -32,6 +32,7 @@ from kayfabe.adapter.outbound.pg.title_reign_pg_repository import (  # noqa: E40
     TitleReignPgRepository,
 )
 from kayfabe.app.services.wiki_title_history import (  # noqa: E402
+    RETIRED_HISTORY_ARTICLES,
     WikiTitleHistoryLookup,
 )
 from kayfabe.domain.services.title_reign_parser import agrees_with_board  # noqa: E402
@@ -80,6 +81,27 @@ async def main(*, apply: bool, belt: str | None) -> int:
             print(
                 f"  {board.belt_name:<42} ✓ {len(history.reigns):>3}행 (지금 {before}행) "
                 f"· 마지막 {last.won_on} {last_text} · {history.source_title}@{history.source_revision}"
+            )
+            written += 1
+            if apply:
+                await repository.replace(history)
+        # 폐지된 벨트 — 보드가 없으니 대조 없이 쓴다(`RETIRED_HISTORY_ARTICLES`).
+        retired = [b for b in RETIRED_HISTORY_ARTICLES if belt in (None, b)]
+        if retired:
+            print(f"\n폐지된 벨트 {len(retired)}개")
+        for name in retired:
+            history = await lookup.find(name)
+            await asyncio.sleep(PAUSE_SECONDS)
+            if history is None:
+                print(f"  {name:<42} 문서·표 없음 — 건너뜀")
+                skipped += 1
+                continue
+            first, last = history.reigns[0], history.reigns[-1]
+            before = await repository.count_rows(name)
+            print(
+                f"  {name:<42} ✓ {len(history.reigns):>3}행 (지금 {before}행) "
+                f"· {first.won_on} {first.champion} ~ {last.won_on} {last.champion} "
+                f"· {history.source_title}@{history.source_revision}"
             )
             written += 1
             if apply:

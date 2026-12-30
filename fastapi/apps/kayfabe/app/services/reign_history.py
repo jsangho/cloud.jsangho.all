@@ -167,16 +167,38 @@ _MEMBER_SEPARATOR = re.compile(r"\s*(?:,|\band\b|&|/)\s*", re.IGNORECASE)
 #: 보드·경기 행과 위키 재위가 이 안쪽 날짜면 같은 재위다(테이프 딜레이로 하루~며칠 어긋난다).
 SAME_REIGN_TOLERANCE_DAYS = 10
 
-#: 현 벨트로 이어 붙이지만(`belt_lineage`) **위키 이력 문서에는 없는 옛 이름.** 위키의
-#: `Undisputed WWE Championship` 이력은 WWE 챔피언십 계보만 담고 유니버설은 따로 센다.
-#: 이 이름의 카탈로그 행은 위키가 대신하지 못하므로 남긴다.
-NOT_IN_WIKI_HISTORY = frozenset({"Universal Championship"})
+#: 같은 이름을 쓴 **다른 벨트** — 카탈로그 행의 날짜가 이 날보다 앞이면 옛 벨트다.
+#: (이름, 이 날부터 지금 벨트, 그 전이면 이 계보). 2026-12-30 위키 역대 재위로 확인했다:
+#: - 지금의 World Heavyweight는 2023년에 새로 만든 벨트고, 2002~2013년 것은 별개다.
+#: - 지금의 World Tag Team은 2024-04-06에 그 이름을 물려받았다. 그 전 이름은 1971~2010
+#:   옛 벨트다.
+#: - WWE Tag Team은 2016-09-11 전이면 2002년 계보, 즉 지금의 World Tag Team이다
+#:   (Rey Mysterio 2002~2005 재위가 `List of World Tag Team Champions (WWE)`에 있다).
+_REUSED_NAMES: dict[str, tuple[str, str]] = {
+    "World Heavyweight Championship": (
+        "2023-04-24",
+        "World Heavyweight Championship (2002–2013)",
+    ),
+    "World Tag Team Championship": (
+        "2024-04-06",
+        "World Tag Team Championship (1971–2010)",
+    ),
+    "WWE Tag Team Championship": ("2016-09-11", "World Tag Team Championship"),
+}
 
-#: 현 벨트가 **옛 벨트의 이름을 물려받은 날.** 그 전 날짜로 이 이름이 적힌 카탈로그 행은
-#: 옛 벨트(1971~2010 World Tag Team)의 재위다 — 현 벨트의 위키 이력(2002년 WWE Tag Team
-#: 계보)에는 없으므로 남긴다. 예: CM Punk·Kofi Kingston 2008. World Heavyweight는 위키
-#: 이력이 2023년에 시작하므로 `history_start`가 이미 같은 일을 한다.
-NAME_REUSED_SINCE = {"World Tag Team Championship": "2024-04-06"}
+
+def lineage_key(belt_name: str, iso_date: str | None) -> str:
+    """중복·대체 판정에 쓰는 계보 열쇠. 화면 표기는 바꾸지 않는다.
+
+    폐지된 벨트(`belt_lineage`가 모르는 이름)는 자기 이름이 열쇠다 — 위키 역대 재위도
+    같은 이름으로 들어 있다(`wiki_title_history.RETIRED_HISTORY_ARTICLES`).
+    """
+    reused = _REUSED_NAMES.get(belt_name)
+    if reused is not None and iso_date is not None and iso_date < reused[0]:
+        belt_name = reused[1]
+    if belt_name == "Universal Championship":
+        return belt_name  # 위키가 따로 센다 — 계보표는 집계용으로만 합친다
+    return belt_lineage.resolve_belt(belt_name) or belt_name
 
 
 @dataclass(frozen=True)
@@ -278,18 +300,16 @@ def merge_title_history(
     같은 목록을 읽으므로, 위키 전체(레전드 수백 명)를 펴면 보유자 순위가 다른 화면이
     된다 — 레전드의 재위는 벨트 페이지 「역대 재위」가 이미 보인다.
 
-    카탈로그 행은 **그 벨트의 위키 이력이 시작된 날 이후**일 때만 버린다 — 같은 이름을
-    쓰던 옛 벨트(2002~2013 World Heavyweight)의 재위는 위키 이력 문서에 없다.
+    카탈로그 행은 **그 계보(`lineage_key`)의 위키 이력이 시작된 날 이후**일 때 버린다.
     """
     history_start: dict[str, int] = {}
     wiki: list[AcquisitionRecord] = []
     by_person: dict[tuple[str, str], list[int]] = {}
-    any_belt: dict[str, list[int]] = {}
     known = {_fold(row.competitor_name) for row in acquisitions} | set(roster)
     for reign in _fill_dates(reigns):
         if reign.is_vacancy:
             continue
-        belt = belt_lineage.resolve_belt(reign.belt_name) or reign.belt_name
+        belt = lineage_key(reign.belt_name, None)
         day = _ordinal(reign.won_on)
         if day is not None:
             history_start[belt] = min(history_start.get(belt, day), day)
@@ -309,28 +329,19 @@ def merge_title_history(
             )
             if day is not None:
                 by_person.setdefault((_fold(name), belt), []).append(day)
-                any_belt.setdefault(_fold(name), []).append(day)
 
     kept: list[AcquisitionRecord] = []
     for row in acquisitions:
-        belt = belt_lineage.resolve_belt(row.belt_name) or row.belt_name
+        iso = won_at_to_date(row.won_at)
+        day = _ordinal(iso)
+        belt = lineage_key(row.belt_name, iso)
         start = history_start.get(belt)
-        if start is None or row.belt_name in NOT_IN_WIKI_HISTORY:
-            kept.append(row)
+        if start is None:
+            kept.append(row)  # 위키 역대 재위가 없는 벨트(크라운 주얼 등)
             continue
-        day = _ordinal(won_at_to_date(row.won_at))
         if row.source.startswith("real"):
-            reused = _ordinal(NAME_REUSED_SINCE.get(row.belt_name))
-            if reused is not None:
-                start = max(start, reused)
             if day is None or day >= start:
                 continue  # 위키가 대신한다
-            # 옛 이름이 계보표와 다르게 갈린 같은 재위(Cody Rhodes 2010-09-19 — 카탈로그
-            # `WWE Tag Team Championship`, 위키 `World Tag Team Championship`).
-            if any(
-                abs(d - day) <= 1 for d in any_belt.get(_fold(row.competitor_name), [])
-            ):
-                continue
             kept.append(row)
             continue
         days = by_person.get((_fold(row.competitor_name), belt), [])

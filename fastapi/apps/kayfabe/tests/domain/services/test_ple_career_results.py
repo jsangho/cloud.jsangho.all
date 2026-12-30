@@ -5,6 +5,7 @@ from __future__ import annotations
 from kayfabe.domain.services.ple_career_results import (
     YearRecord,
     career_total,
+    is_wwe_promoted,
     parse_match_line,
     parse_ple_event_list,
     parse_results_tables,
@@ -120,3 +121,20 @@ def test_win_rate_leaves_draws_out_of_the_denominator() -> None:
     assert (total.wins, total.losses, total.draws, total.matches) == (4, 2, 1, 7)
     assert total.win_rate == round(4 / 6, 4)
     assert YearRecord(2020, draws=2).win_rate is None
+
+
+class TestPromotion:
+    def test_aaa_first_is_not_wwe(self) -> None:
+        lead = "{{Infobox wrestling event\n|promotion   = [[Lucha Libre AAA Worldwide]]<br>[[WWE]]{{efn|x}}\n}}"
+        assert not is_wwe_promoted(lead)
+
+    def test_wwe_first_co_promotion_counts(self) -> None:
+        lead = "|promotion = [[WWE]]<br>[[Lucha Libre AAA Worldwide]]\n"
+        assert is_wwe_promoted(lead)
+
+    def test_old_company_names_count(self) -> None:
+        assert is_wwe_promoted("|promotion = [[World Wrestling Federation]]\n")
+        assert is_wwe_promoted("|promotion = [[World Wrestling Entertainment]]\n")
+
+    def test_missing_field_is_kept(self) -> None:
+        assert is_wwe_promoted("{{Infobox wrestling event\n|venue = X\n}}")

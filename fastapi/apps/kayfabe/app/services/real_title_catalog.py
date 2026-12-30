@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
-CATALOG_REVISION = 20
+CATALOG_REVISION = 21
+# 21 (2026-12-30): 크라운 주얼 챔피언십 우승자 셋을 더했다(위키 `WWE Crown Jewel` 표 —
+#     Stephanie Vaquer 2025 · Roman Reigns·Chelsea Green 2026). 이 벨트는 역대 재위
+#     문서가 없어 위키 대체가 안 된다. 다른 벨트 행은 읽을 때 위키 역대 재위가 대신한다
+#     (`reign_history.merge_title_history`).
 
 # (belt_name, won_at) — won_at: 실제 획득 이벤트·방송·날짜
 # 키는 개인 링네임만 사용한다.
@@ -168,6 +172,9 @@ REAL_TITLE_ACQUISITIONS: dict[str, list[tuple[str, str]]] = {
         ("SmackDown Women's Championship", "SmackDown — December 30, 2022"),
         ("WWE Women's Championship", "WrestleMania 38 Night 2 — April 3, 2022"),
         ("Women's Tag Team Championship", "SummerSlam — August 2, 2025"),
+    ],
+    "Chelsea Green": [
+        ("WWE Crown Jewel Championship", "Crown Jewel — November 7, 2026"),
     ],
     "Chris Sabin": [
         ("WWE Tag Team Championship", "SmackDown — October 25, 2024"),
@@ -434,6 +441,7 @@ REAL_TITLE_ACQUISITIONS: dict[str, list[tuple[str, str]]] = {
         ("NXT Tag Team Championship", "NXT — February 24, 2026"),
     ],
     "Roman Reigns": [
+        ("WWE Crown Jewel Championship", "Crown Jewel — November 7, 2026"),
         ("WWE Tag Team Championship", "Extreme Rules — October 14, 2013"),
         ("WWE Championship", "Survivor Series — November 22, 2015"),
         ("WWE Championship", "Raw — December 14, 2015"),
@@ -496,6 +504,7 @@ REAL_TITLE_ACQUISITIONS: dict[str, list[tuple[str, str]]] = {
         ),
         ("NXT Women's Championship", "NXT Roadblock — March 11, 2025"),
         ("Women's World Championship", "Wrestlepalooza — September 20, 2025"),
+        ("WWE Crown Jewel Championship", "Crown Jewel — October 11, 2025"),
     ],
     "The Miz": [
         ("WWE Championship", "WrestleMania 27 — April 3, 2011"),

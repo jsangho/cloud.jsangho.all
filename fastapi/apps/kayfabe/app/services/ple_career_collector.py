@@ -17,6 +17,7 @@ from kayfabe.app.ports.output.ple_career_result_repository import CareerResultRo
 from kayfabe.domain.services.ple_career_results import (
     CareerMatch,
     PleEventRef,
+    is_wwe_promoted,
     parse_ple_event_list,
     parse_results_tables,
 )
@@ -24,6 +25,10 @@ from ontology.app.ports.output.wiki_article_port import WikiArticlePort
 from ontology.app.ports.output.wiki_title_port import WikiTitlePort
 
 EVENT_LIST_TITLE = "List of WWE pay-per-view and livestreaming supercards"
+
+#: `collect`가 돌려주는 이유 중 하나 — 이 대회는 **세지 않아야 한다**(이미 저장된 행도
+#: 지운다). 다른 이유는 "못 읽었다"라서 저장된 행을 건드리지 않는다.
+NOT_WWE = "WWE 주최 아님"
 
 #: 결과표가 들어 있을 법한 절 이름. 앞의 것부터 읽는다.
 _SECTION_HINTS = (re.compile(r"result", re.I), re.compile(r"event|match", re.I))
@@ -60,6 +65,10 @@ class PleCareerCollector:
         sections = await self._articles.sections(event.title)
         if sections is None:
             return "문서 조회 실패"
+        # 주최 단체를 먼저 본다(`is_wwe_promoted`) — AAA 대회는 결과표를 읽지 않는다.
+        lead = await self._articles.read_section(event.title, "0")
+        if lead is not None and lead.raw_text and not is_wwe_promoted(lead.raw_text):
+            return NOT_WWE
         matches: list[CareerMatch] = []
         revision: str | None = None
         # **회차가 큰 문서의 한 절로 넘어가는 대회가 있다** — `Saturday Night's Main

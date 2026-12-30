@@ -6,7 +6,7 @@ from collections.abc import Sequence
 
 import pytest
 
-from kayfabe.app.services.ple_career_collector import PleCareerCollector
+from kayfabe.app.services.ple_career_collector import NOT_WWE, PleCareerCollector
 from kayfabe.domain.services.ple_career_results import PleEventRef
 from ontology.app.ports.output.wiki_article_port import (
     WikiArticlePort,
@@ -68,7 +68,7 @@ async def test_episode_redirected_into_a_big_article_reads_only_its_own_section(
         PleEventRef(title="Saturday Night's Main Event XLIII", year=2026)
     )
     assert not isinstance(result, str)
-    assert articles.read == ["53"]
+    assert articles.read == ["0", "53"]
     assert [(r.article_title, r.outcome) for r in result.rows] == [
         ("AJ Styles", "win"),
         ("Shinsuke Nakamura", "loss"),
@@ -87,3 +87,20 @@ async def test_link_targets_are_resolved_to_canonical_titles() -> None:
     assert not isinstance(result, str)
     assert result.revision_id == 7
     assert [r.article_title for r in result.rows] == ["Drew McIntyre", "Seth Rollins"]
+
+
+@pytest.mark.asyncio
+async def test_event_promoted_by_another_promotion_is_not_counted() -> None:
+    """WWE가 제작만 맡은 AAA 대회(2026-12-30 사용자 — WWE 관련 기록만)."""
+    articles = FakeArticles(
+        [WikiSection(index="5", line="Results", level=2)],
+        {
+            "0": "{{Infobox wrestling event\n|promotion = [[Lucha Libre AAA Worldwide]]<br>[[WWE]]\n}}",
+            "5": _table("[[A]] defeated [[B]]"),
+        },
+    )
+    result = await PleCareerCollector(articles=articles, titles=FakeTitles()).collect(
+        PleEventRef(title="Triplemanía XXXIII", year=2025)
+    )
+    assert result == NOT_WWE
+    assert articles.read == ["0"]
