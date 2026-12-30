@@ -516,6 +516,31 @@ export function fetchWrestlerPleRecord(name: string): Promise<PleCareerRecord | 
   return getJson<PleCareerRecord>(`/wrestlers/${encodeURIComponent(name)}/ple-record`);
 }
 
+/** 그해 PLE 한 경기에 나온 사람. 명부 선수면 `wrestlerName`이 있다(기록 페이지 링크). */
+export type PleMatchPerson = { name: string; wrestlerName: string | null };
+
+export type PleYearMatch = {
+  /** 영어 위키백과 대회 문서 제목 — `SummerSlam (2024)`. */
+  eventTitle: string;
+  /** 이 선수의 결과. */
+  outcome: "win" | "loss" | "draw";
+  winners: PleMatchPerson[];
+  losers: PleMatchPerson[];
+  /** 무승부·무효면 여기에 모두 — 편을 가를 수 없다. */
+  drawn: PleMatchPerson[];
+};
+
+/** 그해 PLE 경기 목록 — 대회 순, 대회 안에서는 카드 순. */
+export type PleYearMatches = { name: string; year: number; matches: PleYearMatch[] };
+
+/** 그해 경기가 없으면 `null` (404). */
+export function fetchWrestlerPleYearMatches(
+  name: string,
+  year: number,
+): Promise<PleYearMatches | null> {
+  return getJson<PleYearMatches>(`/wrestlers/${encodeURIComponent(name)}/ple-record/${year}`);
+}
+
 /** 선수 위키백과 프로필 — 정보 상자 몇 칸과 첫 문단의 한국어 요약(CC BY-SA, 출처 링크 필수). */
 export type WrestlerWikiProfile = {
   name: string;
