@@ -20,6 +20,8 @@ import { fetchAiPredictions, type AiPrediction } from "@/lib/ple-ai-predictions"
 import { useAuth } from "@/context/auth-context";
 import { getPleClientId } from "@/lib/ple-client-id";
 import { MatchBracketCard } from "@/components/ple/match-bracket-card";
+import { MatchPressList } from "@/components/ple/match-press-list";
+import { fetchEventPress, type PressArticle } from "@/lib/data-center-api";
 
 type Side = "left" | "right";
 
@@ -283,6 +285,19 @@ export function PleMatchBracket({ slug, className }: PleMatchBracketProps) {
 
   const [ui, setUi] = useState<BracketUiState>(initialBracketUiState);
   const [state, setState] = useState<StoredBracketState>(() => buildInitialState(staticMatches));
+  const [press, setPress] = useState<Record<string, PressArticle[]>>({});
+
+  // 곁들이는 정보다 — 못 받으면 아무것도 그리지 않는다.
+  useEffect(() => {
+    let cancelled = false;
+    void fetchEventPress(slug).then((data) => {
+      if (cancelled || !data) return;
+      setPress(Object.fromEntries(data.matches.map((m) => [m.matchKey, m.articles])));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [slug]);
 
   const patchUi = (
     patch: Partial<BracketUiState> | ((prev: BracketUiState) => Partial<BracketUiState>),
@@ -605,6 +620,7 @@ export function PleMatchBracket({ slug, className }: PleMatchBracketProps) {
                 prediction={ui.aiPredictions?.[match.id] ?? null}
                 slug={slug}
               />
+              <MatchPressList articles={press[match.id] ?? []} />
             </li>
           );
         })}

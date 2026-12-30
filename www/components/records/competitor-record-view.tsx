@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { TrainedBy } from "@/components/records/trained-by";
 import { useMemo, useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import { PhotoCredits, WrestlerAvatar } from "@/components/wrestler-photo";
@@ -190,6 +191,8 @@ function Hero({
           ))}
         </div>
       )}
+
+      <TrainedBy name={profile.name} className="border-t border-border px-5 py-3 sm:px-8" />
 
       {beltCounts.length > 0 && (
         <ul className="flex flex-wrap gap-x-8 gap-y-4 border-t border-border px-5 py-5 sm:px-8">

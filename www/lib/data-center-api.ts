@@ -501,6 +501,17 @@ export function fetchEventWiki(slug: string): Promise<EventWikiProfile | null> {
   return getJson<EventWikiProfile>(`/events/${encodeURIComponent(slug)}/wiki`);
 }
 
+/** 대회 전에 예측 자료(코퍼스)에 들어간 보도 중 그 경기 참가자를 제목에 언급한 것. */
+export type PressArticle = { title: string; url: string; source: string; collectedAt: string };
+export type EventPress = {
+  slug: string;
+  matches: { matchKey: string; articles: PressArticle[] }[];
+};
+
+export function fetchEventPress(slug: string): Promise<EventPress | null> {
+  return getJson<EventPress>(`/events/${encodeURIComponent(slug)}/press`);
+}
+
 /** 그 주에 우리 DB에 남은 일 — 타이틀 변동·PLE. 없는 주가 많고 그게 정상이다. */
 export type RiserTag = {
   kind: "title_won" | "title_lost" | "ple_win" | "ple_match";
