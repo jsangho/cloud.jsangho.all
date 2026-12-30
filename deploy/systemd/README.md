@@ -8,7 +8,7 @@
 
 | 유닛 | 하는 일 | 주기 |
 |------|---------|------|
-| `kayfabe-fill-predictions` | 예측이 없는 경기를 찾아 채운다 | 하루 한 번 06:40 UTC (한국 15:40) |
+| `kayfabe-fill-predictions` | 다가오는 대회 보도를 먼저 넣고(`collect_pre_event_press.py`), 예측이 없는 경기를 찾아 채운다 | 하루 한 번 06:40 UTC (한국 15:40) |
 | `kayfabe-alert@` | 실패한 유닛 이름을 받아 텔레그램으로 알린다 | 호출될 때만 (`OnFailure=`) |
 
 ## 실패를 어떻게 아는가 (2026-10-07 추가)
