@@ -148,7 +148,7 @@ export default function BeltDetailPage() {
             ) : (
               /* 벨트 사진이 투명 배경 금속이라 어두운 판 위에 세운다(DESIGN §2 구역 예외 — 홈
                  「현재 챔피언」 대표 카드와 같은 이유·같은 방법). */
-              <div className="dark overflow-hidden rounded-2xl bg-card text-foreground">
+              <div className="overflow-hidden rounded-2xl bg-card text-foreground">
                 <div className="grid grid-cols-1 items-center gap-6 p-5 sm:p-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
                   <div className="flex flex-col items-center gap-4">
                     {beltImage(beltName, "hero") && (

@@ -90,7 +90,7 @@ paths:
 
 ## 5. 상태는 판별 유니온 또는 단일 객체 타입
 
-- 서로 배타적인 화면 상태는 **판별 유니온**으로 만들어 불가능한 조합을 타입에서 제거한다 — [`www/components/weather-widget.tsx:7`](../../www/components/weather-widget.tsx)
+- 서로 배타적인 화면 상태는 **판별 유니온**으로 만들어 불가능한 조합을 타입에서 제거한다 (예: 지금은 지운 날씨 위젯의 상태)
   ```ts
   type WeatherState =
     | { status: "loading" }

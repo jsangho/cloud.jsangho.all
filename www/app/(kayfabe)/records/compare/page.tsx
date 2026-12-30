@@ -172,7 +172,7 @@ function CompareView({
   return (
     <div className="flex flex-col gap-12">
       {/* 세부 페이지 히어로와 같은 다크 면 하나(DESIGN §2 넷째 예외). */}
-      <section className="dark overflow-hidden rounded-2xl bg-card text-foreground">
+      <section className="overflow-hidden rounded-2xl bg-card text-foreground">
         <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-4 px-5 pt-8 sm:px-10">
           <Face name={a.profile.name} align="left" />
           <span className="pb-2 font-sport text-2xl text-muted-foreground sm:text-4xl">VS</span>
@@ -335,7 +335,7 @@ function ComparePage() {
     <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:py-10">
       <nav className="mb-4">
         <Link
-          href="/records"
+          href="/data-center/wrestlers"
           className="text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           ← 선수 목록

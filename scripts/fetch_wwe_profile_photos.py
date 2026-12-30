@@ -48,6 +48,11 @@ MANUAL = {
         "src": "https://recruit.wwe.com/f/2024-11/WWE_ID_Talent_Images_550x420_CappucinoJones.jpg",
         "filePage": "https://recruit.wwe.com/wwe-id",
     },
+    # WWE Evolve — wwe.com 프로필이 없다. WWE ID 선수 사진의 「Gal」(2026-12-30).
+    "It's GAL": {
+        "src": "https://recruit.wwe.com/f/2024-11/WWE_ID_Talent_Images_550x420_Gal.jpg",
+        "filePage": "https://recruit.wwe.com/wwe-id",
+    },
     # 「Parker vs Diggs」 예고 그래픽의 오른쪽. 4인 경기 그래픽(Rain·Dame·Thea Hail 과 함께)
     # 에도 같은 사람이 있어 본인으로 특정했다.
     "Layla Diggs": {

@@ -105,7 +105,7 @@ function MainTitleCard({ title, rank }: { title: Title; rank?: ReignRank }) {
   return (
     <Link
       href={beltHref(title)}
-      className={`dark relative flex flex-col rounded-xl bg-card p-4 pt-9 text-center text-foreground transition-colors hover:bg-card-2 ${LINK_FOCUS}`}
+      className={`relative flex flex-col rounded-xl bg-card p-4 pt-9 text-center text-foreground transition-colors hover:bg-card-2 ${LINK_FOCUS}`}
     >
       <BrandLogo id={title.brandId} className="absolute top-2.5 left-3 h-6" />
       <span className="sr-only">{title.brandLabel}</span>

@@ -7,7 +7,7 @@ import {
   DataUnavailable,
   LoadingBlock,
 } from "@/components/data-center/data-center-shell";
-import { RosterPanel } from "@/components/data-center/roster-panel";
+import { RosterPanel, type RosterGroup } from "@/components/data-center/roster-panel";
 import { fetchTrainers, type Trainers } from "@/lib/data-center-api";
 import { cn } from "@/lib/utils";
 
@@ -56,7 +56,6 @@ export default function DataCenterTrainersPage() {
           const main = groups.filter((g) => g.count >= TAIL_THRESHOLD);
           const tail = groups.filter((g) => g.count < TAIL_THRESHOLD);
           const top = groups[0];
-          const picked = selected ? groups.filter((g) => g.name === selected) : [];
 
           return (
             <div className="flex flex-col gap-5">
@@ -82,17 +81,10 @@ export default function DataCenterTrainersPage() {
                     isInstitution={institutionSet.has(row.name)}
                     selected={selected === row.name}
                     onSelect={() => setSelected(selected === row.name ? null : row.name)}
+                    onClose={() => setSelected(null)}
                   />
                 ))}
               </ol>
-
-              {picked.length > 0 && (
-                <RosterPanel
-                  groups={picked}
-                  suffix="가 기른 선수"
-                  onClose={() => setSelected(null)}
-                />
-              )}
 
               {/* **꼬리를 숨기되 숫자는 적는다.** 200명이 제자 한 명뿐이라 그대로
                   펼치면 목록이 그 꼬리가 된다. 없는 척하지는 않는다. */}
@@ -115,6 +107,7 @@ export default function DataCenterTrainersPage() {
                           isInstitution={institutionSet.has(row.name)}
                           selected={selected === row.name}
                           onSelect={() => setSelected(selected === row.name ? null : row.name)}
+                          onClose={() => setSelected(null)}
                         />
                       ))}
                     </ol>
@@ -141,19 +134,21 @@ function TrainerRow({
   isInstitution,
   selected,
   onSelect,
+  onClose,
 }: {
-  row: { name: string; count: number };
+  row: RosterGroup;
   max: number;
   isInstitution: boolean;
   selected: boolean;
   onSelect: () => void;
+  onClose: () => void;
 }) {
   return (
     <li>
       <button
         type="button"
         onClick={onSelect}
-        aria-pressed={selected}
+        aria-expanded={selected}
         className={cn(
           "flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-card-2",
           selected && "bg-card-2",
@@ -177,6 +172,13 @@ function TrainerRow({
           {row.count}
         </span>
       </button>
+      {/* 기른 선수는 **누른 줄 바로 아래** 펼친다 (2026-12-30). 예전에는 목록 전체 밑에
+          열려서 윗줄을 누르면 화면 밖에 생겼다 — 눌러도 안 되는 것처럼 보였다. */}
+      {selected && (
+        <div className="mt-1 mb-2">
+          <RosterPanel groups={[row]} suffix="가 기른 선수" onClose={onClose} />
+        </div>
+      )}
     </li>
   );
 }

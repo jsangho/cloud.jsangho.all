@@ -76,7 +76,7 @@ export default function RecordDetailPage() {
       <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-10">
         <nav className="mb-4 flex items-center justify-between gap-4">
           <Link
-            href="/records"
+            href="/data-center/wrestlers"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             ← 선수 목록
@@ -100,7 +100,7 @@ export default function RecordDetailPage() {
           <div className="border-y border-border py-10 text-center text-sm text-muted-foreground">
             <p>선수 정보를 찾을 수 없습니다.</p>
             <Link
-              href="/records"
+              href="/data-center/wrestlers"
               className="mt-4 inline-block text-sm font-semibold text-brand-link underline-offset-4 hover:underline"
             >
               선수 목록으로 돌아가기

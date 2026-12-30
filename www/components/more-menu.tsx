@@ -17,7 +17,8 @@ import { cn } from "@/lib/utils";
 /**
  * More — 메인 내비에서 내려온 것들을 모은 자리 (KAYFABE 2.0 Phase 1).
  *
- * **아무것도 지우지 않았다.** 상점·킥오프(대화·커리어)는 그대로 살아 있고,
+ * 상점은 2026-12-30 메뉴에서 뺐다(구매 1건) — 페이지·API는 남아 있어 주소로는 열린다.
+ * 킥오프(대화·커리어)는 그대로 살아 있고,
  * 메인 여섯 자리(홈·PLE 예측·데이터 센터·AI LAB·랭킹·기록)를 비우기 위해
  * 여기로 옮겼을 뿐이다 — 경로도 그대로라 기존 링크·북마크가 안 깨진다.
  *
@@ -37,9 +38,6 @@ export type MoreGroup = {
 };
 
 export const MORE_GROUPS: readonly MoreGroup[] = [
-  {
-    items: [{ label: "상점", description: "포인트로 칭호·뱃지 사기", href: "/shop" }],
-  },
   {
     title: "킥오프",
     items: [{ label: "대화", description: "슈퍼스타와 이야기하기", href: "/chat" }],

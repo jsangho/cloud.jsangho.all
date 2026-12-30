@@ -59,3 +59,24 @@ async def test_pinned_name_uses_only_the_pinned_article() -> None:
     choice = await choose_titles(["Angel"], _Titles())
     assert choice is not None
     assert choice.chosen == {"Angel": "Angel Garza"}
+
+
+@pytest.mark.asyncio
+async def test_team_members_pinned_to_their_own_articles() -> None:
+    """`(wrestler)` 가 팀 문서로 넘어가도 고정표가 개인 문서를 고른다."""
+    pages = {
+        **PAGES,
+        "Montez Ford": WikiTitle("Montez Ford", "Montez Ford"),
+        "Angelo Dawkins": WikiTitle("Angelo Dawkins", "Angelo Dawkins"),
+    }
+
+    class _Team(WikiTitlePort):
+        async def resolve(self, titles: Sequence[str]) -> dict[str, WikiTitle] | None:
+            return {t: pages.get(t, WikiTitle(t, "Street Profits")) for t in titles}
+
+    choice = await choose_titles(["Montez Ford", "Angelo Dawkins"], _Team())
+    assert choice is not None
+    assert choice.chosen == {
+        "Montez Ford": "Montez Ford",
+        "Angelo Dawkins": "Angelo Dawkins",
+    }

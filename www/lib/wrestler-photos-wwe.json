@@ -87,6 +87,22 @@
     "licenseUrl": null,
     "source": "wwe"
   },
+  "Harlem Lewis": {
+    "src": "https://www.wwe.com/f/styles/talent_champion_m/public/2026/07/HarlemLewis_Profile.png",
+    "filePage": "https://www.wwe.com/superstars/harlem-lewis",
+    "artist": "WWE",
+    "license": null,
+    "licenseUrl": null,
+    "source": "wwe"
+  },
+  "It's GAL": {
+    "artist": "WWE",
+    "license": null,
+    "licenseUrl": null,
+    "source": "wwe",
+    "src": "https://recruit.wwe.com/f/2024-11/WWE_ID_Talent_Images_550x420_Gal.jpg",
+    "filePage": "https://recruit.wwe.com/wwe-id"
+  },
   "Izzi Dame": {
     "src": "https://www.wwe.com/f/styles/talent_champion_m/public/2026/12/izzidame_PROFILE.png",
     "filePage": "https://www.wwe.com/superstars/izzi-dame",

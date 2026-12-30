@@ -1212,7 +1212,26 @@ export const PLE_MATCH_CARDS: Record<PleSlug, PleMatchCard[]> = {
   //
   // 호가는 없다. 무료 WWE 배당 API 가 없어 사람이 적어야 한다(메모리
   // `kayfabe-odds-and-press-sources`).
+  //
+  // **2026-12-30에 나머지 넷을 더했다.** 10-20 이후 위키 카드가 여섯 경기로 늘었는데
+  // 대진 동기화 도구는 결과형(`defeated`)을 옮기지 않아 두 경기에 멈춰 있었다. 순서는
+  // 위키 `matchN` 그대로다.
   "halloween-havoc": [
+    m2(
+      "hh26-borne-heights",
+      "Weapons Wild Match",
+      "sideA",
+      { name: "Myles Borne" },
+      { name: "Tavion Heights" },
+    ),
+    m2("hh26-dame-zaria", "Single Match", "sideB", { name: "Izzi Dame" }, { name: "Zaria" }),
+    m2(
+      "hh26-fatu-dempsey",
+      "Very Nice, Very Evil Match",
+      "sideA",
+      { name: "Zilla Fatu" },
+      { name: "Charlie Dempsey" },
+    ),
     m2(
       "hh26-women",
       "NXT Women's Championship",
@@ -1220,6 +1239,7 @@ export const PLE_MATCH_CARDS: Record<PleSlug, PleMatchCard[]> = {
       { name: "Kelani Jordan", isChampion: true },
       { name: "Wren Sinclair" },
     ),
+    m2("hh26-hill-naraku", "Single Match", "sideA", { name: "Shiloh Hill" }, { name: "Naraku" }),
     m2(
       "hh26-nxt",
       "NXT Championship",

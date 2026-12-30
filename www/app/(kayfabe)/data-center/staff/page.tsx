@@ -6,7 +6,8 @@ import {
   DataUnavailable,
   LoadingBlock,
 } from "@/components/data-center/data-center-shell";
-import { fetchStaff, type StaffDirectory } from "@/lib/data-center-api";
+import { fetchStaff, fetchTrainers, type StaffDirectory } from "@/lib/data-center-api";
+import { RosterPanel } from "@/components/data-center/roster-panel";
 import { cn } from "@/lib/utils";
 
 /**
@@ -25,20 +26,23 @@ import { cn } from "@/lib/utils";
  */
 type PageState =
   | { status: "loading" }
-  | { status: "ready"; data: StaffDirectory }
+  | { status: "ready"; data: StaffDirectory; trained: Map<string, string[]> }
   | { status: "error" };
 
 export default function DataCenterStaffPage() {
   const [state, setState] = useState<PageState>({ status: "loading" });
   const [group, setGroup] = useState("");
   const [onlyFormer, setOnlyFormer] = useState(false);
+  const [opened, setOpened] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
     void (async () => {
-      const data = await fetchStaff();
+      // 트레이너 표는 곁들이는 정보다 — 못 받아도 명부는 그린다.
+      const [data, trainers] = await Promise.all([fetchStaff(), fetchTrainers()]);
       if (!alive) return;
-      setState(data ? { status: "ready", data } : { status: "error" });
+      const trained = new Map((trainers?.groups ?? []).map((g) => [g.name, g.members]));
+      setState(data ? { status: "ready", data, trained } : { status: "error" });
     })();
     return () => {
       alive = false;
@@ -54,6 +58,7 @@ export default function DataCenterStaffPage() {
       ) : (
         (() => {
           const { members, groups, formerWrestlers, total } = state.data;
+          const { trained } = state;
           const shown = members.filter(
             (m) => (!group || (m.group ?? "미지정") === group) && (!onlyFormer || m.formerWrestler),
           );
@@ -118,6 +123,31 @@ export default function DataCenterStaffPage() {
                       <span className="mt-auto pt-1 text-xs text-muted-foreground">
                         {m.group ?? "미지정"}
                       </span>
+                      {/* 선수를 길러 낸 사람이면(트레이너 표에 이름이 있으면) 제자를 펼쳐 본다. */}
+                      {trained.get(m.name) && (
+                        <button
+                          type="button"
+                          onClick={() => setOpened(opened === m.name ? null : m.name)}
+                          aria-expanded={opened === m.name}
+                          className="self-start text-xs font-semibold text-brand-link underline-offset-4 hover:underline"
+                        >
+                          기른 선수 {trained.get(m.name)?.length}명{" "}
+                          {opened === m.name ? "접기" : "보기"}
+                        </button>
+                      )}
+                      {opened === m.name && (
+                        <RosterPanel
+                          groups={[
+                            {
+                              name: m.name,
+                              count: trained.get(m.name)?.length ?? 0,
+                              members: trained.get(m.name) ?? [],
+                            },
+                          ]}
+                          suffix="가 기른 선수"
+                          onClose={() => setOpened(null)}
+                        />
+                      )}
                     </li>
                   ))}
                 </ul>

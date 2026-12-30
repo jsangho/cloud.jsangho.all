@@ -46,6 +46,13 @@ function pickFollowing(featured: PleEvent): PleEvent[] {
  *
  * 대진이 아직 없으면 「예측하러 가기」라고 부르지 않는다 — 들어가도 고를 경기가 없다.
  */
+/**
+ * 대회 로고 대부분이 흰 글자다. 띠가 테마를 따르게 된 뒤(2026-12-30) 라이트에서는 로고만
+ * 잉크색 판 위에 세운다. 다크에서는 판이 사라져 예전 모습 그대로다.
+ */
+const LOGO_PLATE =
+  "inline-flex shrink-0 items-center rounded-lg bg-foreground px-3 py-2 dark:bg-transparent dark:p-0";
+
 export function NextPleCountdownCard({ className }: NextPleCountdownCardProps) {
   const next = pickFeaturedPle();
 
@@ -80,7 +87,7 @@ export function NextPleCountdownCard({ className }: NextPleCountdownCardProps) {
       aria-labelledby="next-ple-title"
       className={cn(
         // 진짜 다크 모드에서는 bg-card 가 캔버스와 1.1:1 이라 띠가 묻힌다 — 한 단 올리고 경계를 굵힌다.
-        "dark border-y border-border bg-card text-foreground dark:border-y-2 dark:bg-card-2",
+        "border-y border-border bg-card text-foreground dark:border-y-2 dark:bg-card-2",
         className,
       )}
     >
@@ -98,13 +105,15 @@ export function NextPleCountdownCard({ className }: NextPleCountdownCardProps) {
             <span aria-hidden className="hidden size-4 rounded-full bg-primary md:block" />
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 md:mt-5">
               {logo && (
-                // eslint-disable-next-line @next/next/no-img-element -- 정적 로고, images.unoptimized 설정
-                <img
-                  src={logo}
-                  alt=""
-                  aria-hidden
-                  className="h-16 w-auto shrink-0 object-contain sm:h-24"
-                />
+                <span className={LOGO_PLATE}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 정적 로고, images.unoptimized 설정 */}
+                  <img
+                    src={logo}
+                    alt=""
+                    aria-hidden
+                    className="h-16 w-auto shrink-0 object-contain sm:h-24"
+                  />
+                </span>
               )}
               {days != null && (
                 <p className="text-5xl font-bold tabular-nums sm:text-6xl">D-{days}</p>
@@ -156,13 +165,15 @@ export function NextPleCountdownCard({ className }: NextPleCountdownCardProps) {
                   className="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground md:mt-5"
                 >
                   {eventLogo && (
-                    // eslint-disable-next-line @next/next/no-img-element -- 정적 로고
-                    <img
-                      src={eventLogo}
-                      alt=""
-                      aria-hidden
-                      className="h-14 w-auto max-w-full object-contain sm:h-16"
-                    />
+                    <span className={LOGO_PLATE}>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- 정적 로고 */}
+                      <img
+                        src={eventLogo}
+                        alt=""
+                        aria-hidden
+                        className="h-14 w-auto max-w-full object-contain sm:h-16"
+                      />
+                    </span>
                   )}
                   <p className="mt-3 text-3xl font-bold tabular-nums text-muted-foreground group-hover:text-foreground">
                     {eventDays != null ? `D-${eventDays}` : ""}
