@@ -18,8 +18,10 @@ import {
   fetchChampionshipStats,
   fetchDataCenterAnalytics,
   fetchDataCenterOverview,
+  fetchPleLeaderboards,
   formatWinRate,
   type ChampionshipStats,
+  type PleLeaderboard,
   type DataCenterAnalytics,
   type DataCenterOverview,
 } from "@/lib/data-center-api";
@@ -67,14 +69,24 @@ function BeltThumb({ beltName }: { beltName: string }) {
  * 차트가 아니라 **목록**이다 — 다섯 줄짜리 크기 비교에 막대를 깔면 잉크만 늘고
  * 이름이 읽히지 않는다 (DESIGN.md §16 「형태부터 고른다」).
  */
-function TitleRankList({ title, rows }: { title: string; rows: TitleRankRow[] }) {
+function TitleRankList({
+  title,
+  caption,
+  rows,
+}: {
+  title: string;
+  /** 순위가 무엇을 세는지 — 제목 아래 작게. */
+  caption?: string;
+  rows: TitleRankRow[];
+}) {
   if (rows.length === 0) return null;
 
   return (
     <div>
-      <h3 className="border-b border-foreground/70 pb-2 text-sm font-semibold text-foreground">
-        {title}
-      </h3>
+      <div className="border-b border-foreground/70 pb-2">
+        <h3 className="text-sm font-semibold text-foreground">{title}</h3>
+        {caption && <p className="mt-0.5 text-xs text-muted-foreground">{caption}</p>}
+      </div>
       <ol className="flex flex-col">
         {rows.map((row, index) => {
           const body = (
@@ -117,24 +129,39 @@ function TitleRankList({ title, rows }: { title: string; rows: TitleRankRow[] })
   );
 }
 
+/** 순위표 키 → 값 표기. 승률은 분모를 옆 메모(`12승 4패`)가 맡는다 (DESIGN.md §14). */
+function leaderValue(board: PleLeaderboard, value: number): string {
+  if (board.key.endsWith("-rate")) return formatWinRate(value);
+  if (board.key.endsWith("-matches")) return `${value}경기`;
+  if (board.key === "seasons") return `${value}년`;
+  return `${value}승`;
+}
+
+function leaderNote(row: PleLeaderboard["rows"][number]): string {
+  return `${row.wins}승 ${row.losses}패${row.draws ? ` ${row.draws}무` : ""}`;
+}
+
 export default function DataCenterPage() {
   const [overview, setOverview] = useState<DataCenterOverview | null>(null);
   const [analytics, setAnalytics] = useState<DataCenterAnalytics | null>(null);
   const [titles, setTitles] = useState<ChampionshipStats | null>(null);
+  const [leaders, setLeaders] = useState<PleLeaderboard[] | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const [o, a, t] = await Promise.all([
+      const [o, a, t, l] = await Promise.all([
         fetchDataCenterOverview(),
         fetchDataCenterAnalytics(),
         fetchChampionshipStats(),
+        fetchPleLeaderboards(),
       ]);
       if (cancelled) return;
       setOverview(o);
       setAnalytics(a);
       setTitles(t);
+      setLeaders(l);
       setLoading(false);
     })();
     return () => {
@@ -249,10 +276,15 @@ export default function DataCenterPage() {
           {/* 곁다리 축이라 벨트·경기 아래에 둔다 — 이 화면의 주인공은 기록이다. */}
           <BirthdayCard />
 
-          <section aria-labelledby="top-wrestlers">
+          {/*
+           * **이 사이트가 다룬 경기만 세던 「승률 상위」를 걷어 냈다** (2026-12-30 사용자 —
+           * 「승률 순위 말고 여러 개」). 1인당 0.35경기라 1위가 5승 0패 100%로 찍혔다.
+           * 이제 위키 결과표 역대 통산으로 여러 순위를 세운다 — 지금 명부의 선수만.
+           */}
+          <section aria-labelledby="ple-leaders">
             <SectionHeading
-              id="top-wrestlers"
-              title="승률 상위"
+              id="ple-leaders"
+              title="PLE 순위"
               className="mb-4"
               action={
                 <Link
@@ -263,48 +295,30 @@ export default function DataCenterPage() {
                 </Link>
               }
             />
-            {!analytics || analytics.topWinRates.length === 0 ? (
-              <p className="text-sm text-muted-foreground">
-                아직 순위를 낼 만큼 경기가 쌓이지 않았습니다.
-              </p>
+            {!leaders || leaders.length === 0 ? (
+              <DataUnavailable what="PLE 순위" />
             ) : (
               <>
-                {/*
-                 * **분모를 값 옆에 붙인다** (DESIGN.md §14 「표본이 작은 채로 낼 때」).
-                 * 「100%」만 적으면 5경기짜리와 50경기짜리가 화면에서 똑같이 생긴다.
-                 */}
-                <ul className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
-                  {analytics.topWinRates.slice(0, 6).map((row, index) => (
-                    <li key={row.name}>
-                      <Link
-                        href={`/records/${encodeURIComponent(row.name)}`}
-                        className="flex items-center gap-3 border-b border-border py-2.5 transition-colors hover:text-brand-link"
-                      >
-                        <span className="w-5 shrink-0 text-sm font-bold tabular-nums text-muted-foreground">
-                          {index + 1}
-                        </span>
-                        <WrestlerAvatar photo={wrestlerPhoto(row.name)} className="size-8" />
-                        <span className="min-w-0 flex-1 truncate text-sm text-foreground">
-                          {row.name}
-                        </span>
-                        <span className="shrink-0 text-sm font-bold tabular-nums text-foreground">
-                          {formatWinRate(row.winRate)}
-                        </span>
-                        <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-                          ({row.wins}/{row.wins + row.losses})
-                        </span>
-                      </Link>
-                    </li>
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                  {leaders.map((board) => (
+                    <TitleRankList
+                      key={board.key}
+                      title={board.title}
+                      caption={board.note}
+                      rows={board.rows.map((row) => ({
+                        key: row.name,
+                        href: `/records/${encodeURIComponent(row.name)}`,
+                        name: row.name,
+                        visual: "wrestler",
+                        value: leaderValue(board, row.value),
+                        note: leaderNote(row),
+                      }))}
+                    />
                   ))}
-                </ul>
+                </div>
                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  판정이 끝난 경기 {analytics.minMatchesForRate}경기 이상만 순위에 올립니다. 지금
-                  기준을 넘은 사람은{" "}
-                  <span className="tabular-nums">
-                    {overview.counts.wrestlers}명 중 {analytics.topWinRates.length}명
-                  </span>
-                  이고 표본이 한 자릿수라, 순위라기보다 <strong>참고</strong>에 가깝습니다 — 경기가
-                  더 쌓이기 전까지는 위의 타이틀 기록이 더 믿을 만합니다.
+                  위키백과 대회 결과표의 역대 통산입니다(PLE + Saturday Night&apos;s Main Event).
+                  지금 명부에 있는 선수만 세웁니다.
                 </p>
               </>
             )}
@@ -348,7 +362,7 @@ export default function DataCenterPage() {
             items={[
               ...new Set([
                 ...(titles?.topHolders.slice(0, 5).map((h) => h.name) ?? []),
-                ...(analytics?.topWinRates.slice(0, 6).map((r) => r.name) ?? []),
+                ...(leaders?.flatMap((b) => b.rows.map((r) => r.name)) ?? []),
               ]),
             ].flatMap((name) => {
               const photo = wrestlerPhoto(name);
